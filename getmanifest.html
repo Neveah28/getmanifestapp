@@ -5584,7 +5584,7 @@ Object.assign(TRANSLATIONS.fr, {
   rt_intro: "Chaque séance enchaîne tes thèmes, {m} min chacun.",
   rt_empty: "Choisis tes thèmes : ce sont tes playlists (ton pouvoir de manifester, toi, tes envies…). À chaque séance, l'app les enchaîne toute seule, 10 minutes chacun.",
   rt_choose: 'Choisir mes thèmes',
-  rt_no_rec: "Tes thèmes n'ont pas encore d'affirmation enregistrée. Enregistre-les dans Affs, puis reviens ici.",
+  rt_no_rec: "Ta routine est prête avec {list}. Enregistre tes affirmations dans ces playlists (onglet Affs), puis reviens ici.",
   rt_go_affs: 'Aller dans Affs',
   rt_s1: 'Ta séance',
   rt_s2: 'Matin|Soir',
@@ -5630,7 +5630,7 @@ Object.assign(TRANSLATIONS.en, {
   rt_intro: 'Each session plays your themes one after another, {m} min each.',
   rt_empty: 'Choose your themes: they are your playlists (your power to manifest, yourself, your desires…). In each session, the app plays them one after another, 10 minutes each.',
   rt_choose: 'Choose my themes',
-  rt_no_rec: "Your themes don't have any recorded affirmation yet. Record them in Affs, then come back here.",
+  rt_no_rec: 'Your routine is ready with {list}. Record your affirmations in these playlists (Affs tab), then come back here.',
   rt_go_affs: 'Go to Affs',
   rt_s1: 'Your session',
   rt_s2: 'Morning|Evening',
@@ -5690,9 +5690,13 @@ let state = loadState();
 
 function defaultState() {
   const lang = detectBrowserLang();
-  const defaultPlaylistName = lang === 'en' ? 'My affirmations' : 'Mes affirmations';
+  // v1.41.0 : au départ, 2 playlists déjà dans la routine (on peut en ajouter, ou n'en garder qu'une)
+  const en = lang === 'en';
   return {
-    groups: [{ id: 'g_default', name: defaultPlaylistName }],
+    groups: [
+      { id: 'g_pouvoir', name: en ? 'My power to manifest' : 'Mon pouvoir de manifester' },
+      { id: 'g_sc', name: en ? 'My self-concept' : 'Mon self-concept' },
+    ],
     affirmations: [],
     onboardingDone: false,
     ui: { collapsedPlaylists: {}, playerMode: 'repeat', journalView: 'stats' },
@@ -5732,6 +5736,8 @@ function defaultState() {
       chSilentMode: false,
       chNightMode: false,
       chNightTimer: 60,
+      // v1.41.0 : la routine de départ (sans effet si ces playlists n'existent pas, ex. une ancienne installation)
+      rt: { themes: ['g_pouvoir', 'g_sc'], minutes: 10, seances: 3 },
     },
     challenge: {
       affirmationIds: [],   // jusqu'à 4 affirmations qui tournent en boucle
@@ -6683,7 +6689,8 @@ function renderToday() {
     const full = cfg.minutes * 60000;
     const nx = rtNext(k);
     if (!p.length) {
-      body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_no_rec'))}</p>
+      const list = cfg.themes.map(gid => '« ' + rtGroupName(gid) + ' »').join(state.settings.language === 'en' ? ' and ' : ' et ');
+      body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_no_rec', { list }))}</p>
         <button class="btn-primary" type="button" id="rt-go-affs">${t('rt_go_affs')}</button></div>`;
     } else {
       body = `<p class="rt-intro">${escapeHtml(t('rt_intro', { m: cfg.minutes }))}</p>`;
