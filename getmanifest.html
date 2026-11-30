@@ -4193,7 +4193,7 @@ body.night-mode .orb-ring {
 #page-player .session-actions .session-btn { padding-top: 9px; padding-bottom: 9px; }
 /* v1.36.0 : espaces resserrés pour que « Terminer » et la barre de vitesse se voient sans défiler */
 #page-player .player-main { gap: 14px; }
-#page-player .now-playing { height: 72px; }
+#page-player .now-playing { height: 86px; }
 #page-player .orb-container { width: 232px; height: 232px; }
 #page-player .player-top { margin-bottom: 8px; }
 #page-player .player-mode-chips { margin-bottom: 10px; }
@@ -6359,7 +6359,8 @@ function switchTab(tab, opts = {}) {
     window.editingChallengeSelection = false;
   }
   currentTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  const navTab = (tab === 'player' && !listenHome && playerState.rt) ? 'today' : tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === navTab));
   // Choisit la page HTML à afficher
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   let pageId;
@@ -6512,7 +6513,10 @@ function renderListenHome() {
   }));
 }
 document.addEventListener('click', (e) => {
-  if (e.target.closest && e.target.closest('[data-ls-home]')) switchTab('player', { home: 'force' });
+  if (e.target.closest && e.target.closest('[data-ls-home]')) {
+    if (playerState.rt) switchTab('today');  // la routine : retour à Aujourd'hui
+    else switchTab('player', { home: 'force' });
+  }
 });
 function bindPlayerModeChips() {
   document.querySelectorAll('[data-pm]').forEach(b => {
@@ -6521,7 +6525,11 @@ function bindPlayerModeChips() {
 }
 
 document.querySelectorAll('.tab').forEach(t => {
-  t.addEventListener('click', () => switchTab(t.dataset.tab, { home: true }));
+  t.addEventListener('click', () => {
+    // Pendant une séance de la routine, « Aujourd'hui » ramène au lecteur de la séance
+    if (t.dataset.tab === 'today' && playerState.rt && currentTab !== 'player') { switchTab('player'); return; }
+    switchTab(t.dataset.tab, { home: true });
+  });
 });
 
 function render() {
@@ -7325,6 +7333,7 @@ function updateNowPlayingTitle(title, affDurationSec) {
   if (_scrollRAF) { cancelAnimationFrame(_scrollRAF); _scrollRAF = null; }
   text.style.transform = '';
   text.style.transition = '';
+  np.style.fontSize = '';
   inner.classList.remove('scroll-auto');
   np.classList.remove('has-scroll');
   const titleChanged = text.textContent !== (title || '');
@@ -7347,6 +7356,12 @@ function updateNowPlayingTitle(title, affDurationSec) {
   else np.removeAttribute('data-size');
   // Vérifie si ça déborde encore après le downsize → scroll auto
   requestAnimationFrame(() => {
+    // v1.42.0 : on rapetisse la police (jusqu'à 12 px) pour que toute la phrase se voie, sans défilement
+    const tr = np.style.transition;
+    np.style.transition = 'none';
+    let fsz = parseFloat(getComputedStyle(np).fontSize) || 17;
+    while (text.scrollHeight - inner.clientHeight > 2 && fsz > 12) { fsz -= 1; np.style.fontSize = fsz + 'px'; }
+    np.style.transition = tr;
     // Premier check en mode centré (flex align-items: center)
     const containerH = inner.clientHeight;
     const textH = text.scrollHeight;
@@ -7553,7 +7568,7 @@ function renderPlayer() {
     state.settings[pkey('playbackRate')] = v;
     saveState();
     document.getElementById('live-speed-val').textContent = v.toFixed(2) + 'x';
-    document.getElementById('aff-audio').playbackRate = v;
+    liveSetRate(v);
   });
 
   // Chips Repeat / Challenge / SATS
@@ -8155,9 +8170,24 @@ let mixStartedAt = 0;             // audioContext.currentTime au moment du start
 let mixOffset = 0;                // position dans le buffer quand on a start
 let mixPausedPos = 0;             // position sauvegardée à la pause
 let mixDuration = 0;              // durée du buffer actif en mix
+let mixRate = 1;                  // vitesse du buffer actif en mix
 function getMixCurrentTime() {
   if (!queueBufferCtx || !mixSourceNode) return mixPausedPos;
-  return (queueBufferCtx.currentTime - mixStartedAt + mixOffset) % Math.max(0.001, mixDuration);
+  return ((queueBufferCtx.currentTime - mixStartedAt) * mixRate + mixOffset) % Math.max(0.001, mixDuration);
+}
+// v1.42.0 : change la vitesse pendant la lecture, tout de suite (lecteur normal et mode mix)
+function liveSetRate(v) {
+  const audio = document.getElementById('aff-audio');
+  if (audio) audio.playbackRate = v;
+  if (challengeAudio) { try { challengeAudio.playbackRate = v; } catch(e) {} }
+  if (mixSourceNode && queueBufferCtx) {
+    try {
+      mixOffset = getMixCurrentTime();
+      mixStartedAt = queueBufferCtx.currentTime;
+      mixRate = v;
+      mixSourceNode.playbackRate.setValueAtTime(v, queueBufferCtx.currentTime);
+    } catch(e) {}
+  }
 }
 
 // Décode un dataURL/blobURL en AudioBuffer via AudioContext
@@ -8301,6 +8331,7 @@ function startMixPlayback(bufferAudio, offsetSec = 0, playbackRate = 1, volume =
     mixGainNode.gain.value = volume;
     if (state.ui.playerMode === 'sats') satsSubApply(mixGainNode.gain, queueBufferCtx, volume);
     mixSourceNode.playbackRate.value = playbackRate;
+    mixRate = playbackRate || 1;
     mixSourceNode.connect(mixGainNode);
     mixGainNode.connect(queueBufferCtx.destination);
     mixOffset = offsetSec;
@@ -9939,10 +9970,7 @@ function openPlayerSheet() {
         document.getElementById('aff-audio').volume = v;
         if (mixGainNode) mixGainNode.gain.value = v;
       }
-      if (key === 'playbackRate') {
-        document.getElementById('aff-audio').playbackRate = v;
-        if (mixSourceNode) { try { mixSourceNode.playbackRate.value = v; } catch(e){} }
-      }
+      if (key === 'playbackRate') liveSetRate(v);
       // Si vitesse ou pause change → recalcule l'ETA du challenge en live
       if (key === 'playbackRate' || key === 'pauseBetween') updateChallengeEtaLive();
     });
@@ -10289,7 +10317,7 @@ function openChallengeSheet() {
     if (activeAudioCtx === 'challenge') updateMusicVolume();
   });
   bindRange('cs-rate', 'chPlaybackRate', v => v.toFixed(2) + 'x', v => {
-    if (state.challenge.playing && challengeAudio) challengeAudio.playbackRate = v;
+    if (state.challenge.playing) liveSetRate(v);
     updateChallengeEtaLive();
   });
   bindRange('cs-pause', 'chPauseBetween', v => v + 's', () => updateChallengeEtaLive());
@@ -10841,7 +10869,7 @@ function renderChallenge() {
     state.settings.chPlaybackRate = v;
     saveState();
     document.getElementById('ch-live-speed-val').textContent = v.toFixed(2) + 'x';
-    document.getElementById('aff-audio').playbackRate = v;
+    liveSetRate(v);
     updateChallengeEtaLive();  // Recalcule l'ETA en temps réel
   });
 
