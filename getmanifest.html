@@ -4858,6 +4858,42 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .st-chips > .st-chip:only-child { grid-column: 1 / -1; }
 @keyframes stPop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .st-sparks i, .st-medal.ok .st-medal-disc { animation: none; } }
+/* --text-soft manquait dans les thèmes : le texte des boutons sortait en noir */
+html { --text-soft: color-mix(in srgb, var(--text-strong) 80%, var(--text-dim)); }
+/* v1.42.0 : la photo en haut à gauche, le Profil, les niveaux et les badges */
+.me-btn { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, calc(50% - 236px)); z-index: 60; width: 40px; height: 40px; border-radius: 50%; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1.5px solid color-mix(in srgb, var(--accent-light) 65%, transparent); background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: var(--btn-text); box-shadow: 0 0 14px var(--accent-glow); }
+.me-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.me-initial { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; line-height: 1; }
+body.me-hidden .me-btn { display: none; }
+.me-head { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 6px 0 24px; }
+.me-photo { position: relative; width: 104px; height: 104px; border-radius: 50%; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--btn-text); background: linear-gradient(135deg, var(--accent-light), var(--accent)); border: 2px solid color-mix(in srgb, var(--accent-light) 80%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 30px var(--accent-glow); }
+.me-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.me-photo > svg { width: 48px; height: 48px; }
+.me-photo .me-initial { font-size: 42px; }
+.me-photo-edit { position: absolute; right: -2px; bottom: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--card-bg); color: var(--accent); border: 1px solid var(--line); box-shadow: var(--card-shadow); }
+.me-name { width: 100%; max-width: 260px; text-align: center; font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 700; color: var(--text-strong); background: transparent; border: none; border-bottom: 1.5px dashed var(--line); border-radius: 0; padding: 4px 8px; outline: none; }
+.me-name:focus { border-bottom-color: var(--accent); }
+.me-name::placeholder { color: var(--text-dim); font-weight: 600; }
+.me-level { width: 100%; text-align: left; font-family: inherit; font-size: 14px; color: var(--text-soft); cursor: pointer; padding: 14px 16px; border-radius: 18px; background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 60%), var(--card-bg); box-shadow: var(--card-shadow); border: 1px solid color-mix(in srgb, var(--accent-light) 35%, transparent); }
+.me-level-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.me-level-top b { color: var(--accent); }
+.me-level-b { white-space: nowrap; color: var(--text-dim); font-size: 15px; }
+.me-settings-h { margin: 6px 0 2px; font-family: 'Nunito', sans-serif; font-size: 21px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--text-strong); }
+.st-lvl-prog { display: block; position: relative; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 10px; }
+.st-lvl-prog::before { content: ''; position: absolute; inset: 0; background: var(--text-dim); opacity: 0.22; }
+.st-lvl-prog i { position: relative; display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); box-shadow: 0 0 8px var(--accent-glow); }
+.st-lvl { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; margin-bottom: 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--text-strong); background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent-light) 50%, transparent); }
+.st-lvl b { color: var(--accent); }
+.st-lvl-next { position: relative; z-index: 1; max-width: 250px; margin: 16px auto 0; }
+.st-lvl-next em { display: block; font-style: normal; font-size: 12px; color: var(--text-dim); margin-top: 7px; }
+.st-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; padding: 18px 10px; border-radius: 18px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+.st-badge { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 0; background: none; border: none; cursor: pointer; font-family: inherit; }
+.st-badge-disc { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 25px; line-height: 1; border: 1.5px dashed var(--line); }
+.st-badge.locked .st-badge-disc > span { filter: grayscale(1); opacity: 0.3; }
+.st-badge.secret .st-badge-disc { font-size: 20px; font-weight: 800; color: var(--text-dim); }
+.st-badge.ok .st-badge-disc { border: none; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent-light) 55%, transparent), color-mix(in srgb, var(--accent) 28%, transparent) 72%); box-shadow: 0 0 14px var(--accent-glow), inset 0 0 0 1.5px color-mix(in srgb, var(--accent-light) 70%, transparent); animation: stPop 0.5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 0.04s); }
+.st-badge-n { font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--text-dim); }
+.st-badge.ok .st-badge-n { color: var(--text-soft); }
 .ls-back { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--text-soft); background: color-mix(in srgb, var(--card-bg) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .ls-back:active { transform: scale(0.92); color: var(--accent); }
 .ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
@@ -5816,6 +5852,10 @@ Object.assign(TRANSLATIONS.fr, {
   rt_settings: 'Profil',
   rt_hero_done: 'Routine faite',
   rt_setup_sub2: "Touche tes thèmes dans l'ordre de ta séance.",
+  me_open: 'Ton profil', me_back: 'Retour', me_photo: 'Changer ta photo', me_name_ph: 'Ton prénom',
+  me_level: 'Niveau {n}', me_settings: 'Réglages',
+  st_badges: 'Tes badges', st_lvl_next: 'Encore {n} avant {name}',
+  badge_secret: 'Secret', badge_secret_desc: 'Badge secret : continue, tu vas le découvrir…',
   st_title_1: 'Ton',
   st_title_2: 'parcours',
   st_kicker: 'Depuis le début',
@@ -5904,6 +5944,10 @@ Object.assign(TRANSLATIONS.en, {
   rt_settings: 'Profile',
   rt_hero_done: 'Routine done',
   rt_setup_sub2: 'Tap your themes in the order of your session.',
+  me_open: 'Your profile', me_back: 'Back', me_photo: 'Change your photo', me_name_ph: 'Your first name',
+  me_level: 'Level {n}', me_settings: 'Settings',
+  st_badges: 'Your badges', st_lvl_next: '{n} more to reach {name}',
+  badge_secret: 'Secret', badge_secret_desc: 'Secret badge: keep going, you will find it…',
   st_title_1: 'Your',
   st_title_2: 'journey',
   st_kicker: 'Since the beginning',
@@ -6481,6 +6525,7 @@ document.querySelectorAll('.tab').forEach(t => {
 });
 
 function render() {
+  try { gmCheck(); } catch(e) {}
   if (currentTab === 'player' && listenHome) renderListenHome();
   else if (currentTab === 'player') {
     const mode = state.ui.playerMode || 'repeat';
@@ -6491,6 +6536,7 @@ function render() {
   else if (currentTab === 'list') renderList();
   else if (currentTab === 'stats') renderStats();
   else if (currentTab === 'settings') renderSettings();
+  meRefresh();
 }
 
 // ============================================================
@@ -7128,9 +7174,6 @@ function renderToday() {
   const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
   const now = new Date();
   const dateTxt = now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
-  const gear = `<button class="today-gear" type="button" id="today-settings" aria-label="${t('rt_settings')}">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>`;
   const cfg = rtCfg();
   let body = '';
   if (!cfg) {
@@ -7215,10 +7258,8 @@ function renderToday() {
         <div class="eyebrow">${escapeHtml(dateTxt)}</div>
         <h1 class="h1">${t('rt_title_1')} <span class="dot">${t('rt_title_2')}</span></h1>
       </div>
-      ${gear}
     </div>
     ${body}`;
-  page.querySelector('#today-settings')?.addEventListener('click', () => switchTab('settings'));
   page.querySelector('#rt-go')?.addEventListener('click', rtStart);
   page.querySelector('#rt-go-affs')?.addEventListener('click', () => switchTab('list'));
   page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { switchTab('player'); switchPlayerMode('challenge'); });
@@ -7463,9 +7504,7 @@ function renderPlayer() {
     <!-- Bouton paramètres discret en haut à droite (non animé) -->
     <button class="player-gear-btn" id="player-settings-btn" aria-label="${t('player_sheet_btn')}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
+        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
     </button>
   `;
 
@@ -7550,6 +7589,7 @@ function togglePlay() {
 
 async function startPlayback() {
   logEvent('startPlayback', { mix: !!state.settings.allowMixing, nAffs: getAvailableAffs().length });
+  try { gmFlagsOnPlay(); } catch(e) {}
   const affs = getAvailableAffs();
   if (affs.length === 0) { toast(t('toast_no_recordings')); return; }
   playerState.queue = affs;
@@ -7622,6 +7662,7 @@ function pausePlayback() {
   stopMusic();
   releaseWakeLock();
   renderPlayer();
+  if (!rtSwitching) setTimeout(() => { try { gmCheck(); } catch(e) {} }, 400);
 }
 
 async function resumePlayback() {
@@ -8997,6 +9038,224 @@ const CELEBRATE_TEXTS = {
   }
 };
 const celebrateQueue = [];
+// ============================================================
+// v1.42.0 : NIVEAUX, BADGES ET PROFIL (photo en haut à gauche)
+// state.settings.avatar = photo (data URL, 256 px), state.settings.name = prénom
+// state.stats.gmBadges = { id: date }, gmLevel = dernier niveau fêté, gmFlags = { early, sats, midnight, h1111 }
+// ============================================================
+const GM_LEVELS = [
+  [0, 'Graine', 'Seed', '🌱'], [500, 'Éveillée', 'Awakened', '🌸'], [2000, 'Alignée', 'Aligned', '🌙'],
+  [5000, 'Magnétique', 'Magnetic', '🧲'], [10000, 'Créatrice', 'Creator', '✨'], [25000, 'Alchimiste', 'Alchemist', '🔮'],
+  [50000, 'Manifesteuse', 'Manifester', '💫'], [100000, 'Master manifesteuse', 'Master manifester', '👑'], [250000, 'Légende', 'Legend', '🌟']
+];
+function gmLevelName(i) { return GM_LEVELS[i][state.settings.language === 'en' ? 2 : 1]; }
+function gmLegendName(stars) {
+  const base = gmLevelName(8);
+  if (!stars) return base;
+  return base + ' ' + (stars <= 3 ? '✦'.repeat(stars) : '✦×' + stars);
+}
+// Le niveau pour un total : { n, name, emoji, min, next, nextName } ; après 250 000, une étoile de plus tous les 500 000
+function gmLevel(total) {
+  if (total < 250000) {
+    let i = 0;
+    while (i + 1 < GM_LEVELS.length && total >= GM_LEVELS[i + 1][0]) i++;
+    const nx = i + 1 < GM_LEVELS.length ? GM_LEVELS[i + 1] : null;
+    return { n: i + 1, name: gmLevelName(i), emoji: GM_LEVELS[i][3], min: GM_LEVELS[i][0], next: nx ? nx[0] : 500000, nextName: nx ? gmLevelName(i + 1) : gmLegendName(1) };
+  }
+  const stars = total < 500000 ? 0 : 1 + Math.floor((total - 500000) / 500000);
+  const min = stars ? 500000 * stars : 250000;
+  return { n: 9 + stars, name: gmLegendName(stars), emoji: '🌟', min, next: 500000 * (stars + 1), nextName: gmLegendName(stars + 1) };
+}
+// Les badges : régularité, routine, moments, challenge, ta voix, fidélité, et quelques secrets
+const GM_BADGES = [
+  { id: 's3', e: '🔥', fr: ['3 jours', "3 jours d'affilée"], en: ['3 days', '3 days in a row'], ok: c => c.best >= 3 },
+  { id: 's7', e: '⭐', fr: ['Une semaine', "7 jours d'affilée"], en: ['One week', '7 days in a row'], ok: c => c.best >= 7 },
+  { id: 's21', e: '🌱', fr: ['Nouvelle habitude', "21 jours d'affilée"], en: ['New habit', '21 days in a row'], ok: c => c.best >= 21 },
+  { id: 's30', e: '🌙', fr: ['Un mois', "30 jours d'affilée"], en: ['One month', '30 days in a row'], ok: c => c.best >= 30 },
+  { id: 's66', e: '💎', fr: ['Ancrée', "66 jours d'affilée : l'habitude est ancrée"], en: ['Anchored', '66 days in a row: the habit is anchored'], ok: c => c.best >= 66 },
+  { id: 's100', e: '💯', fr: ['100 jours', "100 jours d'affilée"], en: ['100 days', '100 days in a row'], ok: c => c.best >= 100 },
+  { id: 's365', e: '👑', fr: ['Une année', "365 jours d'affilée"], en: ['One year', '365 days in a row'], ok: c => c.best >= 365 },
+  { id: 'r1', e: '🌅', fr: ['Première routine', 'Ta première routine du jour complète'], en: ['First routine', 'Your first full daily routine'], ok: c => c.rtFull >= 1 },
+  { id: 'rw', e: '📅', fr: ['Semaine parfaite', 'Ta routine faite 7 jours sur 7, du lundi au dimanche'], en: ['Perfect week', 'Your routine done 7 days out of 7, Monday to Sunday'], ok: c => c.perfWeek },
+  { id: 'rm', e: '🗓️', fr: ['Mois parfait', 'Ta routine faite tous les jours d\'un mois'], en: ['Perfect month', 'Your routine done every day of a month'], ok: c => c.perfMonth },
+  { id: 'early', e: '☀️', fr: ['Lève-tôt', 'Une séance avant 7 h du matin'], en: ['Early bird', 'A session before 7 am'], ok: c => !!c.f.early },
+  { id: 'sats', e: '🌌', fr: ['Nuit étoilée', "Tu t'es endormie avec le SATS"], en: ['Starry night', 'You fell asleep with SATS'], ok: c => !!c.f.sats },
+  { id: 'we', e: '🛋️', fr: ['Même le week-end', 'Tes affirmations un samedi et un dimanche'], en: ['Even on weekends', 'Your affirmations on a Saturday and a Sunday'], ok: c => c.sat && c.sun },
+  { id: 'c1', e: '🎯', fr: ['Premier challenge', 'Ton premier challenge réussi'], en: ['First challenge', 'Your first challenge won'], ok: c => c.ch >= 1 },
+  { id: 'c3', e: '🏹', fr: ['3 challenges', '3 challenges réussis'], en: ['3 challenges', '3 challenges won'], ok: c => c.ch >= 3 },
+  { id: 'c10', e: '🏆', fr: ['10 challenges', '10 challenges réussis'], en: ['10 challenges', '10 challenges won'], ok: c => c.ch >= 10 },
+  { id: 'v10', e: '🎙️', fr: ['Ta voix', '10 affirmations enregistrées avec ta voix'], en: ['Your voice', '10 affirmations recorded in your voice'], ok: c => c.recs >= 10 },
+  { id: 'v50', e: '🎤', fr: ['50 affirmations', '50 affirmations enregistrées'], en: ['50 affirmations', '50 affirmations recorded'], ok: c => c.recs >= 50 },
+  { id: 'v100', e: '🎼', fr: ['100 affirmations', '100 affirmations enregistrées'], en: ['100 affirmations', '100 affirmations recorded'], ok: c => c.recs >= 100 },
+  { id: 'f30', e: '🤍', fr: ['1 mois ensemble', "1 mois avec l'app"], en: ['1 month together', '1 month with the app'], ok: c => c.since >= 30 },
+  { id: 'f180', e: '💗', fr: ['6 mois ensemble', "6 mois avec l'app"], en: ['6 months together', '6 months with the app'], ok: c => c.since >= 182 },
+  { id: 'f365', e: '💖', fr: ['1 an ensemble', "1 an avec l'app"], en: ['1 year together', '1 year with the app'], ok: c => c.since >= 365 },
+  { id: 'x1111', e: '🪽', secret: true, fr: ["Nombre d'ange", '1 111 affirmations : les anges sont avec toi'], en: ['Angel number', '1,111 affirmations: the angels are with you'], ok: c => c.total >= 1111 },
+  { id: 'xmara', e: '⚡', secret: true, fr: ['Marathon', "2 heures d'écoute en une seule journée"], en: ['Marathon', '2 hours of listening in a single day'], ok: c => c.maxDaySec >= 7200 },
+  { id: 'xmid', e: '🦉', secret: true, fr: ['Minuit', 'Tes affirmations après minuit'], en: ['Midnight', 'Your affirmations after midnight'], ok: c => !!c.f.midnight },
+  { id: 'x11', e: '🕚', secret: true, fr: ['11:11', 'Une séance lancée à 11 h 11'], en: ['11:11', 'A session started at 11:11'], ok: c => !!c.f.h1111 }
+];
+function gmBadgeText(b) { return b[state.settings.language === 'en' ? 'en' : 'fr']; }
+function gmCtx() {
+  const s = state.stats;
+  const byDay = s.byDay || {};
+  const days = Object.keys(byDay).filter(k => (byDay[k] || {}).plays > 0).sort();
+  const c = { total: s.totalPlays || 0, best: Math.max(stBestStreak(byDay), s.streak || 0), ch: (s.completedChallenges || []).length,
+    recs: state.affirmations.filter(a => a.recording).length, f: s.gmFlags || {}, sat: false, sun: false, maxDaySec: 0, since: 0, rtFull: 0, perfWeek: false, perfMonth: false };
+  days.forEach(k => {
+    const wd = new Date(k + 'T12:00:00').getDay();
+    if (wd === 6) c.sat = true; if (wd === 0) c.sun = true;
+    c.maxDaySec = Math.max(c.maxDaySec, (byDay[k] || {}).seconds || 0);
+  });
+  if (days.length) c.since = Math.floor((Date.now() - new Date(days[0] + 'T00:00:00').getTime()) / 86400000);
+  // La routine : jours complets, semaine parfaite (lundi → dimanche), mois parfait
+  const full = Object.keys(s.rtDays || {}).filter(k => rtDayDone(k)).sort();
+  c.rtFull = full.length;
+  if (full.length >= 7) {
+    const set = new Set(full);
+    for (const k of full) {
+      const d = new Date(k + 'T12:00:00');
+      if (d.getDay() === 1) {
+        let all = true;
+        for (let i = 1; i < 7 && all; i++) all = set.has(routineDateKey(routineAddDays(d, i)));
+        if (all) { c.perfWeek = true; break; }
+      }
+    }
+    if (full.length >= 28) {
+      const months = new Set(full.map(k => k.slice(0, 7)));
+      const todayK = todayKey();
+      for (const m of months) {
+        const [y, mo] = m.split('-').map(Number);
+        const last = new Date(y, mo, 0).getDate();
+        if (routineDateKey(new Date(y, mo - 1, last)) > todayK) continue;
+        let all = true;
+        for (let dd = 1; dd <= last && all; dd++) all = set.has(routineDateKey(new Date(y, mo - 1, dd)));
+        if (all) { c.perfMonth = true; break; }
+      }
+    }
+  }
+  return c;
+}
+// Au début de chaque écoute : l'heure compte pour certains badges
+function gmFlagsOnPlay() {
+  const d = new Date(), h = d.getHours(), m = d.getMinutes();
+  const f = state.stats.gmFlags || (state.stats.gmFlags = {});
+  if (h >= 4 && h < 7) f.early = 1;
+  if (h === 0) f.midnight = 1;
+  if ((h === 11 || h === 23) && m === 11) f.h1111 = 1;
+  if (state.ui.playerMode === 'sats') f.sats = 1;
+}
+// Nouveaux badges et nouveau niveau : on les fête (jamais pendant une écoute ; la première fois, le passé est débloqué sans fête)
+function gmCheck() {
+  if (playerState.playing) return;
+  const s = state.stats;
+  if (!s) return;
+  const got = s.gmBadges || (s.gmBadges = {});
+  const c = gmCtx();
+  const fresh = GM_BADGES.filter(b => !got[b.id] && b.ok(c));
+  fresh.forEach(b => { got[b.id] = Date.now(); });
+  const L = gmLevel(c.total);
+  const prev = s.gmLevel || 0;
+  if (!s.gmInit) { s.gmInit = 1; s.gmLevel = L.n; saveState(); return; }
+  if (!fresh.length && L.n <= prev) return;
+  s.gmLevel = Math.max(prev, L.n);
+  saveState();
+  if (L.n > prev) celebrate('level', { emoji: L.emoji, n: L.n, name: L.name, total: fmtN(c.total) });
+  // Plus de 2 badges d'un coup : une seule fête pour tous
+  if (fresh.length > 2) celebrate('badges', { emoji: '🏅', n: fresh.length, list: fresh.map(b => b.e + ' ' + gmBadgeText(b)[0]).join(', ') });
+  else fresh.forEach(b => { const tx = gmBadgeText(b); celebrate('badge', { emoji: b.e, name: tx[0], desc: tx[1] }); });
+}
+Object.assign(CELEBRATE_TEXTS.fr, {
+  level: { emoji: '👑', title: 'Niveau {n} : {name} !', msgs: [
+    'Tu passes au niveau {name}. {total} affirmations dans ta tête, bravo !',
+    'Nouveau niveau ! {total} affirmations : tu deviens {name}. Continue comme ça.'
+  ]},
+  badges: { emoji: '🏅', title: '{n} nouveaux badges !', msgs: ['{list} : ils rejoignent ton mur de badges !'] },
+  badge: { emoji: '🏅', title: 'Nouveau badge : {name}', msgs: ['{desc}. Il rejoint ton mur de badges !', '{desc}. Bravo, tu peux être fière de toi !'] }
+});
+Object.assign(CELEBRATE_TEXTS.en, {
+  level: { emoji: '👑', title: 'Level {n}: {name}!', msgs: [
+    'You reach level {name}. {total} affirmations in your mind, well done!',
+    'New level! {total} affirmations: you become {name}. Keep going.'
+  ]},
+  badges: { emoji: '🏅', title: '{n} new badges!', msgs: ['{list}: they join your badge wall!'] },
+  badge: { emoji: '🏅', title: 'New badge: {name}', msgs: ['{desc}. It joins your badge wall!', '{desc}. Well done, be proud of yourself!'] }
+});
+
+// La photo en haut à gauche (toutes les pages, sauf le lecteur et le Profil)
+let meReturnTab = 'today';
+function meAvatarInner() {
+  const s = state.settings;
+  if (s.avatar) return `<img src="${s.avatar}" alt="">`;
+  const n = (s.name || '').trim();
+  if (n) return `<span class="me-initial">${escapeHtml(n[0].toUpperCase())}</span>`;
+  return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>`;
+}
+function meRefresh() {
+  let b = document.getElementById('me-btn');
+  if (!b) {
+    document.body.insertAdjacentHTML('beforeend', `<button class="me-btn" id="me-btn" type="button"></button>`);
+    b = document.getElementById('me-btn');
+    b.addEventListener('click', () => { meReturnTab = currentTab; switchTab('settings'); });
+  }
+  b.setAttribute('aria-label', t('me_open'));
+  b.innerHTML = meAvatarInner();
+  document.body.classList.toggle('me-hidden', currentTab === 'settings' || (currentTab === 'player' && !listenHome));
+}
+function meHeadHTML() {
+  const s = state.settings;
+  const total = state.stats.totalPlays || 0;
+  const L = gmLevel(total);
+  const pct = Math.min(100, Math.round((total - L.min) / Math.max(1, L.next - L.min) * 100));
+  const got = state.stats.gmBadges || {};
+  const lastB = GM_BADGES.filter(b => got[b.id]).sort((a, b) => got[b.id] - got[a.id]).slice(0, 4);
+  return `<button class="ls-back" type="button" id="me-back" aria-label="${t('me_back')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="me-head">
+      <button class="me-photo" type="button" id="me-photo" aria-label="${t('me_photo')}">${meAvatarInner()}<span class="me-photo-edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
+      <input type="file" id="me-file" accept="image/*" hidden>
+      <input class="me-name" id="me-name" type="text" maxlength="24" autocomplete="off" placeholder="${t('me_name_ph')}" value="${escapeHtml(s.name || '')}">
+      <button class="me-level" type="button" id="me-level">
+        <span class="me-level-top"><span>${L.emoji} ${t('me_level', { n: L.n })} · <b>${escapeHtml(L.name)}</b></span><span class="me-level-b">${lastB.map(b => b.e).join(' ')} ›</span></span>
+        <span class="st-lvl-prog"><i style="width:${pct}%"></i></span>
+      </button>
+    </div>
+    <div class="h3 me-settings-h">${t('me_settings')}</div>`;
+}
+// La photo : recadrée en carré, 256 px, gardée sur le téléphone
+function meSetPhoto(file) {
+  if (!file || !/^image\//.test(file.type)) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const side = Math.min(img.width, img.height);
+      const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+      cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+      state.settings.avatar = cv.toDataURL('image/jpeg', 0.85);
+      saveState(); render();
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest ? e.target : null;
+  if (!el) return;
+  if (el.closest('#me-photo')) document.getElementById('me-file')?.click();
+  else if (el.closest('#me-back')) switchTab(meReturnTab === 'settings' ? 'today' : meReturnTab, meReturnTab === 'player' ? { home: 'force' } : {});
+  else if (el.closest('#me-level')) switchTab('stats');
+  else if (el.closest('[data-badge]')) {
+    const b = GM_BADGES.find(x => x.id === el.closest('[data-badge]').dataset.badge);
+    const got = (state.stats.gmBadges || {})[b.id];
+    if (b.secret && !got) toast(t('badge_secret_desc'));
+    else toast(gmBadgeText(b)[1] + (got ? ' ✓' : ''));
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target && e.target.id === 'me-file') meSetPhoto(e.target.files && e.target.files[0]);
+  if (e.target && e.target.id === 'me-name') { state.settings.name = e.target.value.trim().slice(0, 24); saveState(); meRefresh(); }
+});
+
 let celebrateOpen = false;
 function celebrate(kind, vars) {
   celebrateQueue.push({ kind, vars: vars || {} });
@@ -9016,7 +9275,7 @@ function celebrateNext() {
   el.innerHTML = `
     <div class="celebrate-card" role="dialog" aria-modal="true">
       <div class="celebrate-sparkles" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
-      <div class="celebrate-emoji">${T.emoji}</div>
+      <div class="celebrate-emoji">${escapeHtml(item.vars.emoji || T.emoji)}</div>
       <div class="celebrate-title">${escapeHtml(fill(T.title))}</div>
       <p class="celebrate-msg">${escapeHtml(fill(msg))}</p>
       <button type="button" class="btn-primary celebrate-ok">${escapeHtml(texts.btn)}</button>
@@ -10421,9 +10680,7 @@ function renderChallenge() {
           <!-- Bouton paramètres en haut à droite, comme Repeat et SATS (v1.22.0) -->
           <button class="player-gear-btn" id="ch-settings-btn" aria-label="${t('challenge_sheet_title')}">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
           </button>
         </div>
       `;
@@ -11742,16 +11999,16 @@ function renderStats() {
   const days = Object.keys(s.byDay || {}).filter(k => (s.byDay[k] || {}).plays > 0).sort();
   const since = days.length ? new Date(days[0] + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const best = Math.max(stBestStreak(s.byDay), s.streak || 0);
-  // Les paliers
-  const next = ST_PALIERS.find(p => p > total);
-  const prevP = [...ST_PALIERS].reverse().find(p => p <= total) || 0;
-  const pct = next ? Math.round((total - prevP) / (next - prevP) * 100) : 100;
-  const medals = ST_PALIERS.map((p, i) => {
-    const ok = total >= p;
-    return `<div class="st-medal ${ok ? 'ok' : ''} ${p === next ? 'next' : ''}" style="--i:${i}">
-      <span class="st-medal-disc">${ok ? '★' : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'}</span>
-      <span class="st-medal-n">${stShort(p)}</span>
-    </div>`;
+  // Le niveau (sans fin) et les badges
+  const L = gmLevel(total);
+  const pct = Math.min(100, Math.round((total - L.min) / Math.max(1, L.next - L.min) * 100));
+  const gotB = s.gmBadges || {};
+  const nGot = GM_BADGES.filter(x => gotB[x.id]).length;
+  const badges = GM_BADGES.map((x, i) => {
+    const ok = !!gotB[x.id];
+    const tx = gmBadgeText(x);
+    if (!ok && x.secret) return `<button type="button" class="st-badge locked secret" data-badge="${x.id}"><span class="st-badge-disc">?</span><span class="st-badge-n">${t('badge_secret')}</span></button>`;
+    return `<button type="button" class="st-badge ${ok ? 'ok' : 'locked'}" data-badge="${x.id}" style="--i:${i}"><span class="st-badge-disc"><span>${x.e}</span></span><span class="st-badge-n">${escapeHtml(tx[0])}</span></button>`;
   }).join('');
   // L'année : la même grille qu'avant, en doré
   const cells = buildHeatmap(s.byDay, 52);
@@ -11776,10 +12033,12 @@ function renderStats() {
   page.innerHTML = `${head}
     <div class="st-hero">
       <div class="st-sparks" aria-hidden="true">${sparks}</div>
+      <div class="st-lvl">${L.emoji} ${t('me_level', { n: L.n })} · <b>${escapeHtml(L.name)}</b></div>
       <div class="st-kicker">${t('st_kicker')}</div>
       <div class="st-big" data-count="${total}">${fmtN(total)}</div>
       <div class="st-lbl">${t('st_lbl')}</div>
       ${since ? `<div class="st-since">${t('st_since', { d: since })}</div>` : ''}
+      <div class="st-lvl-next"><span class="st-lvl-prog"><i style="width:${pct}%"></i></span><em>${t('st_lvl_next', { n: fmtN(L.next - total), name: escapeHtml(L.nextName) })}</em></div>
     </div>
     <div class="st-trio">
       <div class="st-t"><b>${fmtListenTime(s.totalSeconds || 0)}</b><span>${t('st_time')}</span></div>
@@ -11788,9 +12047,8 @@ function renderStats() {
     </div>
 
     <div class="st-sec">
-      <div class="st-sec-h"><span>${t('st_paliers')}</span>${next ? `<em>${t('st_next', { n: fmtN(next - total), p: fmtN(next) })}</em>` : `<em>${t('st_all')}</em>`}</div>
-      <div class="st-medals">${medals}</div>
-      ${next ? `<div class="st-prog"><i style="width:${pct}%"></i></div>` : ''}
+      <div class="st-sec-h"><span>${t('st_badges')}</span><em>${nGot} / ${GM_BADGES.length}</em></div>
+      <div class="st-badges">${badges}</div>
     </div>
 
     <div class="st-sec">
@@ -12150,8 +12408,7 @@ function openGroupModal(existing) {
 function renderSettings() {
   const s = state.settings;
   document.getElementById('page-settings').innerHTML = `
-    <div class="eyebrow">${t('settings_eyebrow')}</div>
-    <h1 class="h1">${t('settings_title_1')} <span class="dot">${t('settings_title_2')}</span></h1>
+    ${meHeadHTML()}
 
     <div class="h3">${t('language')}</div>
     <div class="setting-group" style="padding: 10px 18px">
