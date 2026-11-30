@@ -4758,19 +4758,50 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .rt-seg button.active { background: var(--accent); color: var(--btn-text); box-shadow: 0 2px 8px var(--accent-glow); }
 #rt-setup .btn-primary { margin-top: 8px; }
 /* v1.42.0 : la page de choix d'Écouter */
-.ls-h1 { margin: 6px 0 16px; }
-.ls-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--card-bg); box-shadow: var(--card-shadow); border: 1.5px solid transparent; border-radius: 20px; padding: 18px 16px; margin-bottom: 12px; color: var(--text-strong); font-family: inherit; cursor: pointer; transition: transform 0.1s; }
-.ls-card:active { transform: scale(0.98); }
-.ls-card.last { border-color: var(--accent); }
-.ls-ico { flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--btn-text); background: linear-gradient(135deg, var(--accent-light), var(--accent)); box-shadow: 0 4px 16px var(--accent-glow); }
-.ls-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ls-txt b { font-size: 18px; font-weight: 800; }
-.ls-txt > span { font-size: 13px; color: var(--text-soft); line-height: 1.4; }
-.ls-txt .ls-bar { position: relative; display: block; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 6px; }
-.ls-bar::before { content: ''; position: absolute; inset: 0; background: var(--text-dim); opacity: 0.22; }
-.ls-bar i { position: relative; display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
-.ls-txt .ls-count { font-size: 11.5px; color: var(--text-dim); }
-.ls-arrow { flex: none; font-size: 24px; color: var(--text-dim); }
+/* v1.42.0 : l'écran de choix d'Écouter, trois cartes vivantes */
+.lx-head { margin: 2px 0 14px; }
+.lx-head .h1 { margin: 0; }
+.lx-intro { margin: 4px 0 0; font-size: 14px; color: var(--text-soft); }
+.lx { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 158px; margin-bottom: 14px; padding: 18px 14px 18px 20px; border-radius: 26px; overflow: hidden; text-align: left; font-family: inherit; cursor: pointer; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: var(--card-shadow); color: var(--text-strong); opacity: 0; transform: translateY(14px); animation: lxIn 0.6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--d) * 0.1s); transition: transform 0.15s; }
+.lx:active { transform: scale(0.98); }
+.lx-repeat { background: radial-gradient(130% 150% at 100% 40%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 58%), var(--card-bg); }
+.lx-challenge { background: radial-gradient(130% 150% at 100% 60%, color-mix(in srgb, var(--accent-light) 26%, transparent) 0%, transparent 58%), var(--card-bg); }
+.lx-sats { background: radial-gradient(120% 140% at 90% 30%, rgba(150, 120, 230, 0.35) 0%, transparent 55%), linear-gradient(140deg, #22173f 0%, #0e0a20 100%); border-color: rgba(190, 170, 255, 0.22); color: #f4eeff; }
+.lx-txt { position: relative; z-index: 2; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lx-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.lx-sats .lx-kicker { color: #c9b8ff; }
+.lx-title { font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.lx-sub { font-size: 13px; line-height: 1.4; color: var(--text-soft); max-width: 190px; }
+.lx-sats .lx-sub { color: rgba(244, 238, 255, 0.72); }
+.lx-last { position: absolute; top: 12px; right: 14px; z-index: 3; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 100px; background: var(--accent); color: var(--btn-text); box-shadow: 0 2px 10px var(--accent-glow); }
+.lx-art { position: relative; flex: none; width: 118px; height: 118px; display: flex; align-items: center; justify-content: center; }
+/* Repeat : une sphère qui respire, deux anneaux qui tournent */
+.lx-rings { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; }
+.lx-rings circle { fill: none; stroke: var(--accent); stroke-linecap: round; transform-origin: 70px 70px; }
+.lx-rings .r1 { stroke-width: 1.6; stroke-dasharray: 3 9; opacity: 0.7; animation: lxSpin 22s linear infinite; }
+.lx-rings .r2 { stroke-width: 2.4; stroke-dasharray: 60 40 18 40; opacity: 0.55; animation: lxSpin 14s linear infinite reverse; }
+.lx-orb { width: 74px; height: 74px; border-radius: 50%; background: var(--orb-grad); box-shadow: 0 10px 30px var(--accent-glow), inset 0 -6px 14px rgba(0,0,0,0.14), inset 0 6px 14px rgba(255,255,255,0.18); animation: lxBreathe 4.2s ease-in-out infinite; }
+.lx-orb-ico { position: absolute; color: rgba(255,255,255,0.92); display: flex; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25)); }
+/* Challenge : l'anneau de progression */
+.lx-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lx-ring-track { fill: none; stroke: var(--text-dim); stroke-opacity: 0.22; stroke-width: 9; }
+.lx-ring-fill { fill: none; stroke: url(#lxGold); stroke-width: 9; stroke-linecap: round; stroke-dasharray: var(--c); stroke-dashoffset: var(--c); animation: lxRing 1.4s 0.35s cubic-bezier(.3,.7,.3,1) forwards; filter: drop-shadow(0 0 6px var(--accent-glow)); }
+.lx-ring-mid { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.lx-ring-mid b { font-size: 24px; font-weight: 800; color: var(--text-strong); }
+.lx-ring-mid span { font-size: 11.5px; font-weight: 700; color: var(--text-dim); }
+/* SATS : le ciel de nuit */
+.lx-stars { position: absolute; inset: 0; pointer-events: none; }
+.lx-stars i { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,0.8); animation: lxTwinkle 3s ease-in-out infinite; }
+.lx-halo { position: absolute; width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 230, 200, 0.35) 0%, rgba(201, 184, 255, 0.12) 45%, transparent 70%); animation: lxHalo 5s ease-in-out infinite; }
+.lx-moon { position: relative; width: 62px; height: 62px; border-radius: 50%; box-shadow: inset -15px -4px 0 0 #f4e6c8; transform: rotate(-18deg); filter: drop-shadow(0 0 12px rgba(244, 230, 200, 0.55)); animation: lxFloat 6s ease-in-out infinite; }
+@keyframes lxIn { to { opacity: 1; transform: none; } }
+@keyframes lxSpin { to { transform: rotate(360deg); } }
+@keyframes lxBreathe { 0%, 100% { transform: scale(0.94); } 50% { transform: scale(1.04); } }
+@keyframes lxRing { to { stroke-dashoffset: var(--o); } }
+@keyframes lxTwinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@keyframes lxHalo { 0%, 100% { transform: scale(0.92); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes lxFloat { 0%, 100% { transform: rotate(-18deg) translateY(0); } 50% { transform: rotate(-18deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .lx { animation: none; opacity: 1; transform: none; } .lx-rings circle, .lx-orb, .lx-stars i, .lx-halo, .lx-moon { animation: none; } .lx-ring-fill { animation: none; stroke-dashoffset: var(--o); } }
 .ls-back { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--text-soft); background: color-mix(in srgb, var(--card-bg) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .ls-back:active { transform: scale(0.92); color: var(--accent); }
 .ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
@@ -5729,11 +5760,17 @@ Object.assign(TRANSLATIONS.fr, {
   rt_settings: 'Profil',
   rt_hero_done: 'Routine faite',
   rt_setup_sub2: "Touche tes thèmes dans l'ordre de ta séance.",
-  ls_title_1: 'Que veux-tu',
-  ls_title_2: 'écouter ?',
-  ls_repeat: 'Tes affirmations en boucle, à ton rythme.',
-  ls_challenge: 'Vise {n} répétitions.',
-  ls_sats: 'Endors-toi en écoutant tes affirmations.',
+  lx_title_1: 'Ton',
+  lx_title_2: 'moment',
+  lx_intro: 'Choisis, et laisse-toi porter.',
+  lx_last: 'Dernière fois',
+  lx_repeat_t: 'En boucle',
+  lx_repeat_s: 'Tes affirmations, encore et encore, à ton rythme.',
+  lx_ch_t: '{n} fois',
+  lx_ch_s: 'Lance ton défi, une répétition à la fois.',
+  lx_ch_s_on: 'Déjà {c} répétitions. Continue !',
+  lx_sats_t: "Pour t'endormir",
+  lx_sats_s: "Tes affirmations t'accompagnent jusqu'au sommeil.",
   ls_back: 'Revenir au choix',
   rt_setup_min_l: 'Minutes par thème',
   rt_setup_s_l: 'Séances par jour',
@@ -5794,11 +5831,17 @@ Object.assign(TRANSLATIONS.en, {
   rt_settings: 'Profile',
   rt_hero_done: 'Routine done',
   rt_setup_sub2: 'Tap your themes in the order of your session.',
-  ls_title_1: 'What do you want',
-  ls_title_2: 'to hear?',
-  ls_repeat: 'Your affirmations on repeat, at your own pace.',
-  ls_challenge: 'Aim for {n} repetitions.',
-  ls_sats: 'Fall asleep listening to your affirmations.',
+  lx_title_1: 'Your',
+  lx_title_2: 'moment',
+  lx_intro: 'Choose, and let yourself be carried.',
+  lx_last: 'Last time',
+  lx_repeat_t: 'On repeat',
+  lx_repeat_s: 'Your affirmations, again and again, at your own pace.',
+  lx_ch_t: '{n} times',
+  lx_ch_s: 'Start your challenge, one repetition at a time.',
+  lx_ch_s_on: 'Already {c} repetitions. Keep going!',
+  lx_sats_t: 'To fall asleep',
+  lx_sats_s: 'Your affirmations stay with you until you sleep.',
   ls_back: 'Back to the choice',
   rt_setup_min_l: 'Minutes per theme',
   rt_setup_s_l: 'Sessions per day',
@@ -6262,25 +6305,71 @@ function playerModeChipsHTML() {
     <div class="ls-mode-title">${lsIcon(mode, 15)}<span>${LS_NAMES[mode]}</span></div>`;
 }
 
-// La page de choix d'Écouter
+// La page de choix d'Écouter (v1.42.0) : trois cartes vivantes
+function lsShortN(n) {
+  if (n >= 10000) return Math.round(n / 1000) + 'K';
+  if (n >= 1000) return (Math.round(n / 100) / 10).toString().replace('.', state.settings.language === 'en' ? '.' : ',') + 'K';
+  return String(n);
+}
 function renderListenHome() {
   const page = document.getElementById('page-listen');
   if (!page) return;
   const last = state.ui.playerMode || 'repeat';
   const ch = state.challenge || {};
-  const target = ch.target || 10000;
-  const pct = Math.min(100, Math.round((ch.count || 0) / target * 100));
-  const card = (m, desc, extra) => `<button class="ls-card ${m === last ? 'last' : ''}" type="button" data-ls="${m}">
-      <span class="ls-ico">${lsIcon(m, 24)}</span>
-      <span class="ls-txt"><b>${LS_NAMES[m]}</b><span>${escapeHtml(desc)}</span>${extra || ''}</span>
-      <span class="ls-arrow">›</span>
-    </button>`;
+  const target = ch.target || 10000, count = ch.count || 0;
+  const frac = Math.min(1, count / target);
+  const lastTag = m => m === last ? `<span class="lx-last">${t('lx_last')}</span>` : '';
+  const C = 2 * Math.PI * 46;
+  // Des étoiles toujours aux mêmes places
+  const stars = Array.from({ length: 16 }, (_, i) => {
+    const x = (i * 37 + 11) % 100, y = (i * 53 + 7) % 92, s = 1.5 + (i % 3) * 0.8;
+    return `<i style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${(i * 0.37 % 3).toFixed(2)}s"></i>`;
+  }).join('');
   page.innerHTML = `
     <div class="player-top"><div class="brand-logo">getmanifest</div></div>
-    <h1 class="h1 ls-h1">${t('ls_title_1')} <span class="dot">${t('ls_title_2')}</span></h1>
-    ${card('repeat', t('ls_repeat'))}
-    ${card('challenge', t('ls_challenge', { n: fmtN(target) }), (ch.count || 0) > 0 ? `<span class="ls-bar"><i style="width:${pct}%"></i></span><span class="ls-count">${fmtN(ch.count || 0)} / ${fmtN(target)}</span>` : '')}
-    ${card('sats', t('ls_sats'))}`;
+    <div class="lx-head">
+      <h1 class="h1">${t('lx_title_1')} <span class="dot">${t('lx_title_2')}</span></h1>
+      <p class="lx-intro">${t('lx_intro')}</p>
+    </div>
+    <button class="lx lx-repeat" type="button" data-ls="repeat" style="--d:0">
+      ${lastTag('repeat')}
+      <span class="lx-txt">
+        <span class="lx-kicker">${lsIcon('repeat', 13)} Repeat</span>
+        <b class="lx-title">${t('lx_repeat_t')}</b>
+        <span class="lx-sub">${t('lx_repeat_s')}</span>
+      </span>
+      <span class="lx-art lx-art-repeat" aria-hidden="true">
+        <svg class="lx-rings" viewBox="0 0 140 140"><circle class="r1" cx="70" cy="70" r="64"/><circle class="r2" cx="70" cy="70" r="54"/></svg>
+        <span class="lx-orb"></span>
+        <span class="lx-orb-ico">${lsIcon('repeat', 26)}</span>
+      </span>
+    </button>
+    <button class="lx lx-challenge" type="button" data-ls="challenge" style="--d:1">
+      ${lastTag('challenge')}
+      <span class="lx-txt">
+        <span class="lx-kicker">${lsIcon('challenge', 13)} Challenge</span>
+        <b class="lx-title">${t('lx_ch_t', { n: fmtN(target) })}</b>
+        <span class="lx-sub">${count > 0 ? t('lx_ch_s_on', { c: fmtN(count) }) : t('lx_ch_s')}</span>
+      </span>
+      <span class="lx-art" aria-hidden="true">
+        <svg class="lx-ring" viewBox="0 0 110 110">
+          <defs><linearGradient id="lxGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:var(--accent-light)"/><stop offset="100%" style="stop-color:var(--accent)"/></linearGradient></defs>
+          <circle class="lx-ring-track" cx="55" cy="55" r="46"/>
+          <circle class="lx-ring-fill" cx="55" cy="55" r="46" transform="rotate(-90 55 55)" style="--c:${C.toFixed(1)};--o:${(C * (1 - Math.max(frac, 0.015))).toFixed(1)}"/>
+        </svg>
+        <span class="lx-ring-mid"><b>${lsShortN(count)}</b><span>/ ${lsShortN(target)}</span></span>
+      </span>
+    </button>
+    <button class="lx lx-sats" type="button" data-ls="sats" style="--d:2">
+      ${lastTag('sats')}
+      <span class="lx-stars" aria-hidden="true">${stars}</span>
+      <span class="lx-txt">
+        <span class="lx-kicker">${lsIcon('sats', 13)} SATS</span>
+        <b class="lx-title">${t('lx_sats_t')}</b>
+        <span class="lx-sub">${t('lx_sats_s')}</span>
+      </span>
+      <span class="lx-art" aria-hidden="true"><span class="lx-halo"></span><span class="lx-moon"></span></span>
+    </button>`;
   page.querySelectorAll('[data-ls]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.ls;
     // Le même mode : on retrouve le lecteur tel quel (rien n'est coupé)
