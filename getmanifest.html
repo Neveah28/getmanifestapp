@@ -4899,6 +4899,84 @@ body.me-hidden .me-btn { display: none; }
 .st-badge.ok .st-badge-disc { border: none; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent-light) 55%, transparent), color-mix(in srgb, var(--accent) 28%, transparent) 72%); box-shadow: 0 0 14px var(--accent-glow), inset 0 0 0 1.5px color-mix(in srgb, var(--accent-light) 70%, transparent); animation: stPop 0.5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 0.04s); }
 .st-badge-n { font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--text-dim); }
 .st-badge.ok .st-badge-n { color: var(--text-soft); }
+/* v1.43.0 : suivi, records, joker, bilan, défi du mois */
+.st-card { background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 18px; padding: 16px; }
+.st-chart { background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 18px; padding: 14px 14px 12px; margin-bottom: 10px; }
+.st-seg { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text-dim) 14%, transparent); margin-bottom: 14px; }
+.st-seg-b { flex: 1; border: none; background: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-soft); padding: 7px 4px; border-radius: 999px; cursor: pointer; }
+.st-seg-b.on { background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: var(--btn-text); box-shadow: 0 0 10px var(--accent-glow); }
+.st-chart-sum { font-size: 13px; color: var(--text-soft); margin-bottom: 12px; line-height: 1.35; }
+.st-chart-sum b { font-size: 20px; font-weight: 800; color: var(--text-strong); margin-right: 2px; }
+.st-chart-sum span { display: block; font-size: 12px; color: var(--text-dim); }
+.st-cbars { display: flex; align-items: stretch; gap: 6px; height: 140px; }
+.st-cbars.n30 { gap: 2px; }
+.st-cbars.n12 { gap: 4px; }
+.st-cb { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0; border: none; background: none; cursor: pointer; font-family: inherit; }
+.st-cb-col { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid color-mix(in srgb, var(--text-dim) 35%, transparent); }
+.st-cb-col i { display: block; width: 100%; max-width: 30px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--accent-light), var(--accent)); opacity: 0.8; }
+.st-cbars.n30 .st-cb-col i { border-radius: 2px 2px 0 0; }
+.st-cb.now .st-cb-col i, .st-cb.sel .st-cb-col i { opacity: 1; box-shadow: 0 0 10px var(--accent-glow); }
+.st-cb.sel .st-cb-col { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 4px 4px 0 0; }
+.st-cb-col em { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--text-soft); margin-bottom: 3px; white-space: nowrap; }
+.st-cb-l { height: 16px; margin-top: 5px; font-size: 10.5px; font-weight: 700; color: var(--text-dim); text-align: center; white-space: nowrap; }
+.st-cb.now .st-cb-l { color: var(--accent); }
+.st-tip { min-height: 18px; margin-top: 8px; font-size: 12px; color: var(--text-dim); text-align: center; }
+.st-tip.on { color: var(--text-strong); font-weight: 700; }
+.st-mchip em { font-style: normal; font-size: 11.5px; color: var(--text-dim); line-height: 1.3; }
+.st-mchip em.up { color: var(--accent); font-weight: 700; }
+.st-mchip b { font-size: 18px; }
+.st-recs { margin-bottom: 0; }
+.st-rec b { font-size: 16px; }
+.st-rec small { font-size: 10.5px; color: var(--text-dim); }
+.st-defi { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 18px; background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 60%), var(--card-bg); box-shadow: var(--card-shadow); border: 1px solid color-mix(in srgb, var(--accent-light) 35%, transparent); }
+.st-defi-e { flex: none; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; border: 1.5px dashed var(--line); }
+.st-defi.won .st-defi-e { border: none; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent-light) 55%, transparent), color-mix(in srgb, var(--accent) 28%, transparent) 72%); box-shadow: 0 0 14px var(--accent-glow); }
+.st-defi-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.st-defi-b b { font-size: 16px; color: var(--text-strong); }
+.st-defi-b > span:not(.st-lvl-prog) { font-size: 13px; color: var(--text-soft); }
+.st-defi-b .st-lvl-prog { margin-top: 8px; }
+.st-defi-b em { font-style: normal; font-size: 12px; color: var(--text-dim); margin-top: 5px; }
+.st-defi-wins { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--text-dim); }
+.st-defi-wins > span { width: 100%; }
+.st-defi-wins i { font-style: normal; font-size: 22px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.st-defi-wins small { font-size: 10px; color: var(--text-soft); }
+.st-mo-wait { margin: 0; font-size: 13px; color: var(--text-dim); line-height: 1.45; }
+.st-mo-fav { font-size: 14px; font-weight: 700; color: var(--text-strong); margin-bottom: 12px; }
+.st-mo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.st-mo-c { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: 14px; border: 1px solid transparent; }
+.st-mo-c.on { border-color: color-mix(in srgb, var(--accent-light) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.st-mo-e { font-size: 22px; }
+.st-mo-c b { font-size: 15px; color: var(--text-strong); }
+.st-mo-c.on b { color: var(--accent); }
+.st-mo-c span:last-child { font-size: 11px; color: var(--text-dim); }
+.st-recap-btn { margin: 4px 0 10px; }
+.rt-chips.three { grid-template-columns: 1fr 1fr 1fr; }
+.rt-chips.three .rt-chip b { font-size: 19px; }
+.rt-joker { border: none; text-align: left; font-family: inherit; cursor: pointer; }
+.rt-joker.used b { opacity: 0.5; }
+.rt-wd.joker svg text { font-size: 15px; }
+/* Le bilan de la semaine */
+.gm-recap { padding-top: 26px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.gm-rc-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.gm-rc-dates { font-size: 14px; color: var(--text-soft); margin-top: 3px; }
+.gm-rc-big { font-size: 46px; font-weight: 800; line-height: 1.05; margin-top: 12px; color: var(--text-strong); }
+.gm-rc-lbl { font-size: 13px; color: var(--text-dim); }
+.gm-rc-cmp { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-soft); background: color-mix(in srgb, var(--text-dim) 14%, transparent); }
+.gm-rc-cmp.up { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.gm-rc-bars { display: flex; gap: 6px; height: 96px; margin: 16px 4px 4px; }
+.gm-rc-bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.gm-rc-bar i { width: 100%; max-width: 26px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--accent-light), var(--accent)); opacity: 0.55; }
+.gm-rc-bar.best i { opacity: 1; box-shadow: 0 0 10px var(--accent-glow); }
+.gm-rc-bar em { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--text-soft); margin-bottom: 3px; }
+.gm-rc-bar span { font-size: 10.5px; font-weight: 700; color: var(--text-dim); margin-top: 5px; }
+.gm-rc-tiles { display: flex; gap: 6px; margin-top: 14px; }
+.gm-rc-t { flex: 1; min-width: 0; padding: 10px 4px; border-radius: 14px; background: var(--card-bg); display: flex; flex-direction: column; gap: 2px; }
+.gm-rc-t b { font-size: 15px; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-rc-t span { font-size: 11px; color: var(--text-dim); }
+.gm-rc-h { margin-top: 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); }
+.gm-rc-wins { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.gm-rc-win { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-strong); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent-light) 45%, transparent); }
+.gm-rc-msg { font-size: 15px; line-height: 1.5; margin: 16px 0 18px; color: var(--text); }
 .ls-back { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--text-soft); background: color-mix(in srgb, var(--card-bg) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .ls-back:active { transform: scale(0.92); color: var(--accent); }
 .ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
@@ -4970,7 +5048,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.42.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.43.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5861,6 +5939,23 @@ Object.assign(TRANSLATIONS.fr, {
   me_level: 'Niveau {n}', me_settings: 'Réglages',
   st_badges: 'Tes badges', st_lvl_next: 'Encore {n} avant {name}',
   badge_secret: 'Secret', badge_secret_desc: 'Badge secret : continue, tu vas le découvrir…',
+  st_follow: 'Ton suivi', st_r_w: '7 jours', st_r_m: '30 jours', st_r_y: '12 mois',
+  st_sum_w: 'affirmations ces 7 jours', st_sum_m: 'affirmations ces 30 jours', st_sum_y: 'affirmations en 12 mois',
+  st_avg: 'En moyenne {n} par jour', st_avg_m: 'En moyenne {n} par mois', st_tap: 'Touche une barre pour voir le chiffre',
+  st_month: 'Ce mois-ci', st_m_up: '▲ {p} % de plus qu\'en {m} à la même date', st_m_down: '▼ {p} % de moins qu\'en {m} à la même date', st_m_same: 'Autant qu\'en {m} à la même date',
+  st_rt_month: 'Routine ce mois-ci', st_rt_month_v: 'jours complets',
+  st_records: 'Tes records', st_rec_day: 'plus grosse journée', st_rec_sess: 'plus longue écoute', st_rec_streak: 'plus longue série', st_rec_streak_rt: 'plus longue série de routine', st_rec_soon: 'dès ta prochaine écoute',
+  st_pl: 'Tes playlists', st_pl_sub: 'temps de voix écouté',
+  st_moment: 'Ton moment préféré', st_mo_0: 'Matin', st_mo_1: 'Après-midi', st_mo_2: 'Soir', st_mo_3: 'Nuit',
+  st_mo_in_0: 'le matin', st_mo_in_1: "l'après-midi", st_mo_in_2: 'le soir', st_mo_in_3: 'la nuit', st_mo_fav: 'Tu écoutes surtout {m}',
+  st_mo_wait: "L'app note l'heure de tes écoutes depuis cette version : ton moment préféré s'affichera après quelques écoutes.",
+  defi_h: 'Défi du mois', defi_rt: '{n} jours de routine complète', defi_days: "{n} jours avec l'app", defi_left: 'encore {n} jours', defi_last: 'dernier jour', defi_won: 'Réussi ✓',
+  defi_lost: 'plus possible ce mois-ci, le prochain arrive le 1er', defi_wins: 'Tes défis réussis',
+  recap_btn: 'Revoir mon bilan de la semaine', recap_k: 'Ton bilan de la semaine', recap_dates: 'du {a} au {b}', recap_lbl: 'affirmations',
+  recap_up: '▲ {p} % de plus que la semaine d\'avant', recap_down: '▼ {p} % de moins que la semaine d\'avant', recap_same: 'Autant que la semaine d\'avant',
+  recap_time: "d'écoute", recap_rt: 'jours de routine', recap_best: 'ton meilleur jour', recap_new: 'Gagnés cette semaine',
+  recap_msgs: "Chaque affirmation de cette semaine s'est ancrée un peu plus. Tu peux être fière de toi.|Semaine après semaine, tu construis ta nouvelle réalité. Continue, ça marche.|Tu as pris du temps pour toi cette semaine. C'est comme ça que tout change.|Une nouvelle semaine commence : garde ce bel élan.",
+  rt_joker: 'joker de la semaine', rt_joker_info: 'Un joker 🛡️ par semaine : si tu rates un jour, il sauve ta série tout seul.', rt_joker_used: 'Ton joker de la semaine a déjà sauvé ta série. Il revient lundi.',
   st_title_1: 'Ton',
   st_title_2: 'parcours',
   st_kicker: 'Depuis le début',
@@ -5953,6 +6048,23 @@ Object.assign(TRANSLATIONS.en, {
   me_level: 'Level {n}', me_settings: 'Settings',
   st_badges: 'Your badges', st_lvl_next: '{n} more to reach {name}',
   badge_secret: 'Secret', badge_secret_desc: 'Secret badge: keep going, you will find it…',
+  st_follow: 'Your progress', st_r_w: '7 days', st_r_m: '30 days', st_r_y: '12 months',
+  st_sum_w: 'affirmations these 7 days', st_sum_m: 'affirmations these 30 days', st_sum_y: 'affirmations in 12 months',
+  st_avg: 'On average {n} a day', st_avg_m: 'On average {n} a month', st_tap: 'Tap a bar to see the number',
+  st_month: 'This month', st_m_up: '▲ {p} % more than {m} at the same date', st_m_down: '▼ {p} % less than {m} at the same date', st_m_same: 'Same as {m} at the same date',
+  st_rt_month: 'Routine this month', st_rt_month_v: 'full days',
+  st_records: 'Your records', st_rec_day: 'biggest day', st_rec_sess: 'longest listen', st_rec_streak: 'longest streak', st_rec_streak_rt: 'longest routine streak', st_rec_soon: 'from your next listen',
+  st_pl: 'Your playlists', st_pl_sub: 'voice time listened',
+  st_moment: 'Your favourite moment', st_mo_0: 'Morning', st_mo_1: 'Afternoon', st_mo_2: 'Evening', st_mo_3: 'Night',
+  st_mo_in_0: 'in the morning', st_mo_in_1: 'in the afternoon', st_mo_in_2: 'in the evening', st_mo_in_3: 'at night', st_mo_fav: 'You mostly listen {m}',
+  st_mo_wait: 'The app records the time of your listens from this version: your favourite moment will show after a few listens.',
+  defi_h: 'Monthly challenge', defi_rt: '{n} full routine days', defi_days: '{n} days with the app', defi_left: '{n} days left', defi_last: 'last day', defi_won: 'Done ✓',
+  defi_lost: 'no longer possible this month, the next one starts on the 1st', defi_wins: 'Your challenges won',
+  recap_btn: 'See my weekly recap again', recap_k: 'Your weekly recap', recap_dates: '{a} to {b}', recap_lbl: 'affirmations',
+  recap_up: '▲ {p} % more than the week before', recap_down: '▼ {p} % less than the week before', recap_same: 'Same as the week before',
+  recap_time: 'listened', recap_rt: 'routine days', recap_best: 'your best day', recap_new: 'Won this week',
+  recap_msgs: 'Every affirmation this week sank in a little deeper. Be proud of yourself.|Week after week, you build your new reality. Keep going, it works.|You took time for yourself this week. That is how everything changes.|A new week begins: keep this beautiful momentum.',
+  rt_joker: 'weekly joker', rt_joker_info: 'One joker 🛡️ a week: if you miss a day, it saves your streak on its own.', rt_joker_used: 'Your joker already saved your streak this week. It comes back on Monday.',
   st_title_1: 'Your',
   st_title_2: 'journey',
   st_kicker: 'Since the beginning',
@@ -7113,12 +7225,7 @@ function rtArcPath(cx, cy, r, a0, a1) {
   return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
 // Jours d'affilée (aujourd'hui compte s'il est fait, sinon on part d'hier)
-function rtStreak() {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  let d = rtDayDone(routineDateKey(today)) ? today : routineAddDays(today, -1), n = 0;
-  while (n < 3650 && rtDayDone(routineDateKey(d))) { n++; d = routineAddDays(d, -1); }
-  return n;
-}
+function rtStreak() { return rtStreakInfo().cur; }  // v1.43.0 : avec le joker
 let rtTodayQuiet = false; // vrai quand la page se remet à jour toute seule : pas d'animation
 function rtHeroHTML(cfg, p, k, nx) {
   const S = cfg.seances, T = p.length, full = cfg.minutes * 60000;
@@ -7169,7 +7276,8 @@ function rtHeroHTML(cfg, p, k, nx) {
     <div class="rt-hero-center">${center}</div>
   </div>`;
 }
-function rtWeekHTML(cfg, k) {
+function rtWeekHTML(cfg, k, J) {
+  J = J || {};
   const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
   const mon = routineMonday(new Date());
   let html = '', nDone = 0;
@@ -7180,6 +7288,7 @@ function rtWeekHTML(cfg, k) {
     if (ok) nDone++;
     const started = !ok && !future && rtDayStarted(dk);
     const c = 2 * Math.PI * 14;
+    if (J[dk]) { html += `<div class="rt-wd joker" title="${escapeHtml(t('rt_joker'))}"><svg viewBox="0 0 36 36"><circle class="rt-wd-track" cx="18" cy="18" r="14"/><text x="18" y="23">🛡️</text></svg><span>${d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase()}</span></div>`; continue; }
     html += `<div class="rt-wd ${ok ? 'ok' : ''} ${future ? 'future' : ''} ${dk === k ? 'today' : ''}">
       <svg viewBox="0 0 36 36"><circle class="rt-wd-track" cx="18" cy="18" r="14"/>
         ${frac > 0 || started ? `<circle class="rt-wd-fill" cx="18" cy="18" r="14" stroke-dasharray="${(c * Math.max(frac, 0.08)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 18 18)"/>` : ''}
@@ -7216,11 +7325,15 @@ function renderToday() {
         const label = playerState.rt ? t('rt_back') : started ? t('rt_continue', { name: rtGroupName(nx.gid) }) : (cfg.seances > 1 ? t('rt_start_s', { s: rtSeanceLabel(nx.s) }) : t('rt_start'));
         body += `<button class="btn-primary rt-cta" type="button" id="rt-go"><span class="rt-cta-ico">▶</span>${escapeHtml(label)}</button>`;
       }
-      const streak = rtStreak();
-      const wk = rtWeekHTML(cfg, k);
-      body += `<div class="rt-chips">
+      const si = rtStreakInfo();
+      const streak = si.cur;
+      const wk = rtWeekHTML(cfg, k, si.jokers);
+      const monK = routineDateKey(routineMonday(new Date()));
+      const jUsed = Object.keys(si.jokers).some(x => x >= monK);
+      body += `<div class="rt-chips three">
         <div class="rt-chip ${streak > 0 ? 'hot' : ''}"><b>🔥 ${streak}</b><span>${t(streak === 1 ? 'rt_streak_1' : 'rt_streak')}</span></div>
         <div class="rt-chip"><b>${wk.nDone}/7</b><span>${t('rt_week_n')}</span></div>
+        <button type="button" class="rt-chip rt-joker ${jUsed ? 'used' : ''}" id="rt-joker"><b>🛡️ ${jUsed ? 0 : 1}</b><span>${t('rt_joker')}</span></button>
       </div>`;
       // Les séances, comme une petite frise
       body += `<div class="rt-timeline">`;
@@ -7742,6 +7855,7 @@ async function resumePlayback() {
 function endPlaybackSession() {
   // v1.41.0 : on garde le temps du thème en cours ; on quitte la routine sauf si on passe au thème suivant
   try { rtRecord(); } catch(e) {}
+  if (!rtSwitching) { try { gmSessEnd(); } catch(e) {} }
   if (!rtSwitching) playerState.rt = null;
   // Garde le compteur de la session comme "dernière session"
   playerState.lastSessionCount = playerState.totalPlayed || 0;
@@ -8484,6 +8598,7 @@ function trackPlayN(aff, n) {
       if (!state.stats.byDay) state.stats.byDay = {};
       if (!state.stats.byDay[today]) state.stats.byDay[today] = { plays: 0, loops: 0, seconds: 0 };
       state.stats.byDay[today].plays += bulk;
+      try { gmHourPlay(bulk); } catch(e) {}
     }
   }
 }
@@ -9189,7 +9304,7 @@ function gmFlagsOnPlay() {
   if (state.ui.playerMode === 'sats') f.sats = 1;
 }
 // Nouveaux badges et nouveau niveau : on les fête (jamais pendant une écoute ; la première fois, le passé est débloqué sans fête)
-function gmCheck() {
+function gmCheckBadges() {
   if (playerState.playing) return;
   const s = state.stats;
   if (!s) return;
@@ -9199,7 +9314,7 @@ function gmCheck() {
   fresh.forEach(b => { got[b.id] = Date.now(); });
   const L = gmLevel(c.total);
   const prev = s.gmLevel || 0;
-  if (!s.gmInit) { s.gmInit = 1; s.gmLevel = L.n; saveState(); return; }
+  if (!s.gmInit) { s.gmInit = 1; s.gmInitAt = Date.now(); s.gmLevel = L.n; saveState(); return; }
   if (!fresh.length && L.n <= prev) return;
   s.gmLevel = Math.max(prev, L.n);
   saveState();
@@ -9208,13 +9323,452 @@ function gmCheck() {
   if (fresh.length > 2) celebrate('badges', { emoji: '🏅', n: fresh.length, list: fresh.map(b => b.e + ' ' + gmBadgeText(b)[0]).join(', ') });
   else fresh.forEach(b => { const tx = gmBadgeText(b); celebrate('badge', { emoji: b.e, name: tx[0], desc: tx[1] }); });
 }
+// ============================================================
+// v1.43.0 : SUIVI, RECORDS, JOKER, BILAN DE LA SEMAINE, DÉFI DU MOIS
+// stats.byHour = [écoutes par heure, 24 cases] (rempli depuis la v1.43.0)
+// stats.recs = { day: {v, d}, sess: {v (ms), d, fete}, streak: {v, d} }
+// stats.monthWins = { 'AAAA-MM': date } ; stats.recapSeen = lundi de la dernière semaine montrée ; stats.jokerSeen = dernier joker annoncé
+// ============================================================
+function gmLang() { return state.settings.language === 'en' ? 'en-GB' : 'fr-FR'; }
+function gmHourPlay(n) {
+  const s = state.stats; if (!s || !n) return;
+  if (!Array.isArray(s.byHour) || s.byHour.length !== 24) s.byHour = Array(24).fill(0);
+  s.byHour[new Date().getHours()] += n;
+}
+// La durée de l'écoute en cours, sans les pauses (pour le record « plus longue écoute »)
+let gmSess = { ms: 0, last: 0 };
+setInterval(() => {
+  const now = Date.now();
+  if (playerState.playing && !playerState.paused) {
+    if (gmSess.last) gmSess.ms += Math.min(now - gmSess.last, 3600000);
+    gmSess.last = now;
+  } else gmSess.last = 0;
+}, 1000);
+function gmSessEnd() {
+  const ms = gmSess.ms; gmSess = { ms: 0, last: 0 };
+  if (ms < 60000 || !state.stats) return;
+  const r = gmRecs();
+  if (ms > r.sess.v) {
+    const was = r.sess.v;
+    r.sess = { v: ms, d: todayKey() };
+    if (was >= 5 * 60000) r.sess.fete = 1;
+    saveState();
+  }
+}
+// La série de la routine, avec le joker : un jour raté par semaine (lundi → dimanche) ne casse pas la série.
+// Calculée du premier jour à aujourd'hui : le passé ne bouge plus.
+function rtStreakInfo() {
+  const out = { cur: 0, best: 0, bestD: '', jokers: {} };
+  if (!rtCfg()) return out;
+  const keys = Object.keys(state.stats.rtDays || {}).sort();
+  if (!keys.length) return out;
+  const tk = todayKey();
+  let d = new Date(keys[0] + 'T00:00:00');
+  let run = 0, prevJ = false;
+  const used = {};
+  for (let i = 0; i < 4000; i++) {
+    const k = routineDateKey(d);
+    if (k > tk) break;
+    if (rtDayDone(k)) {
+      run++; prevJ = false;
+      if (run > out.best) { out.best = run; out.bestD = k; }
+    } else if (k !== tk) {
+      const mk = routineDateKey(routineMonday(d));
+      if (run > 0 && !prevJ && !used[mk]) { used[mk] = k; out.jokers[k] = 1; prevJ = true; }
+      else { run = 0; prevJ = false; }
+    }
+    d = routineAddDays(d, 1);
+  }
+  out.cur = run;
+  return out;
+}
+function gmStreakNow() { return rtCfg() ? rtStreakInfo().cur : (state.stats.streak || 0); }
+function gmStreakBest() { return rtCfg() ? rtStreakInfo().best : Math.max(stBestStreak(state.stats.byDay), state.stats.streak || 0); }
+function gmRecs() {
+  const s = state.stats;
+  if (!s.recs) {
+    // La plus grosse journée : on relit tous les jours (bestDay n'est pas toujours à jour)
+    let dv = (s.bestDay && s.bestDay.plays) || 0, dd = (s.bestDay && s.bestDay.date) || '';
+    Object.entries(s.byDay || {}).forEach(([k, x]) => { if (((x || {}).plays || 0) > dv) { dv = x.plays; dd = k; } });
+    s.recs = {
+      day: { v: dv, d: dd },
+      sess: { v: 0, d: '' },
+      streak: { v: gmStreakBest(), d: '' }
+    };
+  }
+  return s.recs;
+}
+// Les records battus depuis la dernière fois : [[sorte, valeur]] (le premier passage les note sans fête)
+function gmRecCheck() {
+  const s = state.stats;
+  const fresh = !s.recs;
+  const r = gmRecs();
+  if (fresh) return [];
+  const out = [];
+  const tk = todayKey();
+  const dayN = ((s.byDay || {})[tk] || {}).plays || 0;
+  if (dayN > r.day.v) {
+    if (r.day.d !== tk && r.day.v >= 20) out.push(['rec_day', fmtN(dayN)]);
+    r.day = { v: dayN, d: tk };
+  }
+  const st = gmStreakNow();
+  if (st > r.streak.v) {
+    if (r.streak.d !== tk && r.streak.v >= 3) out.push(['rec_streak', st]);
+    r.streak = { v: st, d: tk };
+  }
+  if (r.sess.fete) { delete r.sess.fete; out.push(['rec_sess', fmtListenTime(Math.round(r.sess.v / 1000))]); }
+  return out;
+}
+
+// Le défi du mois : un par mois, avec son badge
+const GM_MONTH = [
+  ['rt', 20, '❄️'], ['days', 24, '💗'], ['rt', 22, '🌱'], ['days', 26, '🌷'], ['rt', 22, '🌼'], ['days', 26, '☀️'],
+  ['rt', 20, '🌊'], ['days', 25, '🌻'], ['rt', 22, '🍂'], ['days', 27, '🎃'], ['rt', 22, '🍁'], ['rt', 20, '🎄']
+];
+function gmMonthTitle(y, m) {
+  const name = new Date(y, m, 1).toLocaleDateString(gmLang(), { month: 'long' });
+  if (state.settings.language === 'en') return name + ' challenge';
+  return 'Défi ' + (/^[aeiouyéèâ]/i.test(name) ? "d'" : 'de ') + name;
+}
+function gmMonth() {
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth();
+  const def = GM_MONTH[m];
+  const type = def[0] === 'rt' && rtCfg() ? 'rt' : 'days';
+  const goal = def[1];
+  const last = new Date(y, m + 1, 0).getDate();
+  const tk = todayKey();
+  let n = 0, todayOk = false;
+  for (let dd = 1; dd <= last; dd++) {
+    const k = routineDateKey(new Date(y, m, dd));
+    if (k > tk) break;
+    const ok = type === 'rt' ? rtDayDone(k) : ((((state.stats.byDay || {})[k] || {}).plays || 0) > 0);
+    if (ok) { n++; if (k === tk) todayOk = true; }
+  }
+  const key = y + '-' + String(m + 1).padStart(2, '0');
+  const left = last - now.getDate();                 // les jours après aujourd'hui
+  const possible = n + left + (todayOk ? 0 : 1) >= goal;
+  return { key, y, m, type, goal, n, emoji: def[2], left, possible, title: gmMonthTitle(y, m), won: !!(state.stats.monthWins || {})[key] };
+}
+function gmMonthWhat(M) { return t(M.type === 'rt' ? 'defi_rt' : 'defi_days', { n: M.goal }); }
+
+// Les chiffres d'une semaine (lundi → dimanche)
+function gmWeekData(mon) {
+  const byDay = state.stats.byDay || {};
+  const cfg = rtCfg();
+  let plays = 0, sec = 0, best = null, rt = 0;
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = routineAddDays(mon, i), k = routineDateKey(d), x = byDay[k] || {};
+    const p = x.plays || 0;
+    plays += p; sec += x.seconds || 0;
+    days.push({ d, k, p });
+    if (p > 0 && (!best || p > best.p)) best = { d, k, p };
+    if (cfg && rtDayDone(k)) rt++;
+  }
+  return { plays, sec, best, rt, days };
+}
+// Le dimanche à partir de 18 h : la semaine qui finit ; sinon la semaine d'avant
+function gmRecapMonday() {
+  const now = new Date();
+  if (now.getDay() === 0 && now.getHours() >= 18) return routineMonday(now);
+  return routineAddDays(routineMonday(now), -7);
+}
+// Les badges et niveaux gagnés pendant la semaine (pas ceux débloqués d'un coup à la première ouverture)
+function gmWeekWins(mon, w) {
+  const s = state.stats;
+  const a = mon.getTime(), b = routineAddDays(mon, 7).getTime();
+  const got = s.gmBadges || {};
+  const initAt = s.gmInitAt || 0;
+  const badges = GM_BADGES.filter(x => got[x.id] && got[x.id] > initAt && got[x.id] >= a && got[x.id] < b);
+  const endK = routineDateKey(routineAddDays(mon, 7));
+  let after = 0;
+  Object.keys(s.byDay || {}).forEach(k => { if (k >= endK) after += (s.byDay[k] || {}).plays || 0; });
+  const endTotal = Math.max(0, (s.totalPlays || 0) - after);
+  const L0 = gmLevel(Math.max(0, endTotal - w.plays)), L1 = gmLevel(endTotal);
+  const month = Object.entries(s.monthWins || {}).filter(([, ts]) => ts >= a && ts < b).map(([k]) => GM_MONTH[Number(k.slice(5)) - 1][2]);
+  return { badges, level: L1.n > L0.n ? L1 : null, month };
+}
+function gmRecapOpen(mon) {
+  const w = gmWeekData(mon);
+  const prev = gmWeekData(routineAddDays(mon, -7));
+  const wins = gmWeekWins(mon, w);
+  const lang = gmLang();
+  const sun = routineAddDays(mon, 6);
+  const fmtD = (d, o) => d.toLocaleDateString(lang, o);
+  const dates = t('recap_dates', { a: fmtD(mon, { day: 'numeric', month: mon.getMonth() === sun.getMonth() ? undefined : 'long' }), b: fmtD(sun, { day: 'numeric', month: 'long' }) });
+  let cmp = '';
+  if (prev.plays > 0) {
+    const p = Math.round((w.plays - prev.plays) / prev.plays * 100);
+    cmp = p > 0 ? `<div class="gm-rc-cmp up">${t('recap_up', { p })}</div>` : p < 0 ? `<div class="gm-rc-cmp">${t('recap_down', { p: -p })}</div>` : `<div class="gm-rc-cmp">${t('recap_same')}</div>`;
+  }
+  const maxP = Math.max(1, ...w.days.map(x => x.p));
+  const bars = w.days.map(x => {
+    const isBest = w.best && x.k === w.best.k;
+    const h = x.p ? Math.max(6, Math.round(x.p / maxP * 100)) : 0;
+    return `<div class="gm-rc-bar ${isBest ? 'best' : ''}" title="${escapeHtml(fmtD(x.d, { weekday: 'long' }))} : ${fmtN(x.p)}">
+      ${isBest ? `<em>${fmtN(x.p)}</em>` : ''}<i style="height:${h}%"></i><span>${fmtD(x.d, { weekday: 'narrow' }).toUpperCase()}</span></div>`;
+  }).join('');
+  const cfg = rtCfg();
+  const tiles = [
+    `<div class="gm-rc-t"><b>${fmtListenTime(w.sec)}</b><span>${t('recap_time')}</span></div>`,
+    cfg ? `<div class="gm-rc-t"><b>${w.rt}/7</b><span>${t('recap_rt')}</span></div>` : '',
+    w.best ? `<div class="gm-rc-t"><b>${escapeHtml(fmtD(w.best.d, { weekday: 'long' }))}</b><span>${t('recap_best')}</span></div>` : ''
+  ].join('');
+  const winItems = [];
+  if (wins.level) winItems.push(`<span class="gm-rc-win">${wins.level.emoji} ${escapeHtml(t('me_level', { n: wins.level.n }) + ' · ' + wins.level.name)}</span>`);
+  wins.month.forEach(e => winItems.push(`<span class="gm-rc-win">${e} ${escapeHtml(t('defi_h'))}</span>`));
+  wins.badges.forEach(b => winItems.push(`<span class="gm-rc-win">${b.e} ${escapeHtml(gmBadgeText(b)[0])}</span>`));
+  const msgs = t('recap_msgs').split('|');
+  const msg = msgs[(mon.getDate() + mon.getMonth()) % msgs.length];
+  const el = document.createElement('div');
+  el.className = 'celebrate-overlay gm-recap-ov';
+  el.innerHTML = `
+    <div class="celebrate-card gm-recap" role="dialog" aria-modal="true">
+      <div class="celebrate-sparkles" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
+      <div class="gm-rc-kicker">${t('recap_k')}</div>
+      <div class="gm-rc-dates">${escapeHtml(dates)}</div>
+      <div class="gm-rc-big">${fmtN(w.plays)}</div>
+      <div class="gm-rc-lbl">${t('recap_lbl')}</div>
+      ${cmp}
+      <div class="gm-rc-bars">${bars}</div>
+      <div class="gm-rc-tiles">${tiles}</div>
+      ${winItems.length ? `<div class="gm-rc-h">${t('recap_new')}</div><div class="gm-rc-wins">${winItems.join('')}</div>` : ''}
+      <p class="gm-rc-msg">${escapeHtml(msg)}</p>
+      <button type="button" class="btn-primary celebrate-ok">${escapeHtml(CELEBRATE_TEXTS[state.settings.language === 'en' ? 'en' : 'fr'].btn)}</button>
+    </div>`;
+  celebrateOpen = true;
+  document.body.appendChild(el);
+  el.querySelector('.celebrate-ok').addEventListener('click', () => { el.remove(); celebrateNext(); });
+}
+// Le bilan s'ouvre tout seul une fois par semaine (s'il y a eu des écoutes)
+function gmRecapCheck() {
+  const s = state.stats;
+  if (celebrateOpen || document.querySelector('.modal-overlay, .celebrate-overlay')) return;
+  if (currentTab === 'settings') return;
+  const mon = gmRecapMonday(), mk = routineDateKey(mon);
+  if (s.recapSeen === mk) return;
+  s.recapSeen = mk;
+  saveState();
+  if (gmWeekData(mon).plays > 0) gmRecapOpen(mon);
+}
+// Badges, niveau, records, joker, défi du mois, puis le bilan (jamais pendant une écoute)
+function gmCheck() {
+  if (playerState.playing) return;
+  const s = state.stats;
+  if (!s) return;
+  gmCheckBadges();
+  // Les badges débloqués d'un coup à la première ouverture ne comptent pas dans le bilan
+  if (s.gmInit && s.gmInitAt == null) {
+    const cnt = {};
+    Object.values(s.gmBadges || {}).forEach(ts => { cnt[ts] = (cnt[ts] || 0) + 1; });
+    const dup = Object.keys(cnt).filter(ts => cnt[ts] >= 2).map(Number).sort((a, b) => a - b);
+    s.gmInitAt = dup.length ? dup[0] : 0;
+  }
+  let changed = false;
+  gmRecCheck().forEach(([k, v]) => { changed = true; celebrate(k, { emoji: '🏆', v }); });
+  // Le joker vient de sauver la série
+  const si = rtStreakInfo();
+  const lastJ = Object.keys(si.jokers).sort().pop();
+  if (lastJ && lastJ !== s.jokerSeen) {
+    s.jokerSeen = lastJ; changed = true;
+    if (si.cur > 0 && lastJ >= routineDateKey(routineAddDays(new Date(), -3))) {
+      celebrate('joker', { emoji: '🛡️', d: new Date(lastJ + 'T12:00:00').toLocaleDateString(gmLang(), { weekday: 'long' }), n: si.cur });
+    }
+  }
+  // Le défi du mois
+  const M = gmMonth();
+  if (M.n >= M.goal && !M.won) {
+    if (!s.monthWins) s.monthWins = {};
+    s.monthWins[M.key] = Date.now(); changed = true;
+    celebrate('month', { emoji: M.emoji, title: M.title, what: gmMonthWhat(M) });
+  }
+  if (changed) saveState();
+  gmRecapCheck();
+}
+
+// ----- Ton parcours : les nouvelles parties -----
+function stSeries(range) {
+  const byDay = state.stats.byDay || {};
+  const lang = gmLang();
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const out = [];
+  if (range === 'y') {
+    const sums = {};
+    Object.keys(byDay).forEach(k => { const m = k.slice(0, 7); sums[m] = (sums[m] || 0) + ((byDay[k] || {}).plays || 0); });
+    for (let i = 11; i >= 0; i--) {
+      const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+      const m = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      out.push({ lbl: d.toLocaleDateString(lang, { month: 'narrow' }).toUpperCase(), tip: d.toLocaleDateString(lang, { month: 'long', year: 'numeric' }), p: sums[m] || 0, now: i === 0 });
+    }
+  } else {
+    const n = range === 'm' ? 30 : 7;
+    for (let i = n - 1; i >= 0; i--) {
+      const d = routineAddDays(today, -i), k = routineDateKey(d);
+      const lbl = n === 7 ? d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase() : (i % 7 === 0 ? String(d.getDate()) : '');
+      out.push({ lbl, tip: d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }), p: (byDay[k] || {}).plays || 0, now: i === 0 });
+    }
+  }
+  return out;
+}
+function stChartHTML(range) {
+  const ser = stSeries(range);
+  const sum = ser.reduce((a, x) => a + x.p, 0);
+  const maxP = Math.max(1, ...ser.map(x => x.p));
+  const bestI = ser.reduce((bi, x, i) => (x.p > (ser[bi] || { p: -1 }).p ? i : bi), 0);
+  const avg = Math.round(sum / ser.length);
+  const seg = ['w', 'm', 'y'].map(r => `<button type="button" class="st-seg-b ${r === range ? 'on' : ''}" data-st-range="${r}">${t('st_r_' + r)}</button>`).join('');
+  const bars = ser.map((x, i) => {
+    const h = x.p ? Math.max(3, Math.round(x.p / maxP * 100)) : 0;
+    const lab = i === bestI && x.p ? `<em>${stShort(x.p)}</em>` : '';
+    return `<button type="button" class="st-cb ${x.now ? 'now' : ''} ${x.p ? '' : 'zero'}" data-st-tip="${escapeHtml(x.tip)} : ${fmtN(x.p)}" aria-label="${escapeHtml(x.tip)} : ${fmtN(x.p)}">
+      <span class="st-cb-col">${lab}<i style="height:${h}%"></i></span><span class="st-cb-l">${x.lbl}</span></button>`;
+  }).join('');
+  return `<div class="st-seg" role="tablist">${seg}</div>
+    <div class="st-chart-sum"><b>${fmtN(sum)}</b> ${t('st_sum_' + range)}<span>${t(range === 'y' ? 'st_avg_m' : 'st_avg', { n: fmtN(avg) })}</span></div>
+    <div class="st-cbars n${ser.length}">${bars}</div>
+    <div class="st-tip" aria-live="polite">${t('st_tap')}</div>`;
+}
+function stMonthChips() {
+  const byDay = state.stats.byDay || {};
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth(), D = now.getDate();
+  const pre = (yy, mm) => yy + '-' + String(mm + 1).padStart(2, '0') + '-';
+  const cur = pre(y, m);
+  const pd = new Date(y, m - 1, 1), prevPre = pre(pd.getFullYear(), pd.getMonth());
+  let a = 0, b = 0;
+  Object.keys(byDay).forEach(k => {
+    const p = (byDay[k] || {}).plays || 0;
+    if (k.startsWith(cur)) a += p;
+    else if (k.startsWith(prevPre) && Number(k.slice(8)) <= D) b += p;
+  });
+  const pName = pd.toLocaleDateString(gmLang(), { month: 'long' });
+  let cmp = '';
+  if (b > 0) {
+    const p = Math.round((a - b) / b * 100);
+    cmp = p > 0 ? `<em class="up">${t('st_m_up', { p, m: pName })}</em>` : p < 0 ? `<em>${t('st_m_down', { p: -p, m: pName })}</em>` : `<em>${t('st_m_same', { m: pName })}</em>`;
+  }
+  let chips = `<div class="st-chip st-mchip"><span>${t('st_month')}</span><b>${fmtN(a)}</b>${cmp}</div>`;
+  const cfg = rtCfg();
+  if (cfg) {
+    let n = 0;
+    for (let dd = 1; dd <= D; dd++) if (rtDayDone(routineDateKey(new Date(y, m, dd)))) n++;
+    chips += `<div class="st-chip st-mchip"><span>${t('st_rt_month')}</span><b>${n} / ${D}</b><em>${t('st_rt_month_v')}</em></div>`;
+  }
+  return `<div class="st-chips">${chips}</div>`;
+}
+function stDefiHTML() {
+  const M = gmMonth();
+  const pct = Math.min(100, Math.round(M.n / M.goal * 100));
+  const done = M.won || M.n >= M.goal;
+  const right = done ? t('defi_won') : M.left > 0 ? t('defi_left', { n: M.left + 1 }) : t('defi_last');
+  const wins = Object.keys(state.stats.monthWins || {}).sort();
+  const lang = gmLang();
+  const winsRow = wins.length ? `<div class="st-defi-wins"><span>${t('defi_wins')}</span>${wins.map(k => {
+    const d = new Date(Number(k.slice(0, 4)), Number(k.slice(5)) - 1, 1);
+    return `<i title="${escapeHtml(d.toLocaleDateString(lang, { month: 'long', year: 'numeric' }))}">${GM_MONTH[d.getMonth()][2]}<small>${escapeHtml(d.toLocaleDateString(lang, { month: 'short' }))}</small></i>`;
+  }).join('')}</div>` : '';
+  return `<div class="st-sec">
+    <div class="st-sec-h"><span>${t('defi_h')}</span><em>${right}</em></div>
+    <div class="st-defi ${done ? 'won' : ''}">
+      <div class="st-defi-e">${M.emoji}</div>
+      <div class="st-defi-b">
+        <b>${escapeHtml(M.title)}</b>
+        <span>${escapeHtml(gmMonthWhat(M))}</span>
+        <span class="st-lvl-prog"><i style="width:${pct}%"></i></span>
+        <em>${M.n} / ${M.goal}${!done && !M.possible ? ' · ' + t('defi_lost') : ''}</em>
+      </div>
+    </div>
+    ${winsRow}
+  </div>`;
+}
+function stRecordsHTML() {
+  const r = gmRecs();
+  const lang = gmLang();
+  const dTxt = k => k ? new Date(k + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'short' }) : '';
+  const best = Math.max(r.streak.v, gmStreakBest());
+  const card = (v, l, d) => `<div class="st-t st-rec"><b>${v}</b><span>${l}</span>${d ? `<small>${escapeHtml(d)}</small>` : ''}</div>`;
+  return `<div class="st-sec">
+    <div class="st-sec-h"><span>${t('st_records')}</span></div>
+    <div class="st-trio st-recs">
+      ${card(r.day.v ? stShort(r.day.v) : '—', t('st_rec_day'), dTxt(r.day.d))}
+      ${card(r.sess.v ? fmtListenTime(Math.round(r.sess.v / 1000)) : '—', t('st_rec_sess'), r.sess.v ? dTxt(r.sess.d) : t('st_rec_soon'))}
+      ${card('🔥 ' + best, t(rtCfg() ? 'st_rec_streak_rt' : 'st_rec_streak'), '')}
+    </div>
+  </div>`;
+}
+function stPlaylistsHTML() {
+  const by = {};
+  Object.entries(state.stats.byAffirmation || {}).forEach(([id, d]) => {
+    const a = state.affirmations.find(x => x.id === id);
+    if (!a || !a.groupId) return;
+    by[a.groupId] = (by[a.groupId] || 0) + (d.plays || 0) * (a.duration || 0);
+  });
+  const rows = Object.entries(by).map(([gid, sec]) => ({ name: rtGroupName(gid), sec })).filter(x => x.name && x.sec >= 30)
+    .sort((x, y) => y.sec - x.sec).slice(0, 6);
+  if (!rows.length) return '';
+  const max = rows[0].sec;
+  return `<div class="st-sec">
+    <div class="st-sec-h"><span>${t('st_pl')}</span><em>${t('st_pl_sub')}</em></div>
+    <div class="st-card">${rows.map(x => `<div class="rt-bar">
+      <div class="rt-bar-top"><span class="rt-bar-name">${escapeHtml(x.name)}</span><span class="rt-bar-min">${fmtListenTime(Math.round(x.sec))}</span></div>
+      <div class="rt-bar-track"><i style="width:${Math.max(3, Math.round(x.sec / max * 100))}%"></i></div></div>`).join('')}</div>
+  </div>`;
+}
+const ST_MOMENTS = [[5, 12, '🌅'], [12, 18, '☀️'], [18, 23, '🌙'], [23, 29, '✨']];
+function stMomentHTML() {
+  const h = Array.isArray(state.stats.byHour) ? state.stats.byHour : [];
+  const sums = ST_MOMENTS.map(([a, b]) => { let n = 0; for (let x = a; x < b; x++) n += h[x % 24] || 0; return n; });
+  const tot = sums.reduce((a, b) => a + b, 0);
+  let body;
+  if (tot < 20) body = `<p class="st-mo-wait">${t('st_mo_wait')}</p>`;
+  else {
+    const fav = sums.indexOf(Math.max(...sums));
+    body = `<div class="st-mo-fav">${t('st_mo_fav', { m: t('st_mo_in_' + fav) })}</div>
+      <div class="st-mo">${ST_MOMENTS.map((x, i) => `<div class="st-mo-c ${i === fav ? 'on' : ''}"><span class="st-mo-e">${x[2]}</span><b>${Math.round(sums[i] / tot * 100)} %</b><span>${t('st_mo_' + i)}</span></div>`).join('')}</div>`;
+  }
+  return `<div class="st-sec"><div class="st-sec-h"><span>${t('st_moment')}</span></div><div class="st-card">${body}</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest ? e.target : null;
+  if (!el) return;
+  const rb = el.closest('[data-st-range]');
+  if (rb) {
+    if (!state.ui) state.ui = {};
+    state.ui.stRange = rb.dataset.stRange;
+    const box = document.getElementById('st-chart');
+    if (box) box.innerHTML = stChartHTML(state.ui.stRange);
+    return;
+  }
+  const cb = el.closest('[data-st-tip]');
+  if (cb) {
+    const box = cb.closest('#st-chart');
+    if (box) {
+      box.querySelectorAll('.st-cb.sel').forEach(x => x.classList.remove('sel'));
+      cb.classList.add('sel');
+      const tip = box.querySelector('.st-tip'); if (tip) { tip.textContent = cb.dataset.stTip; tip.classList.add('on'); }
+    }
+    return;
+  }
+  if (el.closest('#st-recap')) { gmRecapOpen(gmRecapMonday()); return; }
+  if (el.closest('#rt-joker')) {
+    const used = el.closest('#rt-joker').classList.contains('used');
+    toast(t(used ? 'rt_joker_used' : 'rt_joker_info'));
+  }
+});
+
 Object.assign(CELEBRATE_TEXTS.fr, {
   level: { emoji: '👑', title: 'Niveau {n} : {name} !', msgs: [
     'Tu passes au niveau {name}. {total} affirmations dans ta tête, bravo !',
     'Nouveau niveau ! {total} affirmations : tu deviens {name}. Continue comme ça.'
   ]},
   badges: { emoji: '🏅', title: '{n} nouveaux badges !', msgs: ['{list} : ils rejoignent ton mur de badges !'] },
-  badge: { emoji: '🏅', title: 'Nouveau badge : {name}', msgs: ['{desc}. Il rejoint ton mur de badges !', '{desc}. Bravo, tu peux être fière de toi !'] }
+  badge: { emoji: '🏅', title: 'Nouveau badge : {name}', msgs: ['{desc}. Il rejoint ton mur de badges !', '{desc}. Bravo, tu peux être fière de toi !'] },
+  rec_day: { emoji: '🏆', title: 'Nouveau record !', msgs: ["{v} affirmations aujourd'hui : c'est ta plus grosse journée !"] },
+  rec_sess: { emoji: '🏆', title: 'Nouveau record !', msgs: ["{v} d'écoute d'un coup : c'est ta plus longue écoute !"] },
+  rec_streak: { emoji: '🏆', title: 'Nouveau record !', msgs: ["{v} jours d'affilée : c'est ta plus longue série !"] },
+  joker: { emoji: '🛡️', title: 'Ton joker a sauvé ta série !', msgs: ['Tu as raté {d}, mais ta série de {n} jours continue. Un joker par semaine : il revient lundi.'] },
+  month: { emoji: '🏅', title: '{title} réussi !', msgs: ['{what} : tu as relevé le défi du mois ! Son badge rejoint ta collection.'] }
 });
 Object.assign(CELEBRATE_TEXTS.en, {
   level: { emoji: '👑', title: 'Level {n}: {name}!', msgs: [
@@ -9222,7 +9776,12 @@ Object.assign(CELEBRATE_TEXTS.en, {
     'New level! {total} affirmations: you become {name}. Keep going.'
   ]},
   badges: { emoji: '🏅', title: '{n} new badges!', msgs: ['{list}: they join your badge wall!'] },
-  badge: { emoji: '🏅', title: 'New badge: {name}', msgs: ['{desc}. It joins your badge wall!', '{desc}. Well done, be proud of yourself!'] }
+  badge: { emoji: '🏅', title: 'New badge: {name}', msgs: ['{desc}. It joins your badge wall!', '{desc}. Well done, be proud of yourself!'] },
+  rec_day: { emoji: '🏆', title: 'New record!', msgs: ['{v} affirmations today: your biggest day ever!'] },
+  rec_sess: { emoji: '🏆', title: 'New record!', msgs: ['{v} in one go: your longest listen ever!'] },
+  rec_streak: { emoji: '🏆', title: 'New record!', msgs: ['{v} days in a row: your longest streak ever!'] },
+  joker: { emoji: '🛡️', title: 'Your joker saved your streak!', msgs: ['You missed {d}, but your {n}-day streak goes on. One joker a week: it comes back on Monday.'] },
+  month: { emoji: '🏅', title: '{title} done!', msgs: ['{what}: you met the monthly challenge! Its badge joins your collection.'] }
 });
 
 // La photo en haut à gauche (toutes les pages, sauf le lecteur et le Profil)
@@ -9655,6 +10214,7 @@ function trackPlay(aff) {
   if (!s.byDay[key]) s.byDay[key] = { plays: 0, loops: 0, seconds: 0 };
   s.byDay[key].plays++;
   s.byDay[key].seconds += Math.round(aff.duration || 0);
+  try { gmHourPlay(1); } catch(e) {}
 
   // byAffirmation
   if (!s.byAffirmation[aff.id]) s.byAffirmation[aff.id] = { plays: 0, lastPlayed: 0 };
@@ -12086,10 +12646,23 @@ function renderStats() {
       <div class="st-t"><b>🔥 ${best}</b><span>${t('st_best')}</span></div>
     </div>
 
+    ${stDefiHTML()}
+
+    <div class="st-sec">
+      <div class="st-sec-h"><span>${t('st_follow')}</span></div>
+      <div class="st-chart" id="st-chart">${stChartHTML(['w', 'm', 'y'].includes((state.ui || {}).stRange) ? state.ui.stRange : 'w')}</div>
+      ${stMonthChips()}
+    </div>
+
+    ${stRecordsHTML()}
+
     <div class="st-sec">
       <div class="st-sec-h"><span>${t('st_badges')}</span><em>${nGot} / ${GM_BADGES.length}</em></div>
       <div class="st-badges">${badges}</div>
     </div>
+
+    ${stPlaylistsHTML()}
+    ${stMomentHTML()}
 
     <div class="st-sec">
       <div class="st-sec-h"><span>${t(cells.length > 7 * 50 ? 'st_year' : 'st_start')}</span></div>
@@ -12108,7 +12681,8 @@ function renderStats() {
     ${favPl || nCh ? `<div class="st-chips">
       ${favPl ? `<div class="st-chip"><span>${t('st_fav_pl')}</span><b>${escapeHtml(favPl.name)}</b></div>` : ''}
       ${nCh ? `<div class="st-chip"><span>${t('st_ch')}</span><b>🏆 ${nCh}</b></div>` : ''}
-    </div>` : ''}`;
+    </div>` : ''}
+    <button type="button" class="btn-secondary st-recap-btn" id="st-recap">📅 ${t('recap_btn')}</button>`;
 
   // Le grand nombre monte de 0 à son total
   const el = page.querySelector('.st-big');
