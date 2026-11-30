@@ -4977,6 +4977,53 @@ body.me-hidden .me-btn { display: none; }
 .gm-rc-wins { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
 .gm-rc-win { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-strong); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent-light) 45%, transparent); }
 .gm-rc-msg { font-size: 15px; line-height: 1.5; margin: 16px 0 18px; color: var(--text); }
+/* v1.43.0 : « Aujourd'hui » sur un écran, avec son lecteur */
+#page-today .today-head .h1 { margin-bottom: 4px; }
+#page-today .rt-hero { width: min(236px, 62vw, 29dvh); margin: 0 auto 12px; }
+#page-today .rt-hero-big { font-size: 48px; }
+#page-today .rt-hero-big span { font-size: 24px; }
+#page-today .rt-hero-lbl { font-size: 13.5px; margin-top: 4px; }
+#page-today .rt-hero-sub { font-size: 11.5px; }
+#page-today .rt-hero-star { font-size: 42px; }
+.tp-ses { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.tp-se { display: flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-soft); background: var(--card-bg); box-shadow: var(--card-shadow); border: 1px solid transparent; }
+.tp-se .rt-glyph { width: 15px; height: 15px; }
+.tp-se b { color: var(--accent); }
+.tp-se em { font-style: normal; font-size: 11px; color: var(--accent); }
+.tp-se.ok { color: var(--text-dim); }
+.tp-se.now { color: var(--text-strong); border-color: color-mix(in srgb, var(--accent-light) 60%, transparent); }
+.tp-se.now .rt-glyph { color: var(--accent); }
+.tp { position: relative; padding: 14px 16px 14px; border-radius: 22px; background: radial-gradient(100% 140% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 60%), var(--card-bg); box-shadow: var(--card-shadow); border: 1px solid color-mix(in srgb, var(--accent-light) 35%, transparent); }
+.tp.on { border-color: color-mix(in srgb, var(--accent-light) 70%, transparent); box-shadow: var(--card-shadow), 0 0 22px color-mix(in srgb, var(--accent) 22%, transparent); }
+.tp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.tp-ico { width: 32px; height: 32px; margin: -6px -8px -6px 0; padding: 7px; border: none; background: none; color: var(--text-dim); cursor: pointer; }
+.tp-ico svg { width: 18px; height: 18px; display: block; }
+.tp-name { font-size: 18px; font-weight: 800; color: var(--text-strong); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-text { min-height: 40px; margin: 6px 0 12px; font-size: 13.5px; line-height: 1.45; color: var(--text-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tp-text.aff { color: var(--text); font-style: italic; }
+.tp-row { display: flex; align-items: center; gap: 14px; }
+.tp-play { flex: none; width: 56px; height: 56px; border-radius: 50%; border: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--btn-text); background: linear-gradient(135deg, var(--accent-light), var(--accent)); box-shadow: 0 0 18px var(--accent-glow); }
+.tp-play svg { width: 24px; height: 24px; }
+.tp-play:active { transform: scale(0.94); }
+.tp-prog { flex: 1; min-width: 0; }
+.tp-prog .rt-bar-track { margin-top: 0; height: 8px; }
+.tp-time { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.tp-time span:first-child { color: var(--text-soft); font-weight: 700; }
+.tp-done { text-align: center; padding: 18px 16px; }
+.tp-done-e { font-size: 32px; }
+.tp-done .tp-text { margin-bottom: 0; }
+.tp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.tp-foot:not(:has(.tp-chip)) { justify-content: center; }
+.tp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-strong); background: var(--card-bg); box-shadow: var(--card-shadow); cursor: pointer; }
+.tp-chip span { color: var(--text-dim); }
+.tp-edit { margin: 0; }
+.st-rtweek { margin-top: 8px; padding: 12px 14px 10px; }
+.st-rtweek .rt-wk { margin: 6px 0 0; }
+.st-rtweek-h { font-size: 12px; color: var(--text-dim); font-weight: 700; }
+/* v1.43.0 : le titre plus haut et plus aéré en dessous ; la photo de profil défile avec la page */
+.app { padding-top: max(6px, env(safe-area-inset-top)); }
+.mini-header { padding: 0 0 26px; }
+.me-btn { position: absolute; top: max(8px, env(safe-area-inset-top)); }
 .ls-back { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--text-soft); background: color-mix(in srgb, var(--card-bg) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .ls-back:active { transform: scale(0.92); color: var(--accent); }
 .ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
@@ -5939,6 +5986,10 @@ Object.assign(TRANSLATIONS.fr, {
   me_level: 'Niveau {n}', me_settings: 'Réglages',
   st_badges: 'Tes badges', st_lvl_next: 'Encore {n} avant {name}',
   badge_secret: 'Secret', badge_secret_desc: 'Badge secret : continue, tu vas le découvrir…',
+  tp_theme: 'thème {i}/{n}', tp_full: 'Ouvrir le grand lecteur', tp_play: 'Lancer', tp_pause: 'Pause', tp_left: 'encore {t}',
+  tp_ready: 'Touche ▶ pour commencer ta séance du {s}.', tp_ready_cont: 'Touche ▶ pour continuer ta séance du {s}.', tp_paused: 'En pause',
+  tp_done: 'Routine du jour faite !', tp_done_sub: 'Bravo, tu as pris ce temps pour toi. À demain ✨',
+  st_routine: 'Ta routine', st_week_rt: 'Cette semaine',
   st_follow: 'Ton suivi', st_r_w: '7 jours', st_r_m: '30 jours', st_r_y: '12 mois',
   st_sum_w: 'affirmations ces 7 jours', st_sum_m: 'affirmations ces 30 jours', st_sum_y: 'affirmations en 12 mois',
   st_avg: 'En moyenne {n} par jour', st_avg_m: 'En moyenne {n} par mois', st_tap: 'Touche une barre pour voir le chiffre',
@@ -6048,6 +6099,10 @@ Object.assign(TRANSLATIONS.en, {
   me_level: 'Level {n}', me_settings: 'Settings',
   st_badges: 'Your badges', st_lvl_next: '{n} more to reach {name}',
   badge_secret: 'Secret', badge_secret_desc: 'Secret badge: keep going, you will find it…',
+  tp_theme: 'theme {i}/{n}', tp_full: 'Open the big player', tp_play: 'Play', tp_pause: 'Pause', tp_left: '{t} left',
+  tp_ready: 'Tap ▶ to start your {s} session.', tp_ready_cont: 'Tap ▶ to continue your {s} session.', tp_paused: 'Paused',
+  tp_done: 'Routine done for today!', tp_done_sub: 'Well done, you took this time for yourself. See you tomorrow ✨',
+  st_routine: 'Your routine', st_week_rt: 'This week',
   st_follow: 'Your progress', st_r_w: '7 days', st_r_m: '30 days', st_r_y: '12 months',
   st_sum_w: 'affirmations these 7 days', st_sum_m: 'affirmations these 30 days', st_sum_y: 'affirmations in 12 months',
   st_avg: 'On average {n} a day', st_avg_m: 'On average {n} a month', st_tap: 'Tap a bar to see the number',
@@ -6644,7 +6699,6 @@ function bindPlayerModeChips() {
 document.querySelectorAll('.tab').forEach(t => {
   t.addEventListener('click', () => {
     // Pendant une séance de la routine, « Aujourd'hui » ramène au lecteur de la séance
-    if (t.dataset.tab === 'today' && playerState.rt && currentTab !== 'player') { switchTab('player'); return; }
     switchTab(t.dataset.tab, { home: true });
   });
 });
@@ -7075,7 +7129,7 @@ function rtLoad(k, nx) {
 function rtStart() {
   const cfg = rtCfg();
   if (!cfg) { openRtSetup(); return; }
-  if (playerState.rt) { switchTab('player'); if (!playerState.playing) togglePlay(); return; }
+  if (playerState.rt) { if (playerState.playing) pausePlayback(); else togglePlay(); if (currentTab === 'today') renderToday(); return; }
   const k = todayKey();
   const nx = rtNext(k);
   if (!nx) { renderToday(); return; }
@@ -7083,8 +7137,8 @@ function rtStart() {
   rtSwitching = true;
   try { if (playerState.playing || playerState.sessionStart) endPlaybackSession(); } finally { rtSwitching = false; }
   rtLoad(k, nx);
-  switchTab('player');
   startPlayback();
+  if (currentTab === 'today') renderToday(); else switchTab('today');
 }
 // Appelé chaque seconde par updateRepeatClock ; true = on a changé de thème (ou fini la séance)
 function rtTick() {
@@ -7297,6 +7351,72 @@ function rtWeekHTML(cfg, k, J) {
   }
   return { html, nDone };
 }
+// v1.43.0 : les séances du jour en une ligne
+function rtSeancesHTML(cfg, p, k, nx) {
+  const full = cfg.minutes * 60000;
+  let html = '';
+  for (let s = 0; s < cfg.seances; s++) {
+    const done = rtSeanceDone(k, s);
+    const isNow = !!nx && nx.s === s;
+    const n = p.filter(gid => rtThemeMs(k, s, gid) >= full).length;
+    html += `<div class="tp-se ${done ? 'ok' : ''} ${isNow ? 'now' : ''}">${done ? '<b>✓</b>' : rtIcon(s, cfg.seances)}<span>${escapeHtml(rtSeanceLabel(s))}</span>${isNow && n ? `<em>${n}/${p.length}</em>` : ''}</div>`;
+  }
+  return `<div class="tp-ses">${html}</div>`;
+}
+const TP_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const TP_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+// Le temps du thème en cours : [fait, total] en ms
+function tpThemeMs(cfg, k, s, gid) {
+  const full = cfg.minutes * 60000;
+  const rt = playerState.rt;
+  const done = rt && rt.s === s && rt.gid === gid ? Math.min(full, rt.base + getRepeatElapsedMs()) : Math.min(full, rtThemeMs(k, s, gid));
+  return [done, full];
+}
+function tpLeftText(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  return t('tp_left', { t: Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') });
+}
+// Le lecteur de la routine, dans « Aujourd'hui »
+function rtPlayerHTML(cfg, p, k, nx) {
+  const rt = playerState.rt;
+  const s = rt ? rt.s : nx.s, gid = rt ? rt.gid : nx.gid;
+  const playing = !!rt && playerState.playing;
+  const [done, full] = tpThemeMs(cfg, k, s, gid);
+  const started = p.some(g => rtThemeMs(k, s, g) > 0) || !!rt;
+  const np = rt ? (document.getElementById('np-text') || {}).textContent : '';
+  const txt = rt ? (np || t('tp_paused')) : t(started ? 'tp_ready_cont' : 'tp_ready', { s: rtSeanceLabel(s).toLowerCase() });
+  return `<div class="tp ${playing ? 'on' : ''} ${rt ? 'live' : ''}" id="tp">
+    <div class="tp-top"><span>${escapeHtml(rtSeanceLabel(s))} · ${t('tp_theme', { i: Math.max(1, p.indexOf(gid) + 1), n: p.length })}</span>
+      <button class="tp-ico" type="button" id="tp-full" aria-label="${t('tp_full')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="tp-name">${escapeHtml(rtGroupName(gid))}</div>
+    <div class="tp-text ${rt && np ? 'aff' : ''}" id="tp-text">${escapeHtml(txt)}</div>
+    <div class="tp-row">
+      <button class="tp-play" type="button" id="tp-play" aria-label="${t(playing ? 'tp_pause' : 'tp_play')}">${playing ? TP_PAUSE : TP_PLAY}</button>
+      <div class="tp-prog"><div class="rt-bar-track"><i id="tp-bar" style="width:${Math.round(done / full * 100)}%"></i></div>
+        <div class="tp-time"><span id="tp-left">${tpLeftText(full - done)}</span><span>${cfg.minutes} min</span></div></div>
+    </div>
+  </div>`;
+}
+let tpSig = '';
+function tpSignature() {
+  const rt = playerState.rt;
+  return [rt ? rt.s + ':' + rt.gid : '-', playerState.playing ? 1 : 0, rtSeancesDone(todayKey()), Math.floor(getRepeatElapsedMs() / 30000), todayKey()].join('|');
+}
+// Chaque seconde : le temps et la phrase ; la page se refait (sans animation) quand le thème ou la séance change
+setInterval(() => {
+  if (currentTab !== 'today' || document.hidden || !document.getElementById('tp')) return;
+  if (document.querySelector('.modal-overlay')) return;
+  const sig = tpSignature();
+  if (sig !== tpSig) { rtTodayQuiet = true; try { renderToday(); } catch(e) {} rtTodayQuiet = false; return; }
+  const rt = playerState.rt, cfg = rtCfg();
+  if (!rt || !cfg) return;
+  const [done, full] = tpThemeMs(cfg, rt.k, rt.s, rt.gid);
+  const bar = document.getElementById('tp-bar'); if (bar) bar.style.width = Math.round(done / full * 100) + '%';
+  const left = document.getElementById('tp-left'); if (left) left.textContent = tpLeftText(full - done);
+  const np = (document.getElementById('np-text') || {}).textContent;
+  const tx = document.getElementById('tp-text');
+  if (tx && np && tx.textContent !== np) { tx.textContent = np; tx.classList.add('aff'); }
+}, 1000);
 function renderToday() {
   const page = document.getElementById('page-today');
   if (!page) return;
@@ -7319,72 +7439,17 @@ function renderToday() {
         <button class="btn-primary" type="button" id="rt-go-affs">${t('rt_go_affs')}</button></div>`;
     } else {
       body += rtHeroHTML(cfg, p, k, nx);
-      // Le bouton, juste sous le cercle
-      if (nx) {
-        const started = rtDay(k)[nx.s] && (p.some(gid => rtThemeMs(k, nx.s, gid) > 0));
-        const label = playerState.rt ? t('rt_back') : started ? t('rt_continue', { name: rtGroupName(nx.gid) }) : (cfg.seances > 1 ? t('rt_start_s', { s: rtSeanceLabel(nx.s) }) : t('rt_start'));
-        body += `<button class="btn-primary rt-cta" type="button" id="rt-go"><span class="rt-cta-ico">▶</span>${escapeHtml(label)}</button>`;
-      }
-      const si = rtStreakInfo();
-      const streak = si.cur;
-      const wk = rtWeekHTML(cfg, k, si.jokers);
-      const monK = routineDateKey(routineMonday(new Date()));
-      const jUsed = Object.keys(si.jokers).some(x => x >= monK);
-      body += `<div class="rt-chips three">
-        <div class="rt-chip ${streak > 0 ? 'hot' : ''}"><b>🔥 ${streak}</b><span>${t(streak === 1 ? 'rt_streak_1' : 'rt_streak')}</span></div>
-        <div class="rt-chip"><b>${wk.nDone}/7</b><span>${t('rt_week_n')}</span></div>
-        <button type="button" class="rt-chip rt-joker ${jUsed ? 'used' : ''}" id="rt-joker"><b>🛡️ ${jUsed ? 0 : 1}</b><span>${t('rt_joker')}</span></button>
-      </div>`;
-      // Les séances, comme une petite frise
-      body += `<div class="rt-timeline">`;
-      for (let s = 0; s < cfg.seances; s++) {
-        const done = rtSeanceDone(k, s);
-        const isNow = !!nx && nx.s === s;
-        const nDone = p.filter(gid => rtThemeMs(k, s, gid) >= full).length;
-        const started = isNow && p.some(gid => rtThemeMs(k, s, gid) > 0);
-        const st = done ? t('rt_state_done')
-          : started ? t('rt_state_now', { x: nDone, n: p.length })
-          : (p.length === 1 ? t('rt_state_todo1', { m: cfg.minutes }) : t('rt_state_todo', { n: p.length, m: cfg.minutes * p.length }));
-        let inner = '';
-        if (isNow || done) {
-          inner = `<div class="rt-bars">${cfg.themes.map(gid => {
-            const playable = p.includes(gid);
-            const ms = Math.min(full, rtThemeMs(k, s, gid));
-            const pct = playable ? Math.round(ms / full * 100) : 0;
-            const cur = isNow && playable && gid === nx.gid;
-            const left = Math.max(1, Math.ceil((full - ms) / 60000));
-            const right = !playable ? t('rt_no_rec_theme') : pct >= 100 ? '✓' : ms > 0 ? t('rt_left_min', { m: left }) : cfg.minutes + ' min';
-            return `<div class="rt-bar ${!playable ? 'empty' : pct >= 100 ? 'ok' : cur ? 'now' : ''}">
-              <div class="rt-bar-top"><span class="rt-bar-name">${cur ? '▶ ' : ''}${escapeHtml(rtGroupName(gid))}</span><span class="rt-bar-min">${escapeHtml(right)}</span></div>
-              <div class="rt-bar-track"><i style="width:${pct}%"></i></div>
-            </div>`;
-          }).join('')}</div>`;
-        }
-        body += `<div class="rt-step ${done ? 'done' : ''} ${isNow ? 'current' : ''}">
-          <div class="rt-step-dot">${done ? '✓' : rtIcon(s, cfg.seances)}</div>
-          <div class="rt-step-body">
-            <div class="rt-card-top"><span class="rt-card-name">${escapeHtml(rtSeanceLabel(s))}</span><span class="rt-card-state">${escapeHtml(st)}</span></div>
-            ${inner}
-          </div>
-        </div>`;
-      }
-      body += `</div>`;
-      body += `<div class="h3" style="margin-top:22px">${t('rt_week')}</div><div class="rt-wk">${wk.html}</div>`;
+      body += rtSeancesHTML(cfg, p, k, nx);
+      body += nx ? rtPlayerHTML(cfg, p, k, nx) : `<div class="tp tp-done"><div class="tp-done-e">✨</div><div class="tp-name">${t('tp_done')}</div><div class="tp-text">${t('tp_done_sub')}</div></div>`;
     }
   }
-  // Le challenge en cours, en petit
+  // Le challenge en cours et « Modifier ma routine », sur une ligne
   const ch = state.challenge || {};
   const chOn = (ch.affirmationIds || []).some(id => state.affirmations.find(a => a.id === id && a.recording));
-  if (chOn) {
-    const pct = Math.min(100, Math.round((ch.count || 0) / (ch.target || 10000) * 100));
-    body += `<div class="h3" style="margin-top:20px">${t('rt_challenge')}</div>
-      <button class="rt-ch" type="button" id="rt-go-challenge">
-        <span class="rt-ch-txt"><span class="rt-ch-label">Challenge</span><div class="rt-ch-val">${fmtN(ch.count || 0)} / ${fmtN(ch.target || 10000)}</div>
-          <div class="rt-bar-track" style="margin-top:8px"><i style="width:${pct}%"></i></div></span>
-        <span class="rt-ch-arrow">›</span>
-      </button>`;
-  }
-  if (cfg) body += `<button class="rt-link" type="button" data-rt-setup>${t('rt_edit')}</button>`;
+  let foot = '';
+  if (chOn) foot += `<button class="tp-chip" type="button" id="rt-go-challenge">🏆 ${fmtN(ch.count || 0)} / ${fmtN(ch.target || 10000)} <span>›</span></button>`;
+  if (cfg) foot += `<button class="rt-link tp-edit" type="button" data-rt-setup>${t('rt_edit')}</button>`;
+  if (foot) body += `<div class="tp-foot">${foot}</div>`;
   page.innerHTML = `
     <div class="today-head">
       <div>
@@ -7393,7 +7458,9 @@ function renderToday() {
       </div>
     </div>
     ${body}`;
-  page.querySelector('#rt-go')?.addEventListener('click', rtStart);
+  page.querySelector('#tp-play')?.addEventListener('click', rtStart);
+  page.querySelector('#tp-full')?.addEventListener('click', () => switchTab('player'));
+  tpSig = tpSignature();
   page.querySelector('#rt-go-affs')?.addEventListener('click', () => switchTab('list'));
   page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { switchTab('player'); switchPlayerMode('challenge'); });
 }
@@ -9680,6 +9747,23 @@ function stDefiHTML() {
       </div>
     </div>
     ${winsRow}
+  </div>`;
+}
+function stRoutineHTML() {
+  const cfg = rtCfg();
+  if (!cfg) return '';
+  const si = rtStreakInfo();
+  const wk = rtWeekHTML(cfg, todayKey(), si.jokers);
+  const monK = routineDateKey(routineMonday(new Date()));
+  const jUsed = Object.keys(si.jokers).some(x => x >= monK);
+  return `<div class="st-sec">
+    <div class="st-sec-h"><span>${t('st_routine')}</span></div>
+    <div class="rt-chips three" style="margin-bottom:0">
+      <div class="rt-chip ${si.cur > 0 ? 'hot' : ''}"><b>🔥 ${si.cur}</b><span>${t(si.cur === 1 ? 'rt_streak_1' : 'rt_streak')}</span></div>
+      <div class="rt-chip"><b>${wk.nDone}/7</b><span>${t('rt_week_n')}</span></div>
+      <button type="button" class="rt-chip rt-joker ${jUsed ? 'used' : ''}" id="rt-joker"><b>🛡️ ${jUsed ? 0 : 1}</b><span>${t('rt_joker')}</span></button>
+    </div>
+    <div class="st-card st-rtweek"><div class="st-rtweek-h">${t('st_week_rt')}</div><div class="rt-wk">${wk.html}</div></div>
   </div>`;
 }
 function stRecordsHTML() {
@@ -12647,6 +12731,7 @@ function renderStats() {
     </div>
 
     ${stDefiHTML()}
+    ${stRoutineHTML()}
 
     <div class="st-sec">
       <div class="st-sec-h"><span>${t('st_follow')}</span></div>
@@ -13171,7 +13256,41 @@ function renderSettings() {
   });
 }
 
-function exportData(withAudio) {
+// v1.43.0 : les photos des playlists (IndexedDB) vont dans la sauvegarde, en data URL
+async function photosExport() {
+  const out = {};
+  if (!photoDb) return out;
+  const ids = [];
+  (state.groups || []).forEach(g => groupPhotoIds(g).forEach(id => { if (!ids.includes(id)) ids.push(id); }));
+  for (const id of ids) {
+    try {
+      const blob = await new Promise((res, rej) => {
+        const r = photoDb.transaction(PHOTO_STORE, 'readonly').objectStore(PHOTO_STORE).get(id);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+      if (blob) out[id] = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob); });
+    } catch(e) {}
+  }
+  return out;
+}
+async function photosImport(map) {
+  if (!map || typeof map !== 'object' || !photoDb) return 0;
+  let n = 0;
+  for (const [id, url] of Object.entries(map)) {
+    if (typeof url !== 'string' || !/^data:image\//.test(url) || !/^ph_\w+$/.test(id)) continue;
+    try {
+      const blob = await (await fetch(url)).blob();
+      await photoTx('readwrite', st => { st.put(blob, id); });
+      const old = photoUrls.get(id); if (old) { try { URL.revokeObjectURL(old); } catch(e) {} }
+      photoUrls.set(id, URL.createObjectURL(blob));
+      n++;
+    } catch(e) {}
+  }
+  return n;
+}
+async function exportData(withAudio) {
+  let photos = {};
+  try { photos = await photosExport(); } catch(e) {}
   const data = {
     groups: state.groups,
     affirmations: withAudio ? state.affirmations : state.affirmations.map(a => ({...a, recording: null})),
@@ -13181,6 +13300,7 @@ function exportData(withAudio) {
     notes: state.notes || [],    // Notes du journal
     ui: state.ui || {},          // État UI (mode player, playlists ouvertes...)
     onboardingDone: state.onboardingDone,
+    photos,                      // v1.43.0 : les photos des playlists
     version: 2,
     exportDate: new Date().toISOString(),
   };
@@ -13234,6 +13354,7 @@ function importData(e) {
       if (Array.isArray(data.notes)) state.notes = data.notes;
       if (data.ui) state.ui = Object.assign(state.ui || {}, data.ui);
       if (typeof data.onboardingDone === 'boolean') state.onboardingDone = data.onboardingDone;
+      try { await photosImport(data.photos); } catch(e) {}
       saveState();
       applyTheme();
       applyLangTabs();
