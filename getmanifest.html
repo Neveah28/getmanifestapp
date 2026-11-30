@@ -4757,6 +4757,25 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .rt-seg button { min-width: 34px; height: 30px; padding: 0 6px; border: none; border-radius: 100px; background: none; color: var(--text-soft); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .rt-seg button.active { background: var(--accent); color: var(--btn-text); box-shadow: 0 2px 8px var(--accent-glow); }
 #rt-setup .btn-primary { margin-top: 8px; }
+/* v1.42.0 : la page de choix d'Écouter */
+.ls-h1 { margin: 6px 0 16px; }
+.ls-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--card-bg); box-shadow: var(--card-shadow); border: 1.5px solid transparent; border-radius: 20px; padding: 18px 16px; margin-bottom: 12px; color: var(--text-strong); font-family: inherit; cursor: pointer; transition: transform 0.1s; }
+.ls-card:active { transform: scale(0.98); }
+.ls-card.last { border-color: var(--accent); }
+.ls-ico { flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--btn-text); background: linear-gradient(135deg, var(--accent-light), var(--accent)); box-shadow: 0 4px 16px var(--accent-glow); }
+.ls-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ls-txt b { font-size: 18px; font-weight: 800; }
+.ls-txt > span { font-size: 13px; color: var(--text-soft); line-height: 1.4; }
+.ls-txt .ls-bar { position: relative; display: block; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.ls-bar::before { content: ''; position: absolute; inset: 0; background: var(--text-dim); opacity: 0.22; }
+.ls-bar i { position: relative; display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
+.ls-txt .ls-count { font-size: 11.5px; color: var(--text-dim); }
+.ls-arrow { flex: none; font-size: 24px; color: var(--text-dim); }
+.ls-back { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--text-soft); background: color-mix(in srgb, var(--card-bg) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.ls-back:active { transform: scale(0.92); color: var(--accent); }
+.ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+/* Le bouton sous le grand cercle : plus bas, il ne touche plus l'icône */
+.rt-hero { margin-bottom: 26px; }
 </style>
 </head>
 <body>
@@ -4767,6 +4786,7 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
   </div>
   <section class="page active" id="page-today"></section>
   <section class="page" id="page-player"></section>
+  <section class="page" id="page-listen"></section>
   <section class="page" id="page-list"></section>
   <section class="page" id="page-challenge"></section>
   <section class="page" id="page-stats"></section>
@@ -5709,6 +5729,12 @@ Object.assign(TRANSLATIONS.fr, {
   rt_settings: 'Profil',
   rt_hero_done: 'Routine faite',
   rt_setup_sub2: "Touche tes thèmes dans l'ordre de ta séance.",
+  ls_title_1: 'Que veux-tu',
+  ls_title_2: 'écouter ?',
+  ls_repeat: 'Tes affirmations en boucle, à ton rythme.',
+  ls_challenge: 'Vise {n} répétitions.',
+  ls_sats: 'Endors-toi en écoutant tes affirmations.',
+  ls_back: 'Revenir au choix',
   rt_setup_min_l: 'Minutes par thème',
   rt_setup_s_l: 'Séances par jour',
   rt_ok_total: "C'est bon · {t} min par séance",
@@ -5768,6 +5794,12 @@ Object.assign(TRANSLATIONS.en, {
   rt_settings: 'Profile',
   rt_hero_done: 'Routine done',
   rt_setup_sub2: 'Tap your themes in the order of your session.',
+  ls_title_1: 'What do you want',
+  ls_title_2: 'to hear?',
+  ls_repeat: 'Your affirmations on repeat, at your own pace.',
+  ls_challenge: 'Aim for {n} repetitions.',
+  ls_sats: 'Fall asleep listening to your affirmations.',
+  ls_back: 'Back to the choice',
   rt_setup_min_l: 'Minutes per theme',
   rt_setup_s_l: 'Sessions per day',
   rt_ok_total: 'Done · {t} min per session',
@@ -6132,7 +6164,13 @@ function escapeHtml(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;
 
 let currentTab = 'today';  // v1.41.0 : l'app s'ouvre sur « Aujourd'hui »
 
-function switchTab(tab) {
+// v1.42.0 : Écouter commence par le choix Repeat / Challenge / SATS
+var listenHome = false;
+function listenSessionActive() {
+  return !!(playerState.playing || playerState.sessionStart || playerState.rt || (state.challenge && state.challenge.playing));
+}
+function switchTab(tab, opts = {}) {
+  listenHome = tab === 'player' && (opts.home === 'force' || (opts.home && !listenSessionActive()));
   if (tab !== 'list') listOpenGroupId = null;  // v1.33.0 : on revient sur les tuiles
   // Si l'ancien onglet "challenge" est demandé (vieux lien), bascule vers Player + mode challenge
   if (tab === 'challenge') {
@@ -6148,7 +6186,9 @@ function switchTab(tab) {
   // Choisit la page HTML à afficher
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   let pageId;
-  if (tab === 'player') {
+  if (tab === 'player' && listenHome) {
+    pageId = 'page-listen';
+  } else if (tab === 'player') {
     const mode = state.ui.playerMode || 'repeat';
     pageId = (mode === 'challenge') ? 'page-challenge' : 'page-player';
   } else {
@@ -6158,7 +6198,7 @@ function switchTab(tab) {
   if (targetPage) targetPage.classList.add('active');
   document.body.classList.toggle('player-active', tab === 'player');
   // ch-active : no-scroll quand on est sur Player en mode challenge avec sélection faite
-  const inCh = tab === 'player' && state.ui.playerMode === 'challenge'
+  const inCh = tab === 'player' && !listenHome && state.ui.playerMode === 'challenge'
     && (state.challenge.affirmationIds || []).some(id => state.affirmations.find(a => a.id === id && a.recording))
     && !window.editingChallengeSelection;
   document.body.classList.toggle('ch-active', inCh);
@@ -6170,6 +6210,7 @@ function switchTab(tab) {
 // Met en pause tout ce qui joue avant de switcher.
 function switchPlayerMode(mode, opts = {}) {
   if (!['repeat', 'challenge', 'sats'].includes(mode)) return;
+  listenHome = false;  // v1.42.0
   const prevMode = state.ui.playerMode || 'repeat';
   // v1.27.6 : changer de mode termine la séance. Avant : une simple pause, et Repeat
   // reprenait l'audio du SATS avec ses échos, ses voix doublées et son filtre.
@@ -6208,26 +6249,48 @@ function switchPlayerMode(mode, opts = {}) {
 }
 
 // Helper global : HTML des chips Repeat / Challenge / SATS (à insérer en haut des pages Player et Challenge)
+const LS_ICONS = {
+  repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  challenge: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+  sats: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+};
+const LS_NAMES = { repeat: 'Repeat', challenge: 'Challenge', sats: 'SATS' };
+function lsIcon(m, size) { return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LS_ICONS[m]}</svg>`; }
 function playerModeChipsHTML() {
   const mode = state.ui.playerMode || 'repeat';
-  return `
-    <div class="player-mode-chips">
-      <button class="pm-chip ${mode==='repeat'?'active':''}" data-pm="repeat" aria-label="Repeat">
-        <span class="pm-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
-        <span>Repeat</span>
-      </button>
-      <button class="pm-chip ${mode==='challenge'?'active':''}" data-pm="challenge" aria-label="Challenge">
-        <span class="pm-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
-        <span>Challenge</span>
-      </button>
-      <button class="pm-chip ${mode==='sats'?'active':''}" data-pm="sats" aria-label="SATS">
-        <span class="pm-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-        <span>SATS</span>
-      </button>
-    </div>
-  `;
+  return `<button class="ls-back" type="button" data-ls-home aria-label="${t('ls_back')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="ls-mode-title">${lsIcon(mode, 15)}<span>${LS_NAMES[mode]}</span></div>`;
 }
 
+// La page de choix d'Écouter
+function renderListenHome() {
+  const page = document.getElementById('page-listen');
+  if (!page) return;
+  const last = state.ui.playerMode || 'repeat';
+  const ch = state.challenge || {};
+  const target = ch.target || 10000;
+  const pct = Math.min(100, Math.round((ch.count || 0) / target * 100));
+  const card = (m, desc, extra) => `<button class="ls-card ${m === last ? 'last' : ''}" type="button" data-ls="${m}">
+      <span class="ls-ico">${lsIcon(m, 24)}</span>
+      <span class="ls-txt"><b>${LS_NAMES[m]}</b><span>${escapeHtml(desc)}</span>${extra || ''}</span>
+      <span class="ls-arrow">›</span>
+    </button>`;
+  page.innerHTML = `
+    <div class="player-top"><div class="brand-logo">getmanifest</div></div>
+    <h1 class="h1 ls-h1">${t('ls_title_1')} <span class="dot">${t('ls_title_2')}</span></h1>
+    ${card('repeat', t('ls_repeat'))}
+    ${card('challenge', t('ls_challenge', { n: fmtN(target) }), (ch.count || 0) > 0 ? `<span class="ls-bar"><i style="width:${pct}%"></i></span><span class="ls-count">${fmtN(ch.count || 0)} / ${fmtN(target)}</span>` : '')}
+    ${card('sats', t('ls_sats'))}`;
+  page.querySelectorAll('[data-ls]').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.ls;
+    // Le même mode : on retrouve le lecteur tel quel (rien n'est coupé)
+    if (m === (state.ui.playerMode || 'repeat')) switchTab('player');
+    else switchPlayerMode(m);
+  }));
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('[data-ls-home]')) switchTab('player', { home: 'force' });
+});
 function bindPlayerModeChips() {
   document.querySelectorAll('[data-pm]').forEach(b => {
     b.addEventListener('click', () => switchPlayerMode(b.dataset.pm));
@@ -6235,11 +6298,12 @@ function bindPlayerModeChips() {
 }
 
 document.querySelectorAll('.tab').forEach(t => {
-  t.addEventListener('click', () => switchTab(t.dataset.tab));
+  t.addEventListener('click', () => switchTab(t.dataset.tab, { home: true }));
 });
 
 function render() {
-  if (currentTab === 'player') {
+  if (currentTab === 'player' && listenHome) renderListenHome();
+  else if (currentTab === 'player') {
     const mode = state.ui.playerMode || 'repeat';
     if (mode === 'challenge') renderChallenge();
     else renderPlayer();  // repeat et sats utilisent renderPlayer
