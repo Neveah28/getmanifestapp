@@ -4810,6 +4810,54 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 @keyframes lxHalo { 0%, 100% { transform: scale(0.92); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
 @keyframes lxFloat { 0%, 100% { transform: rotate(-18deg) translateY(0); } 50% { transform: rotate(-18deg) translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .lx { animation: none; opacity: 1; transform: none; } .lx-rings circle, .lx-orb, .lx-stars i, .lx-halo, .lx-moon { animation: none; } .lx-ring-fill { animation: none; stroke-dashoffset: var(--o); } }
+/* v1.42.0 : l'onglet Stats « Ton parcours » */
+.st-h1 { margin-bottom: 14px; }
+.st-hero { position: relative; overflow: hidden; text-align: center; padding: 30px 18px 26px; border-radius: 28px; margin-bottom: 12px; background: radial-gradient(90% 110% at 50% 0%, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 65%), var(--card-bg); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: var(--card-shadow), 0 0 40px color-mix(in srgb, var(--accent) 12%, transparent); }
+.st-sparks { position: absolute; inset: 0; pointer-events: none; }
+.st-sparks i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--accent-light); box-shadow: 0 0 8px var(--accent); animation: lxTwinkle 3s ease-in-out infinite; }
+.st-kicker { position: relative; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.st-big { position: relative; font-size: 60px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-top: 6px; background: var(--grad-text, linear-gradient(90deg, var(--accent-light), var(--accent))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px var(--accent-glow)); font-variant-numeric: tabular-nums; }
+[data-theme="nuit-dark"] .st-big { background: linear-gradient(90deg, #f4e6c8 0%, #e3a593 50%, #f4e6c8 100%); -webkit-background-clip: text; background-clip: text; }
+.st-lbl { position: relative; font-size: 16px; font-weight: 700; color: var(--text-strong); margin-top: 4px; }
+.st-since { position: relative; font-size: 12.5px; color: var(--text-dim); margin-top: 4px; }
+.st-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+.st-t { background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 18px; padding: 12px 8px; text-align: center; display: flex; flex-direction: column; gap: 3px; }
+.st-t b { font-size: 17px; font-weight: 800; color: var(--text-strong); white-space: nowrap; }
+.st-t span { font-size: 11.5px; color: var(--text-dim); line-height: 1.25; }
+.st-sec { margin-bottom: 24px; }
+.st-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.st-sec-h span { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
+.st-sec-h em { font-style: normal; font-size: 12px; color: var(--accent); font-weight: 600; text-align: right; }
+.st-medals { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.st-medal { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.st-medal-disc { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 1.5px solid var(--line); color: var(--text-dim); }
+.st-medal.ok .st-medal-disc { border: none; color: var(--btn-text); background: linear-gradient(135deg, var(--accent-light), var(--accent)); box-shadow: 0 0 12px var(--accent-glow); animation: stPop 0.5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 0.07s); }
+.st-medal.next .st-medal-disc { border-color: var(--accent); color: var(--accent); border-style: dashed; }
+.st-medal-n { font-size: 10.5px; font-weight: 800; color: var(--text-dim); }
+.st-medal.ok .st-medal-n { color: var(--accent); }
+.st-prog { position: relative; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 12px; }
+.st-prog::before { content: ''; position: absolute; inset: 0; background: var(--text-dim); opacity: 0.22; }
+.st-prog i { position: relative; display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); box-shadow: 0 0 8px var(--accent-glow); }
+.st-heat { background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 18px; padding: 14px; display: flex; justify-content: center; }
+.st-heat .heatmap:not(.heatmap-small) { width: 100%; }
+.st-podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; }
+.st-pod { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.st-pod-title { font-size: 12px; font-weight: 600; color: var(--text-soft); line-height: 1.3; text-align: center; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.st-pod-col { border-radius: 14px 14px 6px 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding-top: 10px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+.st-pod-col b { font-size: 22px; font-weight: 800; color: var(--text-strong); }
+.st-pod-col span { font-size: 11.5px; font-weight: 700; color: var(--text-dim); }
+.st-pod-1 .st-pod-col { height: 112px; background: linear-gradient(180deg, var(--accent-light), var(--accent)); box-shadow: 0 6px 22px var(--accent-glow); }
+.st-pod-1 .st-pod-col b, .st-pod-1 .st-pod-col span { color: var(--btn-text); }
+.st-pod-1 .st-pod-title { color: var(--text-strong); font-weight: 700; }
+.st-pod-2 .st-pod-col { height: 84px; }
+.st-pod-3 .st-pod-col { height: 64px; }
+.st-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.st-chip { background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.st-chip span { font-size: 11.5px; color: var(--text-dim); }
+.st-chip b { font-size: 14px; font-weight: 800; color: var(--text-strong); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.st-chips > .st-chip:only-child { grid-column: 1 / -1; }
+@keyframes stPop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .st-sparks i, .st-medal.ok .st-medal-disc { animation: none; } }
 .ls-back { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--text-soft); background: color-mix(in srgb, var(--card-bg) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .ls-back:active { transform: scale(0.92); color: var(--accent); }
 .ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
@@ -5768,6 +5816,23 @@ Object.assign(TRANSLATIONS.fr, {
   rt_settings: 'Profil',
   rt_hero_done: 'Routine faite',
   rt_setup_sub2: "Touche tes thèmes dans l'ordre de ta séance.",
+  st_title_1: 'Ton',
+  st_title_2: 'parcours',
+  st_kicker: 'Depuis le début',
+  st_lbl: 'affirmations dans ta tête',
+  st_since: 'depuis le {d}',
+  st_time: "d'écoute",
+  st_days: 'jours avec toi',
+  st_day: 'jour avec toi',
+  st_best: 'record de jours',
+  st_paliers: 'Tes paliers',
+  st_next: 'encore {n} avant {p}',
+  st_all: 'tous débloqués ✨',
+  st_year: 'Ton année',
+  st_start: 'Depuis tes débuts',
+  st_podium: 'Tes chouchous',
+  st_fav_pl: 'Ta playlist préférée',
+  st_ch: 'Challenges réussis',
   lx_title_1: 'Ton',
   lx_title_2: 'moment',
   lx_intro: 'Choisis, et laisse-toi porter.',
@@ -5839,6 +5904,23 @@ Object.assign(TRANSLATIONS.en, {
   rt_settings: 'Profile',
   rt_hero_done: 'Routine done',
   rt_setup_sub2: 'Tap your themes in the order of your session.',
+  st_title_1: 'Your',
+  st_title_2: 'journey',
+  st_kicker: 'Since the beginning',
+  st_lbl: 'affirmations in your mind',
+  st_since: 'since {d}',
+  st_time: 'of listening',
+  st_days: 'days with you',
+  st_day: 'day with you',
+  st_best: 'best streak',
+  st_paliers: 'Your milestones',
+  st_next: '{n} more to {p}',
+  st_all: 'all unlocked ✨',
+  st_year: 'Your year',
+  st_start: 'Since you started',
+  st_podium: 'Your favourites',
+  st_fav_pl: 'Your favourite playlist',
+  st_ch: 'Challenges won',
   lx_title_1: 'Your',
   lx_title_2: 'moment',
   lx_intro: 'Choose, and let yourself be carried.',
@@ -11627,289 +11709,121 @@ function routineStatsHTML() {
   `;
 }
 
+// v1.42.0 : l'onglet Stats ne montre que le global, en grand (le jour et la semaine sont dans « Ma routine »)
+const ST_PALIERS = [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+function stShort(n) {
+  if (n >= 1000) return (n % 1000 === 0 ? n / 1000 : (n / 1000).toFixed(1).replace('.', state.settings.language === 'en' ? '.' : ',')) + 'K';
+  return String(n);
+}
+function stBestStreak(byDay) {
+  const keys = Object.keys(byDay || {}).filter(k => (byDay[k] || {}).plays > 0).sort();
+  let best = 0, run = 0, prev = null;
+  keys.forEach(k => {
+    const d = new Date(k + 'T12:00:00');
+    run = prev && Math.round((d - prev) / 86400000) === 1 ? run + 1 : 1;
+    best = Math.max(best, run); prev = d;
+  });
+  return best;
+}
 function renderStats() {
   const s = state.stats;
-  const today = todayKey();
-  const todayStats = s.byDay[today] || { plays: 0, loops: 0, seconds: 0 };
-
-  // Plage sélectionnée (7d par défaut)
-  if (!state.ui) state.ui = {};
-  const statsRange = state.ui.statsRange || '7d';
-  const RANGE_DAYS = { '7d': 7, '30d': 30, '3m': 90, '1y': 365, 'all': Infinity };
-  const RANGE_LABEL = { '7d': '7j', '30d': '30j', '3m': '3 mois', '1y': '1 an', 'all': 'Tout' };
-  const nDays = RANGE_DAYS[statsRange];
-  // Mode d'agrégation selon la plage : jour / semaine / mois
-  let aggMode = 'day';
-  if (nDays === Infinity) aggMode = 'month';
-  else if (nDays > 120) aggMode = 'month';
-  else if (nDays > 31) aggMode = 'week';
-  const chartData = aggregateStats(nDays === Infinity ? 365 : nDays, aggMode, s.byDay);
-  const maxDay = Math.max(1, ...chartData.map(d => d.count));
-  // Semaine total (toujours 7 derniers jours)
-  let weekTotal = 0;
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(); d.setDate(d.getDate() - i);
-    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    weekTotal += (s.byDay[k] || {}).plays || 0;
-  }
-
-  // Heatmap annuelle (52 semaines)
-  const heatmapCells = buildHeatmap(s.byDay, 52);
-  const heatmapMax = Math.max(1, ...heatmapCells.map(c => c.plays || 0));
-  const intensityOf = (plays) => {
-    if (plays === null) return 'future';
-    if (plays === 0) return 'level-0';
-    const r = plays / heatmapMax;
-    if (r < 0.25) return 'level-1';
-    if (r < 0.5) return 'level-2';
-    if (r < 0.75) return 'level-3';
-    return 'level-4';
-  };
-
-  // Top affirmations
-  const topAffs = Object.entries(s.byAffirmation || {})
-    .map(([id, data]) => {
-      const aff = state.affirmations.find(a => a.id === id);
-      return aff ? { title: aff.title, plays: data.plays, lastPlayed: data.lastPlayed } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.plays - a.plays)
-    .slice(0, 10);
-
-  // Top playlists
-  const topPlaylists = Object.entries(s.byPlaylist || {})
-    .map(([id, data]) => {
-      const g = state.groups.find(g => g.id === id);
-      return g ? { name: g.name, plays: data.plays } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.plays - a.plays)
-    .slice(0, 5);
-
-  const activeDays = Object.keys(s.byDay || {}).filter(k => s.byDay[k].plays > 0).length;
-
-  // v1.25.1 : onglets Résumé / Top / Challenges (le dernier ouvert est retenu)
-  const statsTab = ['resume', 'routine', 'top', 'challenges'].includes(state.ui.statsTab) ? state.ui.statsTab : 'resume';
-  const statsTabsHTML = `
-    <div class="player-mode-chips stats-tabs">
-      <button class="pm-chip ${statsTab==='resume'?'active':''}" data-st="resume"><span>${t('stats_tab_summary')}</span></button>
-      <button class="pm-chip ${statsTab==='routine'?'active':''}" data-st="routine"><span>${t('stats_tab_routine')}</span></button>
-      <button class="pm-chip ${statsTab==='top'?'active':''}" data-st="top"><span>${t('stats_tab_top')}</span></button>
-      <button class="pm-chip ${statsTab==='challenges'?'active':''}" data-st="challenges"><span>${t('stats_tab_challenges')}</span></button>
-    </div>`;
-  const chNow = state.challenge || {};
-  const chNowAffs = (chNow.affirmationIds || []).map(id => state.affirmations.find(a => a.id === id)).filter(Boolean);
-  const chNowPct = chNow.target ? Math.min(100, Math.round((chNow.count || 0) / chNow.target * 100)) : 0;
-  const currentChallengeHTML = chNowAffs.length === 0 ? `<p class="sublabel stats-empty-line">${t('stats_ch_no_current')}</p>` : `
-    <div class="ch-stat-card ch-stat-current">
-      <div class="ch-stat-head">
-        <div class="ch-stat-trophy">🎯</div>
-        <div class="ch-stat-head-text">
-          <div class="ch-stat-target">${fmtN(chNow.count || 0)} / ${fmtN(chNow.target)}</div>
-          <div class="ch-stat-done">${(chNow.count || 0) >= chNow.target ? t('ch_goal_reached') : chNowPct + '\u00A0%'}</div>
-        </div>
-      </div>
-      <div class="ch-progress"><div class="ch-progress-fill" style="width:${chNowPct}%"></div></div>
-      <div class="ch-stat-meta">
-        ${chNow.startedAt ? `<div class="ch-stat-row"><span>📅 ${t('stats_ch_started')}</span><strong>${new Date(chNow.startedAt).toLocaleDateString('fr-FR')}</strong></div>` : ''}
-        <div class="ch-stat-row"><span>⏳ ${t('stats_ch_left')}</span><strong>${fmtN(Math.max(0, chNow.target - (chNow.count || 0)))}</strong></div>
-      </div>
-      <div class="ch-stat-affs">
-        <div class="ch-stat-affs-label">🎙️ Affirmations (${chNowAffs.length})</div>
-        ${chNowAffs.map(a => `<div class="ch-stat-aff-item">• ${escapeHtml(a.title)}</div>`).join('')}
-      </div>
-    </div>`;
-
-  // v1.25.1 : calendrier à cases de taille normale quand il y a peu de semaines
-  const heatWeeks = Math.ceil(heatmapCells.length / 7);
-  const heatSmall = heatWeeks <= 18;
-
-  document.getElementById('page-stats').innerHTML = `
-    <div class="eyebrow">${t('stats_eyebrow')}</div>
-    <h1 class="h1">${t('stats_title_1')} <span class="dot">${t('stats_title_2')}</span></h1>
-
-    ${s.totalPlays === 0 ? `
+  const page = document.getElementById('page-stats');
+  const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
+  const head = `<h1 class="h1 st-h1">${t('st_title_1')} <span class="dot">${t('st_title_2')}</span></h1>`;
+  if (!s.totalPlays) {
+    page.innerHTML = `${head}
       <div class="empty-state">
-        <div class="big">
-          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-5"/></svg>
-        </div>
+        <div class="big"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-5"/></svg></div>
         <p>${t('stats_empty')}</p>
-      </div>
-    ` : `
-      ${statsTabsHTML}
-      ${statsTab === 'resume' ? `
-      <div class="stats-grid">
-        <div class="stats-card primary">
-          <div class="stats-card-icon">🔥</div>
-          <div class="stats-card-val">${s.streak || 0}</div>
-          <div class="stats-card-label">${t('stats_streak')}</div>
-        </div>
-        <div class="stats-card">
-          <div class="stats-card-icon">📅</div>
-          <div class="stats-card-val">${fmtN(todayStats.plays)}</div>
-          <div class="stats-card-label">${t('stats_today')}</div>
-        </div>
-        <div class="stats-card">
-          <div class="stats-card-icon">📊</div>
-          <div class="stats-card-val">${fmtN(weekTotal)}</div>
-          <div class="stats-card-label">${t('stats_week')}</div>
-        </div>
-        <div class="stats-card">
-          <div class="stats-card-icon">✨</div>
-          <div class="stats-card-val">${fmtN(s.totalPlays)}</div>
-          <div class="stats-card-label">${t('stats_total')}</div>
-        </div>
-        <div class="stats-card">
-          <div class="stats-card-icon">🏆</div>
-          <div class="stats-card-val">${fmtN(s.bestDay.plays || 0)}</div>
-          <div class="stats-card-label">${t('stats_best_day')}</div>
-        </div>
-        <div class="stats-card">
-          <div class="stats-card-icon">⏱️</div>
-          <div class="stats-card-val">${fmtListenTime(s.totalSeconds || 0)}</div>
-          <div class="stats-card-label">${t('stats_minutes')}</div>
-        </div>
-      </div>
+      </div>`;
+    return;
+  }
+  const total = s.totalPlays || 0;
+  const days = Object.keys(s.byDay || {}).filter(k => (s.byDay[k] || {}).plays > 0).sort();
+  const since = days.length ? new Date(days[0] + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const best = Math.max(stBestStreak(s.byDay), s.streak || 0);
+  // Les paliers
+  const next = ST_PALIERS.find(p => p > total);
+  const prevP = [...ST_PALIERS].reverse().find(p => p <= total) || 0;
+  const pct = next ? Math.round((total - prevP) / (next - prevP) * 100) : 100;
+  const medals = ST_PALIERS.map((p, i) => {
+    const ok = total >= p;
+    return `<div class="st-medal ${ok ? 'ok' : ''} ${p === next ? 'next' : ''}" style="--i:${i}">
+      <span class="st-medal-disc">${ok ? '★' : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'}</span>
+      <span class="st-medal-n">${stShort(p)}</span>
+    </div>`;
+  }).join('');
+  // L'année : la même grille qu'avant, en doré
+  const cells = buildHeatmap(s.byDay, 52);
+  const maxP = Math.max(1, ...cells.map(c => c.plays || 0));
+  const lvl = p => p === null ? 'future' : !p ? 'level-0' : p / maxP < 0.25 ? 'level-1' : p / maxP < 0.5 ? 'level-2' : p / maxP < 0.75 ? 'level-3' : 'level-4';
+  const weeks = Math.ceil(cells.length / 7);
+  const small = weeks <= 18;
+  // Le podium
+  const top = Object.entries(s.byAffirmation || {})
+    .map(([id, d]) => { const x = state.affirmations.find(a => a.id === id); return x ? { title: x.title, plays: d.plays || 0 } : null; })
+    .filter(Boolean).sort((x, y) => y.plays - x.plays).slice(0, 3);
+  const pod = [top[1], top[0], top[2]].map((x, i) => x ? `<div class="st-pod st-pod-${[2, 1, 3][i]}">
+      <div class="st-pod-title">${escapeHtml(x.title)}</div>
+      <div class="st-pod-col"><b>${[2, 1, 3][i]}</b><span>${fmtN(x.plays)}×</span></div>
+    </div>` : '<div class="st-pod st-pod-empty"></div>').join('');
+  const favPl = Object.entries(s.byPlaylist || {})
+    .map(([id, d]) => { const g = state.groups.find(g => g.id === id); return g ? { name: g.name, plays: d.plays || 0 } : null; })
+    .filter(Boolean).sort((x, y) => y.plays - x.plays)[0];
+  const nCh = (s.completedChallenges || []).length;
+  const sparks = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 41 + 9) % 100}%;top:${(i * 29 + 13) % 100}%;animation-delay:${(i * 0.43 % 3).toFixed(2)}s"></i>`).join('');
 
-      <div class="stats-chart-head">
-        <div class="h3" style="margin:0">Activité</div>
-        <div class="stats-range-chips">
-          ${['7d','30d','3m','1y','all'].map(r => `
-            <button class="sr-chip ${statsRange===r?'active':''}" data-sr="${r}">${RANGE_LABEL[r]}</button>
-          `).join('')}
-        </div>
-      </div>
-      <div class="stats-chart ${aggMode==='day' && chartData.length <= 7 ? '' : 'compact'}">
-        ${chartData.map(d => `
-          <div class="chart-col">
-            <div class="chart-bar-wrap">
-              <div class="chart-bar ${d.isToday ? 'today' : ''}" style="height:${(d.count / maxDay) * 100}%" title="${d.label}: ${fmtN(d.count)} aff."></div>
-            </div>
-            <div class="chart-label ${d.isToday ? 'today' : ''}">${aggMode==='day' && chartData.length<=14 ? d.shortLabel : (aggMode==='month' ? d.label : '')}</div>
-            ${chartData.length <= 14 ? `<div class="chart-count">${d.count ? fmtN(d.count) : ''}</div>` : ''}
-          </div>
-        `).join('')}
-      </div>
+  page.innerHTML = `${head}
+    <div class="st-hero">
+      <div class="st-sparks" aria-hidden="true">${sparks}</div>
+      <div class="st-kicker">${t('st_kicker')}</div>
+      <div class="st-big" data-count="${total}">${fmtN(total)}</div>
+      <div class="st-lbl">${t('st_lbl')}</div>
+      ${since ? `<div class="st-since">${t('st_since', { d: since })}</div>` : ''}
+    </div>
+    <div class="st-trio">
+      <div class="st-t"><b>${fmtListenTime(s.totalSeconds || 0)}</b><span>${t('st_time')}</span></div>
+      <div class="st-t"><b>${fmtN(days.length)}</b><span>${t(days.length > 1 ? 'st_days' : 'st_day')}</span></div>
+      <div class="st-t"><b>🔥 ${best}</b><span>${t('st_best')}</span></div>
+    </div>
 
-      <!-- HEATMAP (démarre au 1er jour d'usage, max 52 semaines glissantes) -->
-      <div class="h3" style="margin-top:28px">${heatmapCells.length > 7 * 50 ? 'Ton année' : 'Depuis tes débuts'}</div>
-      <div class="heatmap-wrap">
-        <div class="heatmap ${heatSmall ? 'heatmap-small' : ''}" ${heatSmall ? '' : `style="aspect-ratio: ${heatWeeks} / 7"`}>
-          ${heatmapCells.map(c => `
-            <div class="heatmap-cell ${intensityOf(c.plays)}" title="${c.date}${c.plays !== null ? ' · '+fmtN(c.plays)+' aff.' : ''}"></div>
-          `).join('')}
-        </div>
-        <div class="heatmap-legend">
-          <span>Moins</span>
-          <div class="heatmap-cell level-0"></div>
-          <div class="heatmap-cell level-1"></div>
-          <div class="heatmap-cell level-2"></div>
-          <div class="heatmap-cell level-3"></div>
-          <div class="heatmap-cell level-4"></div>
-          <span>Plus</span>
+    <div class="st-sec">
+      <div class="st-sec-h"><span>${t('st_paliers')}</span>${next ? `<em>${t('st_next', { n: fmtN(next - total), p: fmtN(next) })}</em>` : `<em>${t('st_all')}</em>`}</div>
+      <div class="st-medals">${medals}</div>
+      ${next ? `<div class="st-prog"><i style="width:${pct}%"></i></div>` : ''}
+    </div>
+
+    <div class="st-sec">
+      <div class="st-sec-h"><span>${t(cells.length > 7 * 50 ? 'st_year' : 'st_start')}</span></div>
+      <div class="heatmap-wrap st-heat">
+        <div class="heatmap ${small ? 'heatmap-small' : ''}" ${small ? '' : `style="aspect-ratio: ${weeks} / 7"`}>
+          ${cells.map(c => `<div class="heatmap-cell ${lvl(c.plays)}"></div>`).join('')}
         </div>
       </div>
-      ` : ''}
+    </div>
 
-      ${statsTab === 'top' ? `
-      ${topAffs.length === 0 && topPlaylists.length === 0 ? `<p class="sublabel stats-empty-line">${t('stats_top_empty')}</p>` : ''}
-      ${topAffs.length > 0 ? `
-        <div class="h3" style="margin-top:8px">${t('stats_top_affs')}</div>
-        ${topAffs.map((a, i) => `
-          <div class="top-row">
-            <div class="top-rank">${i+1}</div>
-            <div class="top-content">
-              <div class="top-title">${escapeHtml(a.title)}</div>
-              <div class="top-sub">${timeAgo(a.lastPlayed)}</div>
-            </div>
-            <div class="top-count">${fmtN(a.plays)}×</div>
-          </div>
-        `).join('')}
-      ` : ''}
+    ${top.length ? `<div class="st-sec">
+      <div class="st-sec-h"><span>${t('st_podium')}</span></div>
+      <div class="st-podium">${pod}</div>
+    </div>` : ''}
 
-      ${topPlaylists.length > 0 ? `
-        <div class="h3" style="margin-top:28px">${t('stats_top_playlists')}</div>
-        ${topPlaylists.map((p, i) => `
-          <div class="top-row">
-            <div class="top-rank">${i+1}</div>
-            <div class="top-content">
-              <div class="top-title">${escapeHtml(p.name)}</div>
-            </div>
-            <div class="top-count">${fmtN(p.plays)}×</div>
-          </div>
-        `).join('')}
-      ` : ''}
+    ${favPl || nCh ? `<div class="st-chips">
+      ${favPl ? `<div class="st-chip"><span>${t('st_fav_pl')}</span><b>${escapeHtml(favPl.name)}</b></div>` : ''}
+      ${nCh ? `<div class="st-chip"><span>${t('st_ch')}</span><b>🏆 ${nCh}</b></div>` : ''}
+    </div>` : ''}`;
 
-      ` : ''}
-
-      ${statsTab === 'routine' ? routineStatsHTML() : ''}
-
-      ${statsTab === 'challenges' ? `
-      <div class="h3" style="margin-top:8px">${t('stats_ch_current')}</div>
-      ${currentChallengeHTML}
-      <div class="h3" style="margin-top:28px">🏆 ${t('stats_ch_done_title')}</div>
-      ${(s.completedChallenges || []).length === 0 ? `<p class="sublabel stats-empty-line">${t('stats_ch_none')}</p>` : ''}
-      ${(s.completedChallenges || []).length > 0 ? `
-        <div class="challenges-stats-list">
-          ${[...s.completedChallenges].reverse().map((cc) => {
-            const dt = new Date(cc.completedAt);
-            const started = cc.startedAt ? new Date(cc.startedAt) : null;
-            const durMs = started ? (cc.completedAt - cc.startedAt) : 0;
-            const days = durMs > 0 ? Math.max(1, Math.round(durMs / 86400000)) : null;
-            const titles = cc.affirmationTitles || [];
-            return `
-              <div class="ch-stat-card">
-                <div class="ch-stat-head">
-                  <div class="ch-stat-trophy">🏆</div>
-                  <div class="ch-stat-head-text">
-                    <div class="ch-stat-target">${fmtN(cc.target)} affirmations</div>
-                    <div class="ch-stat-done">Terminé ✨</div>
-                  </div>
-                </div>
-                <div class="ch-stat-meta">
-                  ${started ? `<div class="ch-stat-row"><span>📅 Commencé</span><strong>${started.toLocaleDateString('fr-FR')}</strong></div>` : ''}
-                  <div class="ch-stat-row"><span>🏁 Terminé</span><strong>${dt.toLocaleDateString('fr-FR')}</strong></div>
-                  ${days ? `<div class="ch-stat-row"><span>⏱️ Durée</span><strong>${days} jour${days > 1 ? 's' : ''}</strong></div>` : ''}
-                </div>
-                ${titles.length > 0 ? `
-                  <div class="ch-stat-affs">
-                    <div class="ch-stat-affs-label">🎙️ Affirmations utilisées (${titles.length})</div>
-                    ${titles.map(tt => `<div class="ch-stat-aff-item">• ${escapeHtml(tt)}</div>`).join('')}
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      ` : ''}
-      ` : ''}
-    `}
-  `;
-
-  // Onglets des stats
-  document.querySelectorAll('[data-st]').forEach(b => {
-    b.addEventListener('click', () => {
-      state.ui.statsTab = b.dataset.st;
-      saveState();
-      renderStats();
-      window.scrollTo(0, 0);
-    });
-  });
-  // v1.30.0 : pas encore de routine → ouvre le Profil, sur « Ma routine »
-  // v1.41.0 : la routine se choisit dans « Aujourd'hui »
-  document.getElementById('routine-go-profile')?.addEventListener('click', () => {
-    switchTab('today');
-    openRtSetup();
-  });
-
-  // Bind des chips de plage
-  document.querySelectorAll('[data-sr]').forEach(b => {
-    b.addEventListener('click', () => {
-      state.ui.statsRange = b.dataset.sr;
-      saveState();
-      renderStats();
-    });
-  });
+  // Le grand nombre monte de 0 à son total
+  const el = page.querySelector('.st-big');
+  if (el && total > 0 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const t0 = performance.now(), dur = 1400;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmtN(Math.round(total * e));
+      if (k < 1 && document.body.contains(el)) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
 }
 
 // ============================================================
