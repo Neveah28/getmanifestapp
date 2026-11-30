@@ -4738,6 +4738,25 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .rt-wd.today .rt-wd-track { stroke: var(--accent); stroke-opacity: 0.35; }
 .rt-wd.future { opacity: 0.45; }
 @media (prefers-reduced-motion: reduce) { .rt-hero-arc.anim { animation: none; stroke-dashoffset: 0; } .rt-hero-track.now, .rt-hero.all .rt-hero-halo, .rt-hero-star, .rt-hero-sparkles i { animation: none; } }
+/* v1.42.0 : logo plus petit, sans la phrase, même dégradé qu'Écouter */
+.mini-header { padding: 0 0 4px; }
+.mini-logo, .player-top .brand-logo { font-size: 32px; line-height: 1.15; padding: 2px 0; }
+.player-top { margin-bottom: 6px; }
+#page-player .player-top { margin-bottom: 4px; }
+[data-theme="nuit-dark"] .mini-logo { background: linear-gradient(90deg, #f4e6c8 0%, #e3a593 50%, #f4e6c8 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 10px rgba(240, 215, 170, 0.28)); }
+/* v1.42.0 : la fenêtre « Ma routine » compacte */
+#rt-setup .rt-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; max-height: 30vh; overflow-y: auto; }
+.rt-cp { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 14px; border-radius: 100px; border: 1px solid var(--line); background: none; color: var(--text-soft); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.rt-cp.on { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); color: var(--text-strong); padding-left: 6px; }
+.rt-cp.empty:not(.on) { opacity: 0.6; }
+.rt-cp-n { width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: var(--btn-text); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.rt-cp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rt-line-l { font-size: 13px; color: var(--text-soft); font-weight: 600; }
+.rt-seg { display: flex; gap: 2px; padding: 3px; border-radius: 100px; border: 1px solid var(--line); flex: none; }
+.rt-seg button { min-width: 34px; height: 30px; padding: 0 6px; border: none; border-radius: 100px; background: none; color: var(--text-soft); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.rt-seg button.active { background: var(--accent); color: var(--btn-text); box-shadow: 0 2px 8px var(--accent-glow); }
+#rt-setup .btn-primary { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -4745,7 +4764,6 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 <div class="app">
   <div class="mini-header" id="mini-header">
     <div class="mini-logo">getmanifest</div>
-    <div class="mini-tagline">YOUR LIFE, YOUR WAY</div>
   </div>
   <section class="page active" id="page-today"></section>
   <section class="page" id="page-player"></section>
@@ -4804,7 +4822,7 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.41.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.42.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5690,6 +5708,10 @@ Object.assign(TRANSLATIONS.fr, {
   rt_profile_line: '{n} thèmes × {m} min, {s} séances par jour',
   rt_settings: 'Profil',
   rt_hero_done: 'Routine faite',
+  rt_setup_sub2: "Touche tes thèmes dans l'ordre de ta séance.",
+  rt_setup_min_l: 'Minutes par thème',
+  rt_setup_s_l: 'Séances par jour',
+  rt_ok_total: "C'est bon · {t} min par séance",
   rt_hero_min: '{m} min sur {t}',
   rt_hero_min_all: "{m} min de routine aujourd'hui",
   rt_hero_seances: 'séances faites',
@@ -5745,6 +5767,10 @@ Object.assign(TRANSLATIONS.en, {
   rt_profile_line: '{n} themes × {m} min, {s} sessions a day',
   rt_settings: 'Profile',
   rt_hero_done: 'Routine done',
+  rt_setup_sub2: 'Tap your themes in the order of your session.',
+  rt_setup_min_l: 'Minutes per theme',
+  rt_setup_s_l: 'Sessions per day',
+  rt_ok_total: 'Done · {t} min per session',
   rt_hero_min: '{m} of {t} min',
   rt_hero_min_all: '{m} min of routine today',
   rt_hero_seances: 'sessions done',
@@ -6283,12 +6309,11 @@ function resetRepeatClock() {
 function getRepeatGoalMs() {
   if (playerState.rt) return rtGoalMs();  // v1.41.0 : un thème de la routine
   // v1.35.0 : « Écoute libre » = la durée choisie sous le bouton (0 = sans fin) ; « Ma routine » = la séance en cours
-  if (!repeatModeIsRoutine()) return Math.max(0, state.settings.repeatDuration || 0) * 60000;
-  return routineSessionGoalMs();
+  return 0;  // v1.42.0 : Écouter = écoute libre, sans temps
 }
 // v1.35.0 : Repeat en « Ma routine » ou en « Écoute libre » (avant 1.35 : une durée choisie passait avant la routine)
 function repeatModeIsRoutine() {
-  if (rtCfg()) return false;  // v1.41.0 : la routine par thèmes vit dans « Aujourd'hui » ; Repeat = écoute libre
+  return false;  // v1.42.0 : la routine vit dans « Ma routine » ; Écouter = toujours écoute libre
   const m = state.settings.repeatMode;
   if (m === 'routine') return true;
   if (m === 'free') return false;
@@ -6405,6 +6430,7 @@ function repeatModeText() {
   // v1.35.0 : écrit en clair sous le rond (avant : une pastille qui ouvrait le Profil)
   const left = () => Math.max(1, Math.ceil((getRepeatGoalMs() - getRepeatElapsedMs()) / 60000));
   if (playerState.rt) return rtStatusText(left());  // v1.41.0
+  if (!playerState.rt) return t('rp_status_free');  // v1.42.0
   if (!repeatModeIsRoutine()) {
     const dur = state.settings.repeatDuration || 0;
     if (!dur) return t('rp_status_free');
@@ -6420,6 +6446,7 @@ function repeatModeText() {
 function repeatModeBarHTML() {
   // v1.41.0 : pendant une séance de la routine, on dit seulement laquelle (rien à régler ici)
   if (playerState.rt) return `<div class="rp-pill rt-pill"><span>${escapeHtml(t('rt_pill', { s: rtSeanceLabel(playerState.rt.s) }))}</span></div>`;
+  return '';  // v1.42.0 : plus de choix « Écoute libre / Ma routine » ni de temps ici
   const r = repeatModeIsRoutine();
   const g = routineGoal();
   const dur = state.settings.repeatDuration || 0;
@@ -6718,29 +6745,21 @@ function openRtSetup() {
     modal.innerHTML = `
       <div class="modal-handle"></div>
       <div class="modal-title">${t('rt_setup_title')}</div>
-      <div class="setting-sub">${t('rt_setup_sub')}</div>
+      <div class="setting-sub">${t('rt_setup_sub2')}</div>
       <div class="rt-pick">
         ${state.groups.map(g => {
           const pos = draft.themes.indexOf(g.id);
           const cnt = state.affirmations.filter(a => a.groupId === g.id && a.recording).length;
-          return `<button type="button" class="rt-pick-row ${pos >= 0 ? 'on' : ''}" data-rt-pick="${g.id}">
-            <span class="rt-num">${pos >= 0 ? pos + 1 : ''}</span>
-            <span class="rt-pick-name">${escapeHtml(g.name)}</span>
-            <span class="rt-pick-count">${t('rt_affs_n', { n: cnt })}</span>
-          </button>`;
+          return `<button type="button" class="rt-cp ${pos >= 0 ? 'on' : ''} ${cnt ? '' : 'empty'}" data-rt-pick="${g.id}">${pos >= 0 ? `<span class="rt-cp-n">${pos + 1}</span>` : ''}<span class="rt-cp-name">${escapeHtml(g.name)}</span></button>`;
         }).join('')}
       </div>
-      <div class="routine-reco-line">${t('rt_setup_reco')}</div>
-      <div class="routine-label">${t('rt_setup_minutes')}</div>
-      <div class="music-mode-row">
-        ${RT_MINUTES.map(m => `<button type="button" class="music-mode-btn ${draft.minutes === m ? 'active' : ''} ${m === 10 ? 'reco' : ''}" data-rt-min="${m}">${m} min</button>`).join('')}
-      </div>
-      <div class="routine-label">${t('rt_setup_seances')}</div>
-      <div class="music-mode-row">
-        ${RT_SEANCES.map(s => `<button type="button" class="music-mode-btn ${draft.seances === s ? 'active' : ''} ${s === 3 ? 'reco' : ''}" data-rt-seances="${s}">${t('rt_setup_n', { n: s })}</button>`).join('')}
-      </div>
-      <div class="rt-total">${n ? t('rt_setup_total', { n, m: draft.minutes, t: n * draft.minutes }) : t('rt_setup_total0')}</div>
-      <button class="btn-primary" type="button" id="rt-setup-ok">${t('rt_ok')}</button>`;
+      <div class="rt-line"><span class="rt-line-l">${t('rt_setup_min_l')}</span><div class="rt-seg">
+        ${RT_MINUTES.map(m => `<button type="button" class="${draft.minutes === m ? 'active' : ''}" data-rt-min="${m}">${m}</button>`).join('')}
+      </div></div>
+      <div class="rt-line"><span class="rt-line-l">${t('rt_setup_s_l')}</span><div class="rt-seg">
+        ${RT_SEANCES.map(s => `<button type="button" class="${draft.seances === s ? 'active' : ''}" data-rt-seances="${s}">${s}</button>`).join('')}
+      </div></div>
+      <button class="btn-primary" type="button" id="rt-setup-ok">${n ? t('rt_ok_total', { t: n * draft.minutes }) : t('rt_ok')}</button>`;
     overlay.querySelectorAll('[data-rt-pick]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.rtPick;
       const i = draft.themes.indexOf(id);
@@ -7136,7 +7155,6 @@ function renderPlayer() {
     <div class="player-fullscreen">
       <div class="player-top">
         <div class="brand-logo">getmanifest</div>
-        <div class="brand-tagline">YOUR LIFE, YOUR WAY</div>
       </div>
 
       ${playerModeChipsHTML()}
@@ -10054,7 +10072,6 @@ function renderChallenge() {
   pageEl.innerHTML = `
     <div class="player-top">
       <div class="brand-logo">getmanifest</div>
-      <div class="brand-tagline">YOUR LIFE, YOUR WAY</div>
     </div>
     ${playerModeChipsHTML()}
     ${!hasSelection ? `
