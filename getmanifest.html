@@ -5804,6 +5804,19 @@ function loadState() {
     // v1.22.0 : plus de musique d'ambiance fournie (droits non vérifiés) → coupée partout
     settings.musicMode = 'none';
     settings.chMusicMode = 'none';
+    // v1.41.0 : une installation d'avant la routine par thèmes : on met tout de suite dans la routine
+    // la playlist « pouvoir de manifester » puis celle du self-concept, si on les reconnaît à leur nom
+    if (!('rt' in prevSettings)) {
+      const gs = Array.isArray(p.groups) ? p.groups : [];
+      const isPower = g => /manifest|pouvoir|abilit|master/i.test(g.name || '');
+      const isSc = g => /self[\s-]*concept|\bsc\b|image de (moi|soi)/i.test(g.name || '');
+      const power = gs.find(isPower);
+      const sc = gs.find(g => g !== power && isSc(g) && !isPower(g)) || gs.find(g => g !== power && isSc(g));
+      const themes = [power, sc].filter(Boolean).map(g => g.id);
+      settings.rt = themes.length
+        ? { themes, minutes: 10, seances: [1, 2, 3, 4, 5].includes(prevSettings.routineTimes) ? prevSettings.routineTimes : 3 }
+        : null;
+    }
     const challenge = Object.assign(d.challenge, p.challenge || {});
     // Migration : ancien champ affirmationId (string) → affirmationIds (array)
     if (!challenge.affirmationIds || !Array.isArray(challenge.affirmationIds)) {
