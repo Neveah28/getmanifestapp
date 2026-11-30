@@ -4619,6 +4619,57 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 #vision-show.front.hint .vision-hint { opacity: 1; }
 .vision-every-row [data-vision-every="aff"] { grid-column: 1 / -1; }
 .vision-every-row.off { opacity: 0.45; pointer-events: none; }
+
+/* v1.41.0 : « Aujourd'hui », la routine par thèmes */
+.today-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.today-gear { background: none; border: none; color: var(--text-dim); padding: 6px; margin: -2px -6px 0 0; cursor: pointer; }
+.today-gear svg { width: 22px; height: 22px; display: block; }
+.rt-intro { font-size: 13px; color: var(--text-dim); line-height: 1.5; margin: 2px 0 14px; }
+.rt-card { background: var(--card-bg); border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--card-shadow); border: 1.5px solid transparent; }
+.rt-card.current { border-color: var(--accent); }
+.rt-card.done { opacity: 0.85; }
+.rt-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rt-card-name { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+.rt-card-state { font-size: 12px; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.rt-card.done .rt-card-state { color: var(--accent); }
+.rt-themes { margin: 10px 0 2px; }
+.rt-theme { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; color: var(--text-soft); border-top: 1px solid var(--line); }
+.rt-theme:first-child { border-top: none; }
+.rt-theme .rt-ico { width: 20px; text-align: center; flex-shrink: 0; color: var(--text-faint); }
+.rt-theme .rt-tname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-theme .rt-tmin { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.rt-theme.ok .rt-ico { color: var(--accent); }
+.rt-theme.ok .rt-tname { color: var(--text-dim); }
+.rt-theme.now { color: var(--text-strong); font-weight: 700; }
+.rt-theme.now .rt-ico { color: var(--accent); }
+.rt-theme.empty .rt-tname { color: var(--text-faint); }
+.rt-card .btn-primary { margin-top: 10px; }
+.rt-all-done { text-align: center; padding: 18px 16px; }
+.rt-all-done .rt-big { font-size: 30px; }
+.rt-all-done .rt-card-name { margin-top: 4px; }
+.rt-week { display: flex; justify-content: space-between; gap: 4px; margin: 6px 0 4px; }
+.rt-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--text-dim); }
+.rt-day i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: block; }
+.rt-day.part i { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.rt-day.done i { border-color: var(--accent); background: var(--accent); }
+.rt-day.today { color: var(--accent); }
+.rt-day.future i { opacity: 0.4; }
+.rt-ch { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card-bg); border: none; border-radius: 18px; padding: 14px 16px; box-shadow: var(--card-shadow); color: var(--text-strong); font-family: inherit; cursor: pointer; }
+.rt-ch-txt { flex: 1; }
+.rt-ch-label { font-size: 12px; color: var(--text-dim); font-weight: 600; }
+.rt-ch-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+.rt-ch-arrow { color: var(--text-dim); font-size: 18px; }
+.rt-link { display: block; margin: 18px auto 6px; background: none; border: none; color: var(--text-dim); font-family: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.rt-pill { cursor: default; }
+.rt-pick { margin: 12px 0 4px; max-height: 38vh; overflow-y: auto; }
+.rt-pick-row { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; margin-bottom: 6px; color: var(--text-soft); font-family: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.rt-pick-row.on { border-color: var(--accent); color: var(--text-strong); font-weight: 700; }
+.rt-num { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.rt-pick-row.on .rt-num { background: var(--accent); border-color: var(--accent); color: var(--btn-text); }
+.rt-pick-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-pick-count { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.rt-total { margin-top: 14px; font-size: 13px; color: var(--text-soft); text-align: center; line-height: 1.5; }
+.rt-profile-line { font-size: 14px; color: var(--text-soft); line-height: 1.5; padding: 12px 0 4px; }
 </style>
 </head>
 <body>
@@ -4628,7 +4679,8 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
     <div class="mini-logo">getmanifest</div>
     <div class="mini-tagline">YOUR LIFE, YOUR WAY</div>
   </div>
-  <section class="page active" id="page-player"></section>
+  <section class="page active" id="page-today"></section>
+  <section class="page" id="page-player"></section>
   <section class="page" id="page-list"></section>
   <section class="page" id="page-challenge"></section>
   <section class="page" id="page-stats"></section>
@@ -4636,7 +4688,16 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 </div>
 
 <nav class="tabs">
-  <button class="tab active" data-tab="player">
+  <button class="tab active" data-tab="today">
+    <span class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </span>
+    <span class="tab-label">Aujourd'hui</span>
+  </button>
+  <button class="tab" data-tab="player">
     <span class="tab-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"/>
@@ -4668,27 +4729,14 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
     </span>
     <span class="tab-label">Stats</span>
   </button>
-  <button class="tab" data-tab="settings">
-    <span class="tab-icon">
-      <!-- Sliders horizontaux (ajustements/réglages) : différent de l'engrenage -->
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
-        <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
-        <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
-        <line x1="1" y1="14" x2="7" y2="14"/>
-        <line x1="9" y1="8" x2="15" y2="8"/>
-        <line x1="17" y1="16" x2="23" y2="16"/>
-      </svg>
-    </span>
-    <span class="tab-label">Régl.</span>
-  </button>
+  <!-- v1.41.0 : le Profil (réglages) n'a plus d'onglet : roue dentée en haut d'« Aujourd'hui » -->
 </nav>
 
 <audio id="aff-audio" playsinline preload="auto"></audio>
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.40.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.41.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5527,6 +5575,100 @@ Object.assign(TRANSLATIONS.en, {
   challenge_eyebrow: 'Imprint your subconscious',
 });
 
+// v1.41.0 : « Aujourd'hui » et la routine par thèmes
+Object.assign(TRANSLATIONS.fr, {
+  tab_today: "Aujourd'hui",
+  tab_player: 'Écouter',
+  rt_title_1: 'Ma',
+  rt_title_2: 'routine',
+  rt_intro: "Chaque séance enchaîne tes thèmes, {m} min chacun.",
+  rt_empty: "Choisis tes thèmes : ce sont tes playlists (ton pouvoir de manifester, toi, tes envies…). À chaque séance, l'app les enchaîne toute seule, 10 minutes chacun.",
+  rt_choose: 'Choisir mes thèmes',
+  rt_no_rec: "Tes thèmes n'ont pas encore d'affirmation enregistrée. Enregistre-les dans Affs, puis reviens ici.",
+  rt_go_affs: 'Aller dans Affs',
+  rt_s1: 'Ta séance',
+  rt_s2: 'Matin|Soir',
+  rt_s3: 'Matin|Midi|Soir',
+  rt_s4: 'Matin|Midi|Après-midi|Soir',
+  rt_sn: 'Séance {n}',
+  rt_state_done: 'faite ✓',
+  rt_state_now: '{x} sur {n}',
+  rt_state_todo: '{n} thèmes · {m} min',
+  rt_state_todo1: '1 thème · {m} min',
+  rt_start: 'Commencer ma séance',
+  rt_continue: 'Continuer : {name}',
+  rt_back: 'Revenir à ma séance',
+  rt_left_min: 'encore {m} min',
+  rt_no_rec_theme: 'pas encore enregistré',
+  rt_all_done: 'Routine du jour faite ✨',
+  rt_all_done_sub: "Toutes tes séances sont faites. À demain !",
+  rt_week: 'Ta semaine',
+  rt_challenge: 'Ton challenge',
+  rt_edit: 'Modifier ma routine',
+  rt_setup_title: 'Ma routine',
+  rt_setup_sub: "Touche tes thèmes dans l'ordre où tu veux les faire. À chaque séance, l'app les enchaîne toute seule.",
+  rt_setup_minutes: 'Temps par thème',
+  rt_setup_seances: 'Séances par jour',
+  rt_setup_n: '{n} fois',
+  rt_setup_total: 'Chaque séance : {n} × {m} min = {t} min',
+  rt_setup_total0: 'Touche au moins un thème.',
+  rt_setup_reco: '✨ Conseillé : 10 min par thème, 3 séances par jour',
+  rt_ok: "C'est bon",
+  rt_affs_n: '{n} aff.',
+  rt_status: '{s} · thème {i} sur {n} · encore {m} min',
+  rt_pill: '🌙 Ma routine · {s}',
+  rt_next_theme: 'Thème suivant : {name}',
+  rt_profile_none: "Pas encore de routine. Choisis tes thèmes et l'app les enchaîne à chaque séance.",
+  rt_profile_line: '{n} thèmes × {m} min, {s} séances par jour',
+  rt_settings: 'Profil',
+});
+Object.assign(TRANSLATIONS.en, {
+  tab_today: 'Today',
+  tab_player: 'Listen',
+  rt_title_1: 'My',
+  rt_title_2: 'routine',
+  rt_intro: 'Each session plays your themes one after another, {m} min each.',
+  rt_empty: 'Choose your themes: they are your playlists (your power to manifest, yourself, your desires…). In each session, the app plays them one after another, 10 minutes each.',
+  rt_choose: 'Choose my themes',
+  rt_no_rec: "Your themes don't have any recorded affirmation yet. Record them in Affs, then come back here.",
+  rt_go_affs: 'Go to Affs',
+  rt_s1: 'Your session',
+  rt_s2: 'Morning|Evening',
+  rt_s3: 'Morning|Noon|Evening',
+  rt_s4: 'Morning|Noon|Afternoon|Evening',
+  rt_sn: 'Session {n}',
+  rt_state_done: 'done ✓',
+  rt_state_now: '{x} of {n}',
+  rt_state_todo: '{n} themes · {m} min',
+  rt_state_todo1: '1 theme · {m} min',
+  rt_start: 'Start my session',
+  rt_continue: 'Continue: {name}',
+  rt_back: 'Back to my session',
+  rt_left_min: '{m} min left',
+  rt_no_rec_theme: 'not recorded yet',
+  rt_all_done: "Today's routine done ✨",
+  rt_all_done_sub: 'All your sessions are done. See you tomorrow!',
+  rt_week: 'Your week',
+  rt_challenge: 'Your challenge',
+  rt_edit: 'Edit my routine',
+  rt_setup_title: 'My routine',
+  rt_setup_sub: 'Tap your themes in the order you want to do them. In each session, the app plays them one after another.',
+  rt_setup_minutes: 'Time per theme',
+  rt_setup_seances: 'Sessions per day',
+  rt_setup_n: '{n}×',
+  rt_setup_total: 'Each session: {n} × {m} min = {t} min',
+  rt_setup_total0: 'Tap at least one theme.',
+  rt_setup_reco: '✨ Recommended: 10 min per theme, 3 sessions a day',
+  rt_ok: 'Done',
+  rt_affs_n: '{n} affs',
+  rt_status: '{s} · theme {i} of {n} · {m} min left',
+  rt_pill: '🌙 My routine · {s}',
+  rt_next_theme: 'Next theme: {name}',
+  rt_profile_none: 'No routine yet. Choose your themes and the app plays them in each session.',
+  rt_profile_line: '{n} themes × {m} min, {s} sessions a day',
+  rt_settings: 'Profile',
+});
+
 function t(key, vars) {
   // Fallback : si pas de langue choisie, détecte via le navigateur (anglais par défaut)
   const lang = state.settings.language || detectBrowserLang();
@@ -5857,7 +5999,7 @@ function applyTheme() {
 function uid() { return 'id_' + Math.random().toString(36).slice(2, 10); }
 function escapeHtml(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-let currentTab = 'player';
+let currentTab = 'today';  // v1.41.0 : l'app s'ouvre sur « Aujourd'hui »
 
 function switchTab(tab) {
   if (tab !== 'list') listOpenGroupId = null;  // v1.33.0 : on revient sur les tuiles
@@ -5971,6 +6113,7 @@ function render() {
     if (mode === 'challenge') renderChallenge();
     else renderPlayer();  // repeat et sats utilisent renderPlayer
   }
+  else if (currentTab === 'today') renderToday();
   else if (currentTab === 'list') renderList();
   else if (currentTab === 'stats') renderStats();
   else if (currentTab === 'settings') renderSettings();
@@ -6033,12 +6176,14 @@ function resetRepeatClock() {
 }
 // v1.31.0 : la durée de séance (réglages) passe en premier ; sinon, le rond décompte ce qui reste de la routine du jour
 function getRepeatGoalMs() {
+  if (playerState.rt) return rtGoalMs();  // v1.41.0 : un thème de la routine
   // v1.35.0 : « Écoute libre » = la durée choisie sous le bouton (0 = sans fin) ; « Ma routine » = la séance en cours
   if (!repeatModeIsRoutine()) return Math.max(0, state.settings.repeatDuration || 0) * 60000;
   return routineSessionGoalMs();
 }
 // v1.35.0 : Repeat en « Ma routine » ou en « Écoute libre » (avant 1.35 : une durée choisie passait avant la routine)
 function repeatModeIsRoutine() {
+  if (rtCfg()) return false;  // v1.41.0 : la routine par thèmes vit dans « Aujourd'hui » ; Repeat = écoute libre
   const m = state.settings.repeatMode;
   if (m === 'routine') return true;
   if (m === 'free') return false;
@@ -6098,6 +6243,7 @@ function routineFlush(forceSave) {
   state.stats.routineDays[k] = before + Math.round(d);
   // v1.32.0 : félicitations quand la routine du jour est faite, puis quand la semaine est réussie
   try {
+    if (rtCfg()) throw 0;  // v1.41.0 : avec la routine par thèmes, les félicitations viennent de rtFinishSeance
     const g = routineGoal();
     const sBefore = g.ms > 0 ? Math.floor(before / g.ms) : 0;
     const sAfter = g.ms > 0 ? Math.floor(state.stats.routineDays[k] / g.ms) : 0;
@@ -6130,14 +6276,21 @@ function routineFlush(forceSave) {
 const ROUTINE_MINUTES = [0, 3, 5, 10, 15, 20, 30];
 const ROUTINE_TIMES = [1, 2, 3, 4, 5, 6, 8, 10];
 function routineGoal() {
-  const m = state.settings.routineMinutes || 0;
   const d = [3, 5, 7].includes(state.settings.routineDays) ? state.settings.routineDays : 7;
+  // v1.41.0 : avec la routine par thèmes, une séance = tous les thèmes (pour les stats)
+  const rc = rtCfg();
+  if (rc) {
+    const sm = rc.minutes * Math.max(1, rtPlayable(rc).length);
+    return { minutes: sm, ms: sm * 60000, days: d, times: rc.seances, dayMs: sm * 60000 * rc.seances };
+  }
+  const m = state.settings.routineMinutes || 0;
   // v1.34.0 : la routine se fait en séances (ex. 3 fois 10 min par jour)
   const n = ROUTINE_TIMES.includes(state.settings.routineTimes) ? state.settings.routineTimes : 1;
   return { minutes: m, ms: m * 60000, days: d, times: n, dayMs: m * 60000 * n };
 }
 // Séances faites aujourd'hui (ou un autre jour) : chaque tranche de « minutes » compte pour une séance
 function routineSeancesOf(k) {
+  if (rtCfg()) return rtSeancesDone(k);  // v1.41.0
   const g = routineGoal();
   if (!g.ms) return 0;
   return Math.min(g.times, Math.floor(((state.stats.routineDays || {})[k] || 0) / g.ms));
@@ -6146,6 +6299,7 @@ function routineSeancesOf(k) {
 function repeatModeText() {
   // v1.35.0 : écrit en clair sous le rond (avant : une pastille qui ouvrait le Profil)
   const left = () => Math.max(1, Math.ceil((getRepeatGoalMs() - getRepeatElapsedMs()) / 60000));
+  if (playerState.rt) return rtStatusText(left());  // v1.41.0
   if (!repeatModeIsRoutine()) {
     const dur = state.settings.repeatDuration || 0;
     if (!dur) return t('rp_status_free');
@@ -6159,6 +6313,8 @@ function repeatModeText() {
 }
 // v1.35.0 : les deux boutons sous la playlist, et ce qui va dessous
 function repeatModeBarHTML() {
+  // v1.41.0 : pendant une séance de la routine, on dit seulement laquelle (rien à régler ici)
+  if (playerState.rt) return `<div class="rp-pill rt-pill"><span>${escapeHtml(t('rt_pill', { s: rtSeanceLabel(playerState.rt.s) }))}</span></div>`;
   const r = repeatModeIsRoutine();
   const g = routineGoal();
   const dur = state.settings.repeatDuration || 0;
@@ -6240,7 +6396,7 @@ function openRepeatSheet() {
     overlay.innerHTML = `
     <div class="modal">
       <div class="modal-handle"></div>
-      <div class="rp-switch rp-sheet-switch">
+      <div class="rp-switch rp-sheet-switch" ${rtCfg() ? 'hidden' : ''}>
         <button class="rp-opt ${r ? 'active' : ''}" data-rps-mode="routine" type="button">🌙 ${t('rp_opt_routine')}</button>
         <button class="rp-opt ${r ? '' : 'active'}" data-rps-mode="free" type="button">♪ ${t('rp_opt_free')}</button>
       </div>
@@ -6282,12 +6438,334 @@ function openRoutineSheet() {
   overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
   document.body.appendChild(overlay);
 }
+// ============================================================
+// ROUTINE PAR THÈMES (v1.41.0)
+// settings.rt = { themes: [groupId, ...] (dans l'ordre), minutes: 10, seances: 3 }
+// stats.rtDays = { 'AAAA-MM-JJ': [ { groupId: ms écoutées }, ... une case par séance ] }
+// Une séance enchaîne tous les thèmes ; un thème est fait quand il a tourné « minutes » en Repeat.
+// playerState.rt = { k, s, gid, base } : le thème chargé dans le lecteur (base = déjà fait avant)
+// ============================================================
+var rtSwitching = false;
+const RT_MINUTES = [3, 5, 10, 15, 20];
+const RT_SEANCES = [1, 2, 3, 4, 5];
+function rtCfg() {
+  const c = state.settings.rt;
+  if (!c || !Array.isArray(c.themes)) return null;
+  const themes = c.themes.filter(id => state.groups.some(g => g.id === id));
+  if (!themes.length) return null;
+  const minutes = RT_MINUTES.includes(c.minutes) ? c.minutes : 10;
+  const seances = RT_SEANCES.includes(c.seances) ? c.seances : 3;
+  return { themes, minutes, seances };
+}
+// Les thèmes qui ont au moins une affirmation enregistrée (les autres sont sautés)
+function rtPlayable(cfg) {
+  return (cfg || rtCfg() || { themes: [] }).themes.filter(gid => state.affirmations.some(a => a.groupId === gid && a.recording));
+}
+function rtGroupName(gid) { return (state.groups.find(g => g.id === gid) || {}).name || ''; }
+function rtGoalFullMs() { const c = rtCfg(); return c ? c.minutes * 60000 : 0; }
+function rtGoalMs() { const rt = playerState.rt; return rt ? Math.max(0, rtGoalFullMs() - rt.base) : 0; }
+function rtDay(k, create) {
+  if (!state.stats.rtDays) state.stats.rtDays = {};
+  if (!Array.isArray(state.stats.rtDays[k])) { if (!create) return []; state.stats.rtDays[k] = []; }
+  return state.stats.rtDays[k];
+}
+function rtThemeMs(k, s, gid) { return ((rtDay(k)[s]) || {})[gid] || 0; }
+function rtSeanceDone(k, s) {
+  const cfg = rtCfg(); if (!cfg) return false;
+  const p = rtPlayable(cfg), full = cfg.minutes * 60000;
+  return p.length > 0 && p.every(gid => rtThemeMs(k, s, gid) >= full);
+}
+function rtSeancesDone(k) {
+  const cfg = rtCfg(); if (!cfg) return 0;
+  let n = 0;
+  for (let s = 0; s < cfg.seances; s++) if (rtSeanceDone(k, s)) n++;
+  return n;
+}
+function rtDayDone(k) { const cfg = rtCfg(); return !!cfg && rtSeancesDone(k) >= cfg.seances; }
+function rtDayStarted(k) { return rtDay(k).some(o => o && Object.values(o).some(v => v > 0)); }
+// La prochaine chose à faire : la première séance pas finie, et son premier thème pas fini
+function rtNext(k) {
+  const cfg = rtCfg(); if (!cfg) return null;
+  const p = rtPlayable(cfg), full = cfg.minutes * 60000;
+  if (!p.length) return null;
+  for (let s = 0; s < cfg.seances; s++) {
+    const i = p.findIndex(gid => rtThemeMs(k, s, gid) < full);
+    if (i >= 0) return { s, i, gid: p[i] };
+  }
+  return null;
+}
+function rtSeanceLabel(s) {
+  const cfg = rtCfg(); const n = cfg ? cfg.seances : 3;
+  if (n >= 1 && n <= 4) { const l = t('rt_s' + n).split('|'); if (l[s]) return l[s]; }
+  return t('rt_sn', { n: s + 1 });
+}
+function rtStatusText(leftMin) {
+  const rt = playerState.rt; const p = rtPlayable();
+  return t('rt_status', { s: rtSeanceLabel(rt.s), i: Math.max(1, p.indexOf(rt.gid) + 1), n: p.length, m: leftMin });
+}
+// Enregistre le temps du thème en cours ; renvoie true quand le thème est fini
+function rtRecord() {
+  const rt = playerState.rt; const cfg = rtCfg();
+  if (!rt || !cfg) return false;
+  const full = cfg.minutes * 60000;
+  const val = Math.min(full, rt.base + getRepeatElapsedMs());
+  const day = rtDay(rt.k, true);
+  while (day.length <= rt.s) day.push({});
+  if (!day[rt.s] || typeof day[rt.s] !== 'object') day[rt.s] = {};
+  if ((day[rt.s][rt.gid] || 0) < val) day[rt.s][rt.gid] = Math.round(val);
+  return val >= full;
+}
+function rtLoad(k, nx) {
+  state.settings.selectedGroupId = nx.gid;
+  playerState.queue = [];
+  playerState.currentIdx = 0;
+  playerState.shownAffId = null;
+  playerState.totalPlayed = 0;
+  playerState.lastSessionCount = 0;
+  playerState.rt = { k, s: nx.s, gid: nx.gid, base: rtThemeMs(k, nx.s, nx.gid) };
+  saveState();
+}
+// « Commencer » / « Continuer » : lance le bon thème de la bonne séance dans Repeat
+function rtStart() {
+  const cfg = rtCfg();
+  if (!cfg) { openRtSetup(); return; }
+  if (playerState.rt) { switchTab('player'); if (!playerState.playing) togglePlay(); return; }
+  const k = todayKey();
+  const nx = rtNext(k);
+  if (!nx) { renderToday(); return; }
+  if ((state.ui.playerMode || 'repeat') !== 'repeat') switchPlayerMode('repeat', { skipRender: true });
+  rtSwitching = true;
+  try { if (playerState.playing || playerState.sessionStart) endPlaybackSession(); } finally { rtSwitching = false; }
+  rtLoad(k, nx);
+  switchTab('player');
+  startPlayback();
+}
+// Appelé chaque seconde par updateRepeatClock ; true = on a changé de thème (ou fini la séance)
+function rtTick() {
+  if (!playerState.rt || !playerState.playing) return false;
+  if (!rtRecord()) return false;
+  const rt = playerState.rt;
+  const nx = rtNext(rt.k);
+  try { if (navigator.vibrate) navigator.vibrate([150, 100, 150]); } catch(e) {}
+  saveState();
+  if (nx && nx.s === rt.s) {
+    // Thème suivant de la même séance : on recharge le lecteur avec sa playlist
+    rtSwitching = true;
+    try { endPlaybackSession(); } finally { rtSwitching = false; }
+    rtLoad(rt.k, nx);
+    toast(t('rt_next_theme', { name: rtGroupName(nx.gid) }));
+    startPlayback();
+    return true;
+  }
+  // La séance est faite
+  endPlaybackSession();
+  rtCelebrate(rt.k, rt.s);
+  if (currentTab === 'player') switchTab('today');
+  return true;
+}
+function rtCelebrate(k, s) {
+  const cfg = rtCfg(); if (!cfg) return;
+  const key = k + ':' + s;
+  if (state.stats.rtCelebrated === key) return;
+  state.stats.rtCelebrated = key;
+  const done = rtSeancesDone(k);
+  const m = cfg.minutes * rtPlayable(cfg).length;
+  if (done < cfg.seances) {
+    celebrate('seance', { n: done, t: cfg.seances, m, r: cfg.seances - done });
+  } else {
+    celebrate('routine', { m: m * cfg.seances });
+    const d = [3, 5, 7].includes(state.settings.routineDays) ? state.settings.routineDays : 7;
+    const mon = routineMonday(new Date());
+    const monKey = routineDateKey(mon);
+    let doneDays = 0;
+    for (let i = 0; i < 7; i++) if (rtDayDone(routineDateKey(routineAddDays(mon, i)))) doneDays++;
+    if (doneDays >= d && state.stats.routineWeekCelebrated !== monKey) {
+      state.stats.routineWeekCelebrated = monKey;
+      celebrate('week', { d: doneDays });
+    }
+  }
+  saveState();
+}
+// La ligne du Profil
+function rtProfileHTML() {
+  const cfg = rtCfg();
+  const line = cfg ? t('rt_profile_line', { n: cfg.themes.length, m: cfg.minutes, s: cfg.seances }) : t('rt_profile_none');
+  return `<div class="rt-profile-line">${escapeHtml(line)}</div>
+    <button class="btn-secondary" type="button" data-rt-setup style="margin-bottom:12px">${escapeHtml(cfg ? t('rt_edit') : t('rt_choose'))}</button>`;
+}
+// La fenêtre pour choisir ses thèmes, le temps par thème et le nombre de séances
+function openRtSetup() {
+  document.getElementById('rt-setup')?.remove();
+  const c = state.settings.rt || {};
+  const draft = {
+    themes: (Array.isArray(c.themes) ? c.themes : []).filter(id => state.groups.some(g => g.id === id)),
+    minutes: RT_MINUTES.includes(c.minutes) ? c.minutes : 10,
+    seances: RT_SEANCES.includes(c.seances) ? c.seances : 3,
+  };
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay active';
+  overlay.id = 'rt-setup';
+  // Le cadre ne bouge pas : on ne refait que son contenu (sinon il rejoue son animation à chaque toucher)
+  overlay.innerHTML = '<div class="modal"></div>';
+  const modal = overlay.firstElementChild;
+  const fill = () => {
+    const n = draft.themes.length;
+    modal.innerHTML = `
+      <div class="modal-handle"></div>
+      <div class="modal-title">${t('rt_setup_title')}</div>
+      <div class="setting-sub">${t('rt_setup_sub')}</div>
+      <div class="rt-pick">
+        ${state.groups.map(g => {
+          const pos = draft.themes.indexOf(g.id);
+          const cnt = state.affirmations.filter(a => a.groupId === g.id && a.recording).length;
+          return `<button type="button" class="rt-pick-row ${pos >= 0 ? 'on' : ''}" data-rt-pick="${g.id}">
+            <span class="rt-num">${pos >= 0 ? pos + 1 : ''}</span>
+            <span class="rt-pick-name">${escapeHtml(g.name)}</span>
+            <span class="rt-pick-count">${t('rt_affs_n', { n: cnt })}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="routine-reco-line">${t('rt_setup_reco')}</div>
+      <div class="routine-label">${t('rt_setup_minutes')}</div>
+      <div class="music-mode-row">
+        ${RT_MINUTES.map(m => `<button type="button" class="music-mode-btn ${draft.minutes === m ? 'active' : ''} ${m === 10 ? 'reco' : ''}" data-rt-min="${m}">${m} min</button>`).join('')}
+      </div>
+      <div class="routine-label">${t('rt_setup_seances')}</div>
+      <div class="music-mode-row">
+        ${RT_SEANCES.map(s => `<button type="button" class="music-mode-btn ${draft.seances === s ? 'active' : ''} ${s === 3 ? 'reco' : ''}" data-rt-seances="${s}">${t('rt_setup_n', { n: s })}</button>`).join('')}
+      </div>
+      <div class="rt-total">${n ? t('rt_setup_total', { n, m: draft.minutes, t: n * draft.minutes }) : t('rt_setup_total0')}</div>
+      <button class="btn-primary" type="button" id="rt-setup-ok">${t('rt_ok')}</button>`;
+    overlay.querySelectorAll('[data-rt-pick]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.rtPick;
+      const i = draft.themes.indexOf(id);
+      if (i >= 0) draft.themes.splice(i, 1); else draft.themes.push(id);
+      const sc = overlay.querySelector('.rt-pick').scrollTop;
+      fill();
+      overlay.querySelector('.rt-pick').scrollTop = sc;
+    }));
+    overlay.querySelectorAll('[data-rt-min]').forEach(b => b.addEventListener('click', () => { draft.minutes = parseInt(b.dataset.rtMin, 10) || 10; fill(); }));
+    overlay.querySelectorAll('[data-rt-seances]').forEach(b => b.addEventListener('click', () => { draft.seances = parseInt(b.dataset.rtSeances, 10) || 3; fill(); }));
+    overlay.querySelector('#rt-setup-ok').addEventListener('click', () => {
+      // Une séance en cours de lecture garde son thème ; le reste suit les nouveaux choix
+      state.settings.rt = draft.themes.length ? { themes: draft.themes.slice(), minutes: draft.minutes, seances: draft.seances } : null;
+      if (!rtCfg() && playerState.rt) playerState.rt = null;
+      saveState();
+      overlay.remove();
+      render();
+    });
+  };
+  fill();
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('[data-rt-setup]')) openRtSetup();
+});
+// La page « Aujourd'hui »
+function renderToday() {
+  const page = document.getElementById('page-today');
+  if (!page) return;
+  const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
+  const now = new Date();
+  const dateTxt = now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  const gear = `<button class="today-gear" type="button" id="today-settings" aria-label="${t('rt_settings')}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>`;
+  const cfg = rtCfg();
+  let body = '';
+  if (!cfg) {
+    body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_empty'))}</p>
+      <button class="btn-primary" type="button" data-rt-setup>${t('rt_choose')}</button></div>`;
+  } else {
+    const k = todayKey();
+    const p = rtPlayable(cfg);
+    const full = cfg.minutes * 60000;
+    const nx = rtNext(k);
+    if (!p.length) {
+      body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_no_rec'))}</p>
+        <button class="btn-primary" type="button" id="rt-go-affs">${t('rt_go_affs')}</button></div>`;
+    } else {
+      body = `<p class="rt-intro">${escapeHtml(t('rt_intro', { m: cfg.minutes }))}</p>`;
+      if (!nx) {
+        body += `<div class="rt-card rt-all-done"><div class="rt-big">🌟</div><div class="rt-card-name">${t('rt_all_done')}</div><p class="rt-intro" style="margin:6px 0 0">${t('rt_all_done_sub')}</p></div>`;
+      }
+      for (let s = 0; s < cfg.seances; s++) {
+        const done = rtSeanceDone(k, s);
+        const isNow = nx && nx.s === s;
+        const nDone = p.filter(gid => rtThemeMs(k, s, gid) >= full).length;
+        const started = isNow && (nDone > 0 || rtThemeMs(k, s, nx.gid) > 0);
+        const state_ = done ? t('rt_state_done')
+          : started ? t('rt_state_now', { x: nDone, n: p.length })
+          : (p.length === 1 ? t('rt_state_todo1', { m: cfg.minutes }) : t('rt_state_todo', { n: p.length, m: cfg.minutes * p.length }));
+        let inner = '';
+        if (isNow) {
+          // Tous les thèmes choisis, dans l'ordre ; ceux sans enregistrement sont signalés et sautés
+          inner = `<div class="rt-themes">${cfg.themes.map(gid => {
+            const playable = p.includes(gid);
+            const ms = rtThemeMs(k, s, gid);
+            const ok = playable && ms >= full;
+            const cur = playable && gid === nx.gid;
+            const left = Math.max(1, Math.ceil((full - ms) / 60000));
+            const ico = !playable ? '·' : ok ? '✓' : cur ? '▶' : '○';
+            const right = !playable ? t('rt_no_rec_theme') : ok ? '' : ms > 0 ? t('rt_left_min', { m: left }) : cfg.minutes + ' min';
+            return `<div class="rt-theme ${!playable ? 'empty' : ok ? 'ok' : cur ? 'now' : ''}"><span class="rt-ico">${ico}</span><span class="rt-tname">${escapeHtml(rtGroupName(gid))}</span><span class="rt-tmin">${escapeHtml(right)}</span></div>`;
+          }).join('')}</div>`;
+          const label =playerState.rt ? t('rt_back') : started ? t('rt_continue', { name: rtGroupName(nx.gid) }) : t('rt_start');
+          inner += `<button class="btn-primary" type="button" id="rt-go">${escapeHtml(label)}</button>`;
+        }
+        body += `<div class="rt-card ${done ? 'done' : ''} ${isNow ? 'current' : ''}">
+          <div class="rt-card-top"><span class="rt-card-name">${escapeHtml(rtSeanceLabel(s))}</span><span class="rt-card-state">${escapeHtml(state_)}</span></div>
+          ${inner}
+        </div>`;
+      }
+    }
+    // La semaine (lundi → dimanche)
+    const mon = routineMonday(now);
+    const todayK = k;
+    let week = '';
+    for (let i = 0; i < 7; i++) {
+      const d = routineAddDays(mon, i), dk = routineDateKey(d);
+      const cls = dk > todayK ? 'future' : rtDayDone(dk) ? 'done' : rtDayStarted(dk) ? 'part' : '';
+      week += `<div class="rt-day ${cls} ${dk === todayK ? 'today' : ''}"><i></i>${d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase()}</div>`;
+    }
+    body += `<div class="h3" style="margin-top:20px">${t('rt_week')}</div><div class="rt-week">${week}</div>`;
+  }
+  // Le challenge en cours, en petit
+  const ch = state.challenge || {};
+  const chOn = (ch.affirmationIds || []).some(id => state.affirmations.find(a => a.id === id && a.recording));
+  if (chOn) {
+    body += `<div class="h3" style="margin-top:20px">${t('rt_challenge')}</div>
+      <button class="rt-ch" type="button" id="rt-go-challenge">
+        <span class="rt-ch-txt"><span class="rt-ch-label">Challenge</span><div class="rt-ch-val">${fmtN(ch.count || 0)} / ${fmtN(ch.target || 10000)}</div></span>
+        <span class="rt-ch-arrow">›</span>
+      </button>`;
+  }
+  if (cfg) body += `<button class="rt-link" type="button" data-rt-setup>${t('rt_edit')}</button>`;
+  page.innerHTML = `
+    <div class="today-head">
+      <div>
+        <div class="eyebrow">${escapeHtml(dateTxt)}</div>
+        <h1 class="h1">${t('rt_title_1')} <span class="dot">${t('rt_title_2')}</span></h1>
+      </div>
+      ${gear}
+    </div>
+    ${body}`;
+  page.querySelector('#today-settings')?.addEventListener('click', () => switchTab('settings'));
+  page.querySelector('#rt-go')?.addEventListener('click', rtStart);
+  page.querySelector('#rt-go-affs')?.addEventListener('click', () => switchTab('list'));
+  page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { switchTab('player'); switchPlayerMode('challenge'); });
+}
+// Minuit passé, ou retour sur l'app : « Aujourd'hui » se remet à jour
+setInterval(() => { if (currentTab === 'today' && !document.hidden && !document.querySelector('.modal-overlay')) { try { renderToday(); } catch(e) {} } }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { try { routineFlush(true); } catch(e) {} } });
 const REPEAT_RING_R = 112;
 const REPEAT_RING_C = 2 * Math.PI * REPEAT_RING_R;
 function repeatRingOffset(elapsed) {
   const goal = getRepeatGoalMs();
   let pct = goal > 0 ? Math.min(1, elapsed / goal) : 0;
+  // v1.41.0 : un thème de la routine repris en cours : l'anneau part de là où on s'était arrêtée
+  if (playerState.rt) { const full = rtGoalFullMs(); return REPEAT_RING_C * (1 - (full > 0 ? Math.min(1, (playerState.rt.base + elapsed) / full) : 0)); }
   // v1.34.0 : en routine, l'anneau se remplit pour chaque séance
   if (goal > 0 && elapsed < goal && repeatGoalIsRoutine()) {
     const g = routineGoal();
@@ -6298,6 +6776,7 @@ function repeatRingOffset(elapsed) {
 function updateRepeatClock() {
   try { routineFlush(false); } catch(e) {}  // v1.30.0 : temps de la routine
   if (state.ui.playerMode === 'sats') return;
+  try { if (rtTick()) return; } catch(e) {}  // v1.41.0 : thème fini → le suivant (ou la séance est faite)
   const clockEl = document.getElementById('orb-clock');
   if (!clockEl) return;
   const elapsed = getRepeatElapsedMs();
@@ -6463,7 +6942,7 @@ function renderPlayer() {
           <span class="playlist-selector-name">${escapeHtml(selectedPlaylist)}</span>
           <span class="playlist-selector-arrow">⌄</span>
         </div>
-        <select class="playlist-overlay-select" id="group-select">
+        <select class="playlist-overlay-select" id="group-select" ${playerState.rt ? 'disabled' : ''}>
           <option value="all" ${s.selectedGroupId==='all'?'selected':''}>${t('all_groups')} (${state.affirmations.filter(a => a.recording).length})</option>
           ${groups.map(g => {
             const n = state.affirmations.filter(a => a.groupId === g.id && a.recording).length;
@@ -6545,7 +7024,8 @@ function renderPlayer() {
     render();
   });
   document.getElementById('player-settings-btn').addEventListener('click', openPlayerSheet);
-  document.getElementById('end-btn')?.addEventListener('click', endPlaybackSession);
+  // v1.41.0 : « Terminer » pendant la routine : le temps est gardé, on revient sur « Aujourd'hui »
+  document.getElementById('end-btn')?.addEventListener('click', () => { const wasRt = !!playerState.rt; endPlaybackSession(); if (wasRt) switchTab('today'); });
 
   // (Toggle Mode Nuit retiré : géré automatiquement par le mode SATS via switchPlayerMode)
 
@@ -6726,6 +7206,9 @@ async function resumePlayback() {
 }
 
 function endPlaybackSession() {
+  // v1.41.0 : on garde le temps du thème en cours ; on quitte la routine sauf si on passe au thème suivant
+  try { rtRecord(); } catch(e) {}
+  if (!rtSwitching) playerState.rt = null;
   // Garde le compteur de la session comme "dernière session"
   playerState.lastSessionCount = playerState.totalPlayed || 0;
   playerState.totalPlayed = 0;
@@ -10643,7 +11126,7 @@ function routineStatsHTML() {
   const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
   const rd = state.stats.routineDays || {};
   const msOf = k => rd[k] || 0;
-  const ok = k => msOf(k) >= g.dayMs;  // v1.34.0 : toutes les séances du jour
+  const ok = k => rtCfg() ? rtDayDone(k) : msOf(k) >= g.dayMs;  // v1.34.0 : toutes les séances du jour (v1.41.0 : tous les thèmes)
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const todayK = routineDateKey(today);
   const keys = Object.keys(rd).filter(k => rd[k] > 0).sort();
@@ -10677,9 +11160,9 @@ function routineStatsHTML() {
   const week = [];
   for (let i = 0; i < 7; i++) {
     const d = routineAddDays(mon, i), k = routineDateKey(d);
-    week.push({ ms: msOf(k), isToday: k === todayK, label: d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase() });
+    week.push({ k, ms: msOf(k), isToday: k === todayK, label: d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase() });
   }
-  const weekDone = week.filter(x => x.ms >= g.dayMs).length;
+  const weekDone = week.filter(x => ok(x.k)).length;
   const maxMs = Math.max(g.dayMs, ...week.map(x => x.ms)) * 1.15;
 
   // Ce mois-ci
@@ -10692,7 +11175,7 @@ function routineStatsHTML() {
   for (let day = 1; day <= daysInMonth; day++) {
     const d = new Date(y, mo, day), k = routineDateKey(d), ms = msOf(k);
     monthMs += ms;
-    const cls = d > today ? 'future' : ms >= g.dayMs ? 'done' : ms > 0 ? 'part' : '';
+    const cls = d > today ? 'future' : ok(k) ? 'done' : ms > 0 ? 'part' : '';
     cells.push(`<div class="rcal-cell ${cls} ${k === todayK ? 'today' : ''}"><span>${day}</span></div>`);
   }
   const heads = week.map(x => `<div>${x.label}</div>`).join('');
@@ -11030,9 +11513,10 @@ function renderStats() {
     });
   });
   // v1.30.0 : pas encore de routine → ouvre le Profil, sur « Ma routine »
+  // v1.41.0 : la routine se choisit dans « Aujourd'hui »
   document.getElementById('routine-go-profile')?.addEventListener('click', () => {
-    switchTab('settings');
-    setTimeout(() => document.getElementById('routine-section')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+    switchTab('today');
+    openRtSetup();
   });
 
   // Bind des chips de plage
@@ -11407,8 +11891,7 @@ function renderSettings() {
     <!-- v1.30.0 : Ma routine (objectif pour les stats ; la durée de séance reste libre dans Repeat) -->
     <div class="h3" id="routine-section">${t('routine_title')}</div>
     <div class="setting-group routine-group">
-      <div class="setting-sub routine-sub">${t('routine_sub')}</div>
-      ${routineChoicesHTML()}
+      ${rtProfileHTML()}
     </div>
 
     <div class="h3">${t('data')}</div>
@@ -12212,7 +12695,7 @@ if (!state.settings.language) {
 }
 applyTheme();
 applyLangTabs();
-document.body.classList.add('player-active'); // player est l'onglet par défaut
+document.body.classList.toggle('player-active', currentTab === 'player'); // v1.41.0 : « Aujourd'hui » est l'onglet par défaut
 // Au démarrage : active la bonne page HTML selon le mode sauvegardé
 // (si challenge sauvegardé → active page-challenge, sinon page-player)
 (function initActivePage() {
@@ -12570,7 +13053,8 @@ function applyLangTabs() {
     const key = tab.dataset.tab;
     const label = tab.querySelector('.tab-label');
     if (label) {
-      if (key === 'player') label.textContent = t('tab_player');
+      if (key === 'today') label.textContent = t('tab_today');
+      else if (key === 'player') label.textContent = t('tab_player');
       else if (key === 'list') label.textContent = t('tab_list');
       else if (key === 'challenge') label.textContent = t('tab_challenge');
       else if (key === 'stats') label.textContent = t('tab_stats');
