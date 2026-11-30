@@ -4670,6 +4670,74 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .rt-pick-count { font-size: 12px; color: var(--text-dim); font-weight: 500; }
 .rt-total { margin-top: 14px; font-size: 13px; color: var(--text-soft); text-align: center; line-height: 1.5; }
 .rt-profile-line { font-size: 14px; color: var(--text-soft); line-height: 1.5; padding: 12px 0 4px; }
+/* Aujourd'hui v2 : le grand cercle de la journée */
+.rt-hero { position: relative; width: min(290px, 80vw); aspect-ratio: 1; margin: 4px auto 6px; }
+.rt-hero-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.rt-hero-halo { fill: url(#rtHalo); }
+.rt-hero-track { fill: none; stroke: var(--text-dim); stroke-opacity: 0.22; stroke-width: 15; stroke-linecap: round; }
+.rt-hero-track.now { stroke: var(--accent); stroke-opacity: 0.4; animation: rtNowPulse 2.2s ease-in-out infinite; }
+.rt-hero-arc { fill: none; stroke: url(#rtGold); stroke-width: 15; stroke-linecap: round; }
+.rt-hero-arc.anim { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: rtArcIn 0.9s cubic-bezier(.3,.7,.3,1) forwards; }
+.rt-hero-ico { color: var(--text-dim); }
+.rt-hero-ico.ok { color: var(--accent); filter: drop-shadow(0 0 4px var(--accent-glow)); }
+.rt-glyph { width: 19px; height: 19px; display: block; }
+.rt-step-dot { color: var(--text-soft); }
+.rt-step.current .rt-step-dot { color: var(--accent); }
+.rt-hero-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.rt-hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.rt-hero-big { font-size: 62px; font-weight: 800; line-height: 1; color: var(--text-strong); letter-spacing: -0.02em; }
+.rt-hero-big span { font-size: 30px; font-weight: 700; color: var(--text-dim); margin-left: 2px; }
+.rt-hero-lbl { font-size: 15px; font-weight: 600; color: var(--text-soft); margin-top: 6px; }
+.rt-hero-sub { font-size: 12.5px; color: var(--text-dim); margin-top: 4px; }
+.rt-hero.all .rt-hero-halo { animation: rtHaloPulse 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.rt-hero.all .rt-hero-lbl { color: var(--accent); font-size: 18px; font-weight: 800; }
+.rt-hero-star { font-size: 54px; animation: rtStar 2.6s ease-in-out infinite; }
+.rt-hero-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.rt-hero-sparkles i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--accent-light); box-shadow: 0 0 10px var(--accent); transform: rotate(calc(var(--i) * 25.7deg)) translateY(calc(-1 * min(150px, 41vw))); animation: rtTwinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.17s); }
+@keyframes rtArcIn { to { stroke-dashoffset: 0; } }
+@keyframes rtNowPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes rtHaloPulse { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes rtStar { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(8deg); } }
+@keyframes rtTwinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+.rt-cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 6px 0 14px; }
+.rt-cta-ico { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background: rgba(0,0,0,0.14); }
+.rt-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.rt-chip { background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.rt-chip b { font-size: 21px; font-weight: 800; color: var(--text-strong); }
+.rt-chip.hot b { color: var(--accent); }
+.rt-chip span { font-size: 12px; color: var(--text-dim); line-height: 1.3; }
+.rt-timeline { position: relative; }
+.rt-step { position: relative; display: flex; gap: 12px; }
+.rt-step:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 40px; bottom: 2px; width: 2px; border-radius: 1px; background: var(--line); }
+.rt-step.done:not(:last-child)::before { background: linear-gradient(var(--accent), var(--accent-light)); }
+.rt-step-dot { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; border: 1.5px solid var(--line); background: var(--card-bg); }
+.rt-step.done .rt-step-dot { background: linear-gradient(135deg, var(--accent-light), var(--accent)); border-color: transparent; color: var(--btn-text); font-weight: 800; box-shadow: 0 0 14px var(--accent-glow); }
+.rt-step.current .rt-step-dot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+.rt-step-body { flex: 1; min-width: 0; background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; border: 1.5px solid transparent; }
+.rt-step.current .rt-step-body { border-color: var(--accent); }
+.rt-step.done .rt-card-state { color: var(--accent); font-weight: 700; }
+.rt-bars { margin-top: 10px; }
+.rt-bar + .rt-bar { margin-top: 10px; }
+.rt-bar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.rt-bar-name { color: var(--text-strong); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-bar-min { color: var(--text-dim); flex: none; }
+.rt-bar.ok .rt-bar-min, .rt-bar.now .rt-bar-name { color: var(--accent); }
+.rt-bar.empty { opacity: 0.55; }
+.rt-bar-track { position: relative; height: 7px; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+.rt-bar-track::before { content: ''; position: absolute; inset: 0; background: var(--text-dim); opacity: 0.22; }
+.rt-bar-track i { position: relative; display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); box-shadow: 0 0 8px var(--accent-glow); transition: width 0.8s ease; }
+.rt-wk { display: flex; justify-content: space-between; gap: 4px; margin: 8px 0 4px; }
+.rt-wd { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--text-dim); }
+.rt-wd svg { width: 36px; height: 36px; overflow: visible; }
+.rt-wd-track { fill: none; stroke: var(--text-dim); stroke-opacity: 0.3; stroke-width: 3.5; }
+.rt-wd-fill { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.rt-wd text { fill: var(--accent); font-size: 14px; font-weight: 800; text-anchor: middle; }
+.rt-wd.ok svg { filter: drop-shadow(0 0 5px var(--accent-glow)); }
+.rt-wd.ok .rt-wd-track { stroke: var(--accent-glow); }
+.rt-wd.today span { color: var(--accent); }
+.rt-wd.today .rt-wd-track { stroke: var(--accent); stroke-opacity: 0.35; }
+.rt-wd.future { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) { .rt-hero-arc.anim { animation: none; stroke-dashoffset: 0; } .rt-hero-track.now, .rt-hero.all .rt-hero-halo, .rt-hero-star, .rt-hero-sparkles i { animation: none; } }
 </style>
 </head>
 <body>
@@ -5621,6 +5689,15 @@ Object.assign(TRANSLATIONS.fr, {
   rt_profile_none: "Pas encore de routine. Choisis tes thèmes et l'app les enchaîne à chaque séance.",
   rt_profile_line: '{n} thèmes × {m} min, {s} séances par jour',
   rt_settings: 'Profil',
+  rt_hero_done: 'Routine faite',
+  rt_hero_min: '{m} min sur {t}',
+  rt_hero_min_all: "{m} min de routine aujourd'hui",
+  rt_hero_seances: 'séances faites',
+  rt_hero_seance: 'séance faite',
+  rt_start_s: 'Commencer · {s}',
+  rt_streak: "jours d'affilée",
+  rt_streak_1: "jour d'affilée",
+  rt_week_n: 'jours faits cette semaine',
 });
 Object.assign(TRANSLATIONS.en, {
   tab_today: 'Today',
@@ -5667,6 +5744,15 @@ Object.assign(TRANSLATIONS.en, {
   rt_profile_none: 'No routine yet. Choose your themes and the app plays them in each session.',
   rt_profile_line: '{n} themes × {m} min, {s} sessions a day',
   rt_settings: 'Profile',
+  rt_hero_done: 'Routine done',
+  rt_hero_min: '{m} of {t} min',
+  rt_hero_min_all: '{m} min of routine today',
+  rt_hero_seances: 'sessions done',
+  rt_hero_seance: 'session done',
+  rt_start_s: 'Start · {s}',
+  rt_streak: 'days in a row',
+  rt_streak_1: 'day in a row',
+  rt_week_n: 'days done this week',
 });
 
 function t(key, vars) {
@@ -6681,7 +6767,99 @@ function openRtSetup() {
 document.addEventListener('click', (e) => {
   if (e.target.closest && e.target.closest('[data-rt-setup]')) openRtSetup();
 });
-// La page « Aujourd'hui »
+// La page « Aujourd'hui » (v1.41.0 : le grand cercle de la journée se remplit, séance par séance, thème par thème)
+// Les icônes des séances, dessinées en doré (24 × 24)
+const RT_GLYPHS = {
+  star: '<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+  rise: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.8 1.8M18.4 10.6l-1.8 1.8M8 21h8"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  half: '<circle cx="10" cy="11" r="3.5"/><path d="M10 3.5v2M3.5 11h-1M5 5.5l1.2 1.2M15 5.5l-1.2 1.2M9 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A2.8 2.8 0 0 0 9 20z"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+};
+const RT_ICONS = { 1: ['star'], 2: ['rise', 'moon'], 3: ['rise', 'sun', 'moon'], 4: ['rise', 'sun', 'half', 'moon'] };
+function rtIconKey(s, n) { return (RT_ICONS[n] && RT_ICONS[n][s]) || 'star'; }
+function rtIcon(s, n) { return '<svg class="rt-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + RT_GLYPHS[rtIconKey(s, n)] + '</svg>'; }
+function rtPolar(cx, cy, r, deg) { const a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function rtArcPath(cx, cy, r, a0, a1) {
+  const [x0, y0] = rtPolar(cx, cy, r, a0), [x1, y1] = rtPolar(cx, cy, r, a1);
+  return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+// Jours d'affilée (aujourd'hui compte s'il est fait, sinon on part d'hier)
+function rtStreak() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let d = rtDayDone(routineDateKey(today)) ? today : routineAddDays(today, -1), n = 0;
+  while (n < 3650 && rtDayDone(routineDateKey(d))) { n++; d = routineAddDays(d, -1); }
+  return n;
+}
+let rtTodayQuiet = false; // vrai quand la page se remet à jour toute seule : pas d'animation
+function rtHeroHTML(cfg, p, k, nx) {
+  const S = cfg.seances, T = p.length, full = cfg.minutes * 60000;
+  const C = 150, R = 116, G = S > 1 ? 12 : 0, g = T > 1 ? 3.2 : 0;
+  const span = (360 - S * G) / S, tspan = (span - (T - 1) * g) / T;
+  const animate = !rtTodayQuiet;
+  let tracks = '', arcs = '', icons = '', idx = 0, doneMs = 0;
+  for (let s = 0; s < S; s++) {
+    const a0 = (S > 1 ? G / 2 : 0) + s * (span + G);
+    p.forEach((gid, i) => {
+      const b0 = a0 + i * (tspan + g), b1 = b0 + (S === 1 && T === 1 ? 359.9 : tspan);
+      const ms = Math.min(full, rtThemeMs(k, s, gid));
+      doneMs += ms;
+      const isNow = nx && nx.s === s && nx.gid === gid;
+      tracks += `<path class="rt-hero-track ${isNow ? 'now' : ''}" d="${rtArcPath(C, C, R, b0, b1)}"/>`;
+      if (ms > 0) {
+        const e = b0 + (b1 - b0) * (ms / full);
+        arcs += `<path class="rt-hero-arc ${animate ? 'anim' : ''}" pathLength="1" style="animation-delay:${(idx * 0.12).toFixed(2)}s" d="${rtArcPath(C, C, R, b0, Math.max(b0 + 0.5, e))}"/>`;
+        idx++;
+      }
+    });
+    const [ix, iy] = rtPolar(C, C, R + 27, a0 + span / 2);
+    icons += `<g class="rt-hero-ico ${rtSeanceDone(k, s) ? 'ok' : ''}" transform="translate(${(ix - 11).toFixed(1)} ${(iy - 11).toFixed(1)}) scale(0.92)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${RT_GLYPHS[rtIconKey(s, S)]}</g>`;
+  }
+  const doneS = rtSeancesDone(k);
+  const all = doneS >= S;
+  const totalMin = Math.round(S * T * cfg.minutes);
+  const doneMin = Math.floor(doneMs / 60000);
+  const center = all
+    ? `<div class="rt-hero-big rt-hero-star">✨</div><div class="rt-hero-lbl">${t('rt_hero_done')}</div><div class="rt-hero-sub">${t('rt_hero_min_all', { m: totalMin })}</div>`
+    : `<div class="rt-hero-kicker">${t('tab_today')}</div><div class="rt-hero-big">${doneS}<span>/${S}</span></div><div class="rt-hero-lbl">${t(S > 1 ? 'rt_hero_seances' : 'rt_hero_seance')}</div><div class="rt-hero-sub">${t('rt_hero_min', { m: doneMin, t: totalMin })}</div>`;
+  const sparkles = all ? `<div class="rt-hero-sparkles" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>` : '';
+  return `<div class="rt-hero ${all ? 'all' : ''}">
+    ${sparkles}
+    <svg viewBox="0 0 300 300" class="rt-hero-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="rtGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:var(--accent-light)"/><stop offset="55%" style="stop-color:var(--accent)"/><stop offset="100%" style="stop-color:var(--accent-light)"/>
+        </linearGradient>
+        <radialGradient id="rtHalo"><stop offset="0%" style="stop-color:var(--accent);stop-opacity:0.22"/><stop offset="70%" style="stop-color:var(--accent);stop-opacity:0.06"/><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient>
+        <filter id="rtGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle class="rt-hero-halo" cx="${C}" cy="${C}" r="${R - 26}"/>
+      ${tracks}
+      <g filter="url(#rtGlow)">${arcs}</g>
+      ${icons}
+    </svg>
+    <div class="rt-hero-center">${center}</div>
+  </div>`;
+}
+function rtWeekHTML(cfg, k) {
+  const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
+  const mon = routineMonday(new Date());
+  let html = '', nDone = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = routineAddDays(mon, i), dk = routineDateKey(d);
+    const frac = Math.min(1, rtSeancesDone(dk) / cfg.seances);
+    const ok = frac >= 1, future = dk > k;
+    if (ok) nDone++;
+    const started = !ok && !future && rtDayStarted(dk);
+    const c = 2 * Math.PI * 14;
+    html += `<div class="rt-wd ${ok ? 'ok' : ''} ${future ? 'future' : ''} ${dk === k ? 'today' : ''}">
+      <svg viewBox="0 0 36 36"><circle class="rt-wd-track" cx="18" cy="18" r="14"/>
+        ${frac > 0 || started ? `<circle class="rt-wd-fill" cx="18" cy="18" r="14" stroke-dasharray="${(c * Math.max(frac, 0.08)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 18 18)"/>` : ''}
+        ${ok ? '<text x="18" y="22.5">✓</text>' : ''}</svg>
+      <span>${d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase()}</span></div>`;
+  }
+  return { html, nDone };
+}
 function renderToday() {
   const page = document.getElementById('page-today');
   if (!page) return;
@@ -6706,58 +6884,65 @@ function renderToday() {
       body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_no_rec', { list }))}</p>
         <button class="btn-primary" type="button" id="rt-go-affs">${t('rt_go_affs')}</button></div>`;
     } else {
-      body = `<p class="rt-intro">${escapeHtml(t('rt_intro', { m: cfg.minutes }))}</p>`;
-      if (!nx) {
-        body += `<div class="rt-card rt-all-done"><div class="rt-big">🌟</div><div class="rt-card-name">${t('rt_all_done')}</div><p class="rt-intro" style="margin:6px 0 0">${t('rt_all_done_sub')}</p></div>`;
+      body += rtHeroHTML(cfg, p, k, nx);
+      // Le bouton, juste sous le cercle
+      if (nx) {
+        const started = rtDay(k)[nx.s] && (p.some(gid => rtThemeMs(k, nx.s, gid) > 0));
+        const label = playerState.rt ? t('rt_back') : started ? t('rt_continue', { name: rtGroupName(nx.gid) }) : (cfg.seances > 1 ? t('rt_start_s', { s: rtSeanceLabel(nx.s) }) : t('rt_start'));
+        body += `<button class="btn-primary rt-cta" type="button" id="rt-go"><span class="rt-cta-ico">▶</span>${escapeHtml(label)}</button>`;
       }
+      const streak = rtStreak();
+      const wk = rtWeekHTML(cfg, k);
+      body += `<div class="rt-chips">
+        <div class="rt-chip ${streak > 0 ? 'hot' : ''}"><b>🔥 ${streak}</b><span>${t(streak === 1 ? 'rt_streak_1' : 'rt_streak')}</span></div>
+        <div class="rt-chip"><b>${wk.nDone}/7</b><span>${t('rt_week_n')}</span></div>
+      </div>`;
+      // Les séances, comme une petite frise
+      body += `<div class="rt-timeline">`;
       for (let s = 0; s < cfg.seances; s++) {
         const done = rtSeanceDone(k, s);
-        const isNow = nx && nx.s === s;
+        const isNow = !!nx && nx.s === s;
         const nDone = p.filter(gid => rtThemeMs(k, s, gid) >= full).length;
-        const started = isNow && (nDone > 0 || rtThemeMs(k, s, nx.gid) > 0);
-        const state_ = done ? t('rt_state_done')
+        const started = isNow && p.some(gid => rtThemeMs(k, s, gid) > 0);
+        const st = done ? t('rt_state_done')
           : started ? t('rt_state_now', { x: nDone, n: p.length })
           : (p.length === 1 ? t('rt_state_todo1', { m: cfg.minutes }) : t('rt_state_todo', { n: p.length, m: cfg.minutes * p.length }));
         let inner = '';
-        if (isNow) {
-          // Tous les thèmes choisis, dans l'ordre ; ceux sans enregistrement sont signalés et sautés
-          inner = `<div class="rt-themes">${cfg.themes.map(gid => {
+        if (isNow || done) {
+          inner = `<div class="rt-bars">${cfg.themes.map(gid => {
             const playable = p.includes(gid);
-            const ms = rtThemeMs(k, s, gid);
-            const ok = playable && ms >= full;
-            const cur = playable && gid === nx.gid;
+            const ms = Math.min(full, rtThemeMs(k, s, gid));
+            const pct = playable ? Math.round(ms / full * 100) : 0;
+            const cur = isNow && playable && gid === nx.gid;
             const left = Math.max(1, Math.ceil((full - ms) / 60000));
-            const ico = !playable ? '·' : ok ? '✓' : cur ? '▶' : '○';
-            const right = !playable ? t('rt_no_rec_theme') : ok ? '' : ms > 0 ? t('rt_left_min', { m: left }) : cfg.minutes + ' min';
-            return `<div class="rt-theme ${!playable ? 'empty' : ok ? 'ok' : cur ? 'now' : ''}"><span class="rt-ico">${ico}</span><span class="rt-tname">${escapeHtml(rtGroupName(gid))}</span><span class="rt-tmin">${escapeHtml(right)}</span></div>`;
+            const right = !playable ? t('rt_no_rec_theme') : pct >= 100 ? '✓' : ms > 0 ? t('rt_left_min', { m: left }) : cfg.minutes + ' min';
+            return `<div class="rt-bar ${!playable ? 'empty' : pct >= 100 ? 'ok' : cur ? 'now' : ''}">
+              <div class="rt-bar-top"><span class="rt-bar-name">${cur ? '▶ ' : ''}${escapeHtml(rtGroupName(gid))}</span><span class="rt-bar-min">${escapeHtml(right)}</span></div>
+              <div class="rt-bar-track"><i style="width:${pct}%"></i></div>
+            </div>`;
           }).join('')}</div>`;
-          const label =playerState.rt ? t('rt_back') : started ? t('rt_continue', { name: rtGroupName(nx.gid) }) : t('rt_start');
-          inner += `<button class="btn-primary" type="button" id="rt-go">${escapeHtml(label)}</button>`;
         }
-        body += `<div class="rt-card ${done ? 'done' : ''} ${isNow ? 'current' : ''}">
-          <div class="rt-card-top"><span class="rt-card-name">${escapeHtml(rtSeanceLabel(s))}</span><span class="rt-card-state">${escapeHtml(state_)}</span></div>
-          ${inner}
+        body += `<div class="rt-step ${done ? 'done' : ''} ${isNow ? 'current' : ''}">
+          <div class="rt-step-dot">${done ? '✓' : rtIcon(s, cfg.seances)}</div>
+          <div class="rt-step-body">
+            <div class="rt-card-top"><span class="rt-card-name">${escapeHtml(rtSeanceLabel(s))}</span><span class="rt-card-state">${escapeHtml(st)}</span></div>
+            ${inner}
+          </div>
         </div>`;
       }
+      body += `</div>`;
+      body += `<div class="h3" style="margin-top:22px">${t('rt_week')}</div><div class="rt-wk">${wk.html}</div>`;
     }
-    // La semaine (lundi → dimanche)
-    const mon = routineMonday(now);
-    const todayK = k;
-    let week = '';
-    for (let i = 0; i < 7; i++) {
-      const d = routineAddDays(mon, i), dk = routineDateKey(d);
-      const cls = dk > todayK ? 'future' : rtDayDone(dk) ? 'done' : rtDayStarted(dk) ? 'part' : '';
-      week += `<div class="rt-day ${cls} ${dk === todayK ? 'today' : ''}"><i></i>${d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase()}</div>`;
-    }
-    body += `<div class="h3" style="margin-top:20px">${t('rt_week')}</div><div class="rt-week">${week}</div>`;
   }
   // Le challenge en cours, en petit
   const ch = state.challenge || {};
   const chOn = (ch.affirmationIds || []).some(id => state.affirmations.find(a => a.id === id && a.recording));
   if (chOn) {
+    const pct = Math.min(100, Math.round((ch.count || 0) / (ch.target || 10000) * 100));
     body += `<div class="h3" style="margin-top:20px">${t('rt_challenge')}</div>
       <button class="rt-ch" type="button" id="rt-go-challenge">
-        <span class="rt-ch-txt"><span class="rt-ch-label">Challenge</span><div class="rt-ch-val">${fmtN(ch.count || 0)} / ${fmtN(ch.target || 10000)}</div></span>
+        <span class="rt-ch-txt"><span class="rt-ch-label">Challenge</span><div class="rt-ch-val">${fmtN(ch.count || 0)} / ${fmtN(ch.target || 10000)}</div>
+          <div class="rt-bar-track" style="margin-top:8px"><i style="width:${pct}%"></i></div></span>
         <span class="rt-ch-arrow">›</span>
       </button>`;
   }
@@ -6777,7 +6962,7 @@ function renderToday() {
   page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { switchTab('player'); switchPlayerMode('challenge'); });
 }
 // Minuit passé, ou retour sur l'app : « Aujourd'hui » se remet à jour
-setInterval(() => { if (currentTab === 'today' && !document.hidden && !document.querySelector('.modal-overlay')) { try { renderToday(); } catch(e) {} } }, 60000);
+setInterval(() => { if (currentTab === 'today' && !document.hidden && !document.querySelector('.modal-overlay')) { rtTodayQuiet = true; try { renderToday(); } catch(e) {} rtTodayQuiet = false; } }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { try { routineFlush(true); } catch(e) {} } });
 const REPEAT_RING_R = 112;
 const REPEAT_RING_C = 2 * Math.PI * REPEAT_RING_R;
