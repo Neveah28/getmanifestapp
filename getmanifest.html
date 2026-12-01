@@ -5045,7 +5045,7 @@ body.me-hidden .me-btn { display: none; }
 .tp-side .tp-text.aff { font-size: 16px; line-height: 1.35; font-weight: 700; font-style: normal; color: var(--text-strong); -webkit-line-clamp: 4; }
 .tp-side .tp-text.aff.m { font-size: 14.5px; }
 .tp-side .tp-text.aff.s { font-size: 13px; }
-.tp-foot2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tp-foot2 { display: flex; }
 .tp-count { font-size: 12px; color: var(--text-dim); }
 .tp-count b { font-size: 14px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 .tp-end { flex: none; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--danger); background: none; color: var(--danger); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -7432,8 +7432,7 @@ function rtPlayerHTML(cfg, p, k, nx) {
   const set = playing ? `<div class="tp-set">
       <div class="tp-set-r"><span>${t('tp_speed')}</span><input type="range" id="tp-speed" min="0.5" max="3" step="0.05" value="${state.settings.playbackRate || 1}" /><b id="tp-speed-val">${(state.settings.playbackRate || 1).toFixed(2)}x</b></div>
     </div>` : '';
-  const foot = rt ? `<div class="tp-foot2"><span class="tp-count"><b id="tp-count">${fmtN(nC)}</b> <span id="tp-count-l">${t(nC === 1 ? 'tp_count1' : 'tp_count')}</span></span>
-      <button class="tp-end" type="button" id="tp-end">${t('tp_end')}</button></div>` : '';
+  const foot = rt ? `<div class="tp-foot2"><button class="tp-end" type="button" id="tp-end">${t('tp_end')}</button></div>` : '';
   const off = (TP_RING_C * (1 - Math.min(1, done / full))).toFixed(1);
   return `<div class="tp ${playing ? 'on' : ''} ${rt ? 'live' : ''}" id="tp">
     <div class="tp-head"><div class="tp-name">${escapeHtml(rtGroupName(gid))}${p.length > 1 ? ` <small>${Math.max(1, p.indexOf(gid) + 1)}/${p.length}</small>` : ''}</div>
