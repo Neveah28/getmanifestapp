@@ -5017,6 +5017,33 @@ body.me-hidden .me-btn { display: none; }
 .tp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-strong); background: var(--card-bg); box-shadow: var(--card-shadow); cursor: pointer; }
 .tp-chip span { color: var(--text-dim); }
 .tp-edit { margin: 0; }
+/* v1.44.0 : le lecteur complet pendant l'écoute */
+.tp-mini-row { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+#page-today .tp-mini-row .rt-hero { width: 82px; flex: none; margin: 0; }
+.tp-mini-row .rt-hero-ico, .tp-mini-row .rt-hero-kicker, .tp-mini-row .rt-hero-lbl, .tp-mini-row .rt-hero-sub, .tp-mini-row .rt-hero-sparkles { display: none; }
+#page-today .tp-mini-row .rt-hero-big { font-size: 24px; }
+#page-today .tp-mini-row .rt-hero-big span { font-size: 13px; }
+#page-today .tp-mini-row .rt-hero-star { font-size: 26px; }
+.tp-mini-row .tp-ses { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: flex-start; margin: 0; }
+.tp-icos { display: flex; gap: 6px; margin-right: -8px; }
+.tp-icos .tp-ico { margin: -6px 0; }
+.tp-text.big { min-height: 76px; margin: 10px 0 14px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 700; font-style: normal; color: var(--text-strong); -webkit-line-clamp: unset; }
+.tp-text.big.m { font-size: 16px; }
+.tp-text.big.s { font-size: 14px; line-height: 1.4; }
+.tp-text.big.wait { font-size: 14px; font-weight: 400; color: var(--text-dim); }
+.tp-set { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.tp-set-l { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; }
+.tp-set-l b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.tp-set input[type="range"] { width: 100%; margin: 0; }
+.tp-durs { display: flex; gap: 5px; }
+.tp-dur { flex: 1; padding: 7px 0; border-radius: 999px; border: 1px solid var(--line); background: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-soft); cursor: pointer; }
+.tp-dur.on { border-color: transparent; background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: var(--btn-text); box-shadow: 0 0 10px var(--accent-glow); }
+.tp-end-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.tp-count { font-size: 12.5px; color: var(--text-soft); line-height: 1.2; }
+.tp-count b { display: block; font-size: 20px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tp-end { padding: 9px 20px; border-radius: 999px; border: 1.5px solid var(--danger); background: none; color: var(--danger); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.tp-end:active, .tp-dur:active { transform: scale(0.96); }
+@media (max-height: 740px) { .tp-text.big { min-height: 50px; margin: 6px 0 10px; font-size: 17px; } .tp-set { margin-top: 10px; gap: 8px; } .tp-set-l { margin-bottom: 3px; } .tp-end-row { margin-top: 10px; } .tp-dur { padding: 6px 0; } }
 .st-rtweek { margin-top: 8px; padding: 12px 14px 10px; }
 .st-rtweek .rt-wk { margin: 6px 0 0; }
 .st-rtweek-h { font-size: 12px; color: var(--text-dim); font-weight: 700; }
@@ -5095,7 +5122,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.43.1';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.44.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5988,6 +6015,7 @@ Object.assign(TRANSLATIONS.fr, {
   badge_secret: 'Secret', badge_secret_desc: 'Badge secret : continue, tu vas le découvrir…',
   tp_theme: 'thème {i}/{n}', tp_full: 'Ouvrir le grand lecteur', tp_play: 'Lancer', tp_pause: 'Pause', tp_left: 'encore {t}',
   tp_ready: 'Touche ▶ pour commencer ta séance du {s}.', tp_ready_cont: 'Touche ▶ pour continuer ta séance du {s}.', tp_paused: 'En pause',
+  tp_set: 'Réglages du lecteur', tp_speed: 'Vitesse', tp_dur: "Durée d'un thème", tp_count: 'affirmations cette séance', tp_count1: 'affirmation cette séance', tp_end: 'Terminer',
   tp_done: 'Routine du jour faite !', tp_done_sub: 'Bravo, tu as pris ce temps pour toi. À demain ✨',
   st_routine: 'Ta routine', st_week_rt: 'Cette semaine',
   st_follow: 'Ton suivi', st_r_w: '7 jours', st_r_m: '30 jours', st_r_y: '12 mois',
@@ -6101,6 +6129,7 @@ Object.assign(TRANSLATIONS.en, {
   badge_secret: 'Secret', badge_secret_desc: 'Secret badge: keep going, you will find it…',
   tp_theme: 'theme {i}/{n}', tp_full: 'Open the big player', tp_play: 'Play', tp_pause: 'Pause', tp_left: '{t} left',
   tp_ready: 'Tap ▶ to start your {s} session.', tp_ready_cont: 'Tap ▶ to continue your {s} session.', tp_paused: 'Paused',
+  tp_set: 'Player settings', tp_speed: 'Speed', tp_dur: 'Length of a theme', tp_count: 'affirmations this session', tp_count1: 'affirmation this session', tp_end: 'Finish',
   tp_done: 'Routine done for today!', tp_done_sub: 'Well done, you took this time for yourself. See you tomorrow ✨',
   st_routine: 'Your routine', st_week_rt: 'This week',
   st_follow: 'Your progress', st_r_w: '7 days', st_r_m: '30 days', st_r_y: '12 months',
@@ -7385,16 +7414,29 @@ function rtPlayerHTML(cfg, p, k, nx) {
   const started = p.some(g => rtThemeMs(k, s, g) > 0) || !!rt;
   const np = rt ? (document.getElementById('np-text') || {}).textContent : '';
   const txt = rt ? (np || t('tp_paused')) : t(started ? 'tp_ready_cont' : 'tp_ready', { s: rtSeanceLabel(s).toLowerCase() });
+  const big = playing;  // v1.44.0 : pendant l'écoute, la phrase en grand et les réglages
+  const nC = tpCountN(k, s);
+  const extra = big ? `<div class="tp-set">
+      <div><div class="tp-set-l"><span>${t('tp_speed')}</span><b id="tp-speed-val">${(state.settings.playbackRate || 1).toFixed(2)}x</b></div>
+        <input type="range" id="tp-speed" min="0.5" max="3" step="0.05" value="${state.settings.playbackRate || 1}" /></div>
+      <div><div class="tp-set-l"><span>${t('tp_dur')}</span></div>
+        <div class="tp-durs">${RT_MINUTES.map(m => `<button type="button" class="tp-dur ${(state.settings.rt && state.settings.rt.minutes) === m ? 'on' : ''}" data-tp-dur="${m}">${m} min</button>`).join('')}</div></div>
+    </div>` : '';
+  const endRow = rt ? `<div class="tp-end-row"><div class="tp-count"><b id="tp-count">${fmtN(nC)}</b><span id="tp-count-l">${t(nC === 1 ? 'tp_count1' : 'tp_count')}</span></div>
+      <button class="tp-end" type="button" id="tp-end">${t('tp_end')}</button></div>` : '';
+  const txtCls = big ? 'big ' + (np ? tpTextSize(np) : 'wait') : (rt && np ? 'aff' : '');
   return `<div class="tp ${playing ? 'on' : ''} ${rt ? 'live' : ''}" id="tp">
     <div class="tp-top"><span>${escapeHtml(rtSeanceLabel(s))} · ${t('tp_theme', { i: Math.max(1, p.indexOf(gid) + 1), n: p.length })}</span>
-      <button class="tp-ico" type="button" id="tp-full" aria-label="${t('tp_full')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+      <span class="tp-icos"><button class="tp-ico" type="button" id="tp-set" aria-label="${t('tp_set')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button class="tp-ico" type="button" id="tp-full" aria-label="${t('tp_full')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></span></div>
     <div class="tp-name">${escapeHtml(rtGroupName(gid))}</div>
-    <div class="tp-text ${rt && np ? 'aff' : ''}" id="tp-text">${escapeHtml(txt)}</div>
+    <div class="tp-text ${txtCls}" id="tp-text">${escapeHtml(txt)}</div>
     <div class="tp-row">
       <button class="tp-play" type="button" id="tp-play" aria-label="${t(playing ? 'tp_pause' : 'tp_play')}">${playing ? TP_PAUSE : TP_PLAY}</button>
       <div class="tp-prog"><div class="rt-bar-track"><i id="tp-bar" style="width:${Math.round(done / full * 100)}%"></i></div>
         <div class="tp-time"><span id="tp-left">${tpLeftText(full - done)}</span><span>${cfg.minutes} min</span></div></div>
     </div>
+    ${extra}
+    ${endRow}
   </div>`;
 }
 let tpSig = '';
@@ -7407,6 +7449,7 @@ setInterval(() => {
   if (currentTab !== 'today' || document.hidden || !document.getElementById('tp')) return;
   if (document.querySelector('.modal-overlay')) return;
   const sig = tpSignature();
+  if (tpHolding) return;
   if (sig !== tpSig) { rtTodayQuiet = true; try { renderToday(); } catch(e) {} rtTodayQuiet = false; return; }
   const rt = playerState.rt, cfg = rtCfg();
   if (!rt || !cfg) return;
@@ -7415,8 +7458,15 @@ setInterval(() => {
   const left = document.getElementById('tp-left'); if (left) left.textContent = tpLeftText(full - done);
   const np = (document.getElementById('np-text') || {}).textContent;
   const tx = document.getElementById('tp-text');
-  if (tx && np && tx.textContent !== np) { tx.textContent = np; tx.classList.add('aff'); }
+  if (tx && np && tx.textContent !== np) {
+    tx.textContent = np;
+    if (tx.classList.contains('big')) { tx.classList.remove('m', 's', 'wait'); const z = tpTextSize(np); if (z) tx.classList.add(z); }
+    else tx.classList.add('aff');
+  }
+  const cn = document.getElementById('tp-count');
+  if (cn) { const n = tpCountN(rt.k, rt.s); if (cn.textContent !== fmtN(n)) { cn.textContent = fmtN(n); const cl = document.getElementById('tp-count-l'); if (cl) cl.textContent = t(n === 1 ? 'tp_count1' : 'tp_count'); } }
 }, 1000);
+let tpHolding = false;  // vrai pendant qu'on fait glisser la vitesse
 function renderToday() {
   const page = document.getElementById('page-today');
   if (!page) return;
@@ -7438,8 +7488,8 @@ function renderToday() {
       body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_no_rec', { list }))}</p>
         <button class="btn-primary" type="button" id="rt-go-affs">${t('rt_go_affs')}</button></div>`;
     } else {
-      body += rtHeroHTML(cfg, p, k, nx);
-      body += rtSeancesHTML(cfg, p, k, nx);
+      if (playerState.rt && playerState.playing) body += `<div class="tp-mini-row">${rtHeroHTML(cfg, p, k, nx)}${rtSeancesHTML(cfg, p, k, nx)}</div>`;
+      else { body += rtHeroHTML(cfg, p, k, nx); body += rtSeancesHTML(cfg, p, k, nx); }
       body += nx ? rtPlayerHTML(cfg, p, k, nx) : `<div class="tp tp-done"><div class="tp-done-e">✨</div><div class="tp-name">${t('tp_done')}</div><div class="tp-text">${t('tp_done_sub')}</div></div>`;
     }
   }
@@ -7460,6 +7510,29 @@ function renderToday() {
     ${body}`;
   page.querySelector('#tp-play')?.addEventListener('click', rtStart);
   page.querySelector('#tp-full')?.addEventListener('click', () => switchTab('player'));
+  page.querySelector('#tp-set')?.addEventListener('click', () => { if ((state.ui.playerMode || 'repeat') !== 'repeat') switchPlayerMode('repeat', { skipRender: true }); openPlayerSheet(); });
+  page.querySelector('#tp-end')?.addEventListener('click', () => { endPlaybackSession(); renderToday(); });
+  const sp = page.querySelector('#tp-speed');
+  if (sp) {
+    const hold = (v) => { tpHolding = v; };
+    sp.addEventListener('pointerdown', () => hold(true));
+    sp.addEventListener('touchstart', () => hold(true), { passive: true });
+    ['pointerup', 'pointercancel', 'touchend', 'change', 'blur'].forEach(ev => sp.addEventListener(ev, () => hold(false)));
+    sp.addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value);
+      state.settings.playbackRate = v;
+      saveState();
+      const lbl = document.getElementById('tp-speed-val'); if (lbl) lbl.textContent = v.toFixed(2) + 'x';
+      try { liveSetRate(v); } catch(err) {}
+    });
+  }
+  page.querySelectorAll('[data-tp-dur]').forEach(b => b.addEventListener('click', () => {
+    const m = parseInt(b.dataset.tpDur, 10);
+    if (!state.settings.rt || !RT_MINUTES.includes(m)) return;
+    state.settings.rt.minutes = m;
+    saveState();
+    rtTodayQuiet = true; try { renderToday(); } finally { rtTodayQuiet = false; }
+  }));
   tpSig = tpSignature();
   page.querySelector('#rt-go-affs')?.addEventListener('click', () => switchTab('list'));
   page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { switchTab('player'); switchPlayerMode('challenge'); });
@@ -9401,7 +9474,11 @@ function gmHourPlay(n) {
   const s = state.stats; if (!s || !n) return;
   if (!Array.isArray(s.byHour) || s.byHour.length !== 24) s.byHour = Array(24).fill(0);
   s.byHour[new Date().getHours()] += n;
+  const rt = playerState.rt;  // v1.44.0 : affirmations de la séance de routine en cours
+  if (rt) { const key = rt.k + ':' + rt.s; if (!s.tpCount || s.tpCount.key !== key) s.tpCount = { key, n: 0 }; s.tpCount.n += n; }
 }
+function tpCountN(k, sIdx) { const c = state.stats.tpCount; return c && c.key === k + ':' + sIdx ? c.n : 0; }
+function tpTextSize(txt) { const n = (txt || '').length; return n > 110 ? 's' : n > 55 ? 'm' : ''; }
 // La durée de l'écoute en cours, sans les pauses (pour le record « plus longue écoute »)
 let gmSess = { ms: 0, last: 0 };
 setInterval(() => {
