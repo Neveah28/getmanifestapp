@@ -12887,18 +12887,7 @@ function renderStats() {
     </div>` : ''}
     <button type="button" class="btn-secondary st-recap-btn" id="st-recap">📅 ${t('recap_btn')}</button>`;
 
-  // Le grand nombre monte de 0 à son total
-  const el = page.querySelector('.st-big');
-  if (el && total > 0 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    const t0 = performance.now(), dur = 1400;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = fmtN(Math.round(total * e));
-      if (k < 1 && document.body.contains(el)) requestAnimationFrame(step);
-    };
-    el.textContent = '0';
-    requestAnimationFrame(step);
-  }
+  // v1.45.1 : le grand nombre s'affiche tout de suite (plus d'animation de 0 au total)
 }
 
 // ============================================================
