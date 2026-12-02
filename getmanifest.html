@@ -5133,7 +5133,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.44.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.45.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -6077,6 +6077,9 @@ Object.assign(TRANSLATIONS.fr, {
   ls_back: 'Revenir au choix',
   rt_setup_min_l: 'Minutes par thème',
   rt_setup_s_l: 'Séances par jour',
+  rt_sound_l: 'Son à la fin',
+  rt_sound_on: 'Oui',
+  rt_sound_off: 'Non',
   rt_ok_total: "C'est bon · {t} min par séance",
   rt_hero_min: '{m} min sur {t}',
   rt_hero_min_all: "{m} min de routine aujourd'hui",
@@ -6191,6 +6194,9 @@ Object.assign(TRANSLATIONS.en, {
   ls_back: 'Back to the choice',
   rt_setup_min_l: 'Minutes per theme',
   rt_setup_s_l: 'Sessions per day',
+  rt_sound_l: 'Sound at the end',
+  rt_sound_on: 'On',
+  rt_sound_off: 'Off',
   rt_ok_total: 'Done · {t} min per session',
   rt_hero_min: '{m} of {t} min',
   rt_hero_min_all: '{m} min of routine today',
@@ -7165,8 +7171,26 @@ function rtLoad(k, nx) {
   playerState.rt = { k, s: nx.s, gid: nx.gid, base: rtThemeMs(k, nx.s, nx.gid) };
   saveState();
 }
+// v1.45.0 : un petit son magique quand une séance de la routine est finie (coupable dans « Ma routine »)
+let rtEndAudio = null;
+function rtSoundOn() { return state.settings.rtSound !== false; }
+function rtEndSoundPrep(force) {
+  if (rtEndAudio || (!force && !rtSoundOn())) return;
+  try { rtEndAudio = new Audio('audio/fin-routine.mp3'); rtEndAudio.preload = 'auto'; rtEndAudio.volume = 0.9; rtEndAudio.load(); } catch(e) { rtEndAudio = null; }
+}
+function rtEndSoundPlay(force) {
+  if (!force && !rtSoundOn()) return;
+  try {
+    rtEndSoundPrep(force);
+    if (!rtEndAudio) return;
+    rtEndAudio.currentTime = 0;
+    const pr = rtEndAudio.play();
+    if (pr && pr.catch) pr.catch(e => logEvent('rt_sound_fail', { msg: String(e && e.message || e) }));
+  } catch(e) {}
+}
 // « Commencer » / « Continuer » : lance le bon thème de la bonne séance dans Repeat
 function rtStart() {
+  rtEndSoundPrep();
   const cfg = rtCfg();
   if (!cfg) { openRtSetup(); return; }
   if (playerState.rt) { if (playerState.playing) pausePlayback(); else togglePlay(); if (currentTab === 'today') renderToday(); return; }
@@ -7208,6 +7232,7 @@ function rtCelebrate(k, s) {
   const key = k + ':' + s;
   if (state.stats.rtCelebrated === key) return;
   state.stats.rtCelebrated = key;
+  rtEndSoundPlay();
   const done = rtSeancesDone(k);
   const m = cfg.minutes * rtPlayable(cfg).length;
   if (done < cfg.seances) {
@@ -7241,6 +7266,7 @@ function openRtSetup() {
     themes: (Array.isArray(c.themes) ? c.themes : []).filter(id => state.groups.some(g => g.id === id)),
     minutes: RT_MINUTES.includes(c.minutes) ? c.minutes : 10,
     seances: RT_SEANCES.includes(c.seances) ? c.seances : 3,
+    sound: state.settings.rtSound !== false,
   };
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay active';
@@ -7274,6 +7300,9 @@ function openRtSetup() {
       <div class="rt-line"><span class="rt-line-l">${t('rt_setup_s_l')}</span><div class="rt-seg">
         ${RT_SEANCES.map(s => `<button type="button" class="${draft.seances === s ? 'active' : ''}" data-rt-seances="${s}">${s}</button>`).join('')}
       </div></div>
+      <div class="rt-line"><span class="rt-line-l">${t('rt_sound_l')}</span><div class="rt-seg">
+        <button type="button" class="${draft.sound ? 'active' : ''}" data-rt-sound="1">🔔 ${t('rt_sound_on')}</button><button type="button" class="${draft.sound ? '' : 'active'}" data-rt-sound="0">${t('rt_sound_off')}</button>
+      </div></div>
       <button class="btn-primary" type="button" id="rt-setup-ok">${n ? t('rt_ok_total', { t: n * draft.minutes }) : t('rt_ok')}</button>`;
     overlay.querySelectorAll('[data-rt-pick]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.rtPick;
@@ -7285,9 +7314,15 @@ function openRtSetup() {
     }));
     overlay.querySelectorAll('[data-rt-min]').forEach(b => b.addEventListener('click', () => { draft.minutes = parseInt(b.dataset.rtMin, 10) || 10; fill(); }));
     overlay.querySelectorAll('[data-rt-seances]').forEach(b => b.addEventListener('click', () => { draft.seances = parseInt(b.dataset.rtSeances, 10) || 3; fill(); }));
+    overlay.querySelectorAll('[data-rt-sound]').forEach(b => b.addEventListener('click', () => {
+      draft.sound = b.dataset.rtSound === '1';
+      if (draft.sound) rtEndSoundPlay(true);  // on l'entend tout de suite
+      fill();
+    }));
     overlay.querySelector('#rt-setup-ok').addEventListener('click', () => {
       // Une séance en cours de lecture garde son thème ; le reste suit les nouveaux choix
       state.settings.rt = draft.themes.length ? { themes: draft.themes.slice(), minutes: draft.minutes, seances: draft.seances } : null;
+      state.settings.rtSound = draft.sound;
       if (!rtCfg() && playerState.rt) playerState.rt = null;
       saveState();
       overlay.remove();

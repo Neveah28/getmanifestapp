@@ -15,3 +15,5 @@ Les 3 fichiers `.wav` ont été convertis en mono 22 050 Hz et mis au même volu
 Pluie, Océan, Bruit doux et Ondes lentes ne sont pas des fichiers : l'app les fabrique elle-même.
 
 `healing-touch.mp3` et `from-the-clouds.mp3` : droits non vérifiés, coupés dans l'app depuis la v1.22.0. Ils ne sont pas proposés dans le SATS.
+
+`fin-routine.mp3` : son de fin de séance de la routine (v1.45.0), fait par Perrine avec ElevenLabs (Sound Effects) le 02/12/2026.
