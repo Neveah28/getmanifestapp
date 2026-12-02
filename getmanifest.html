@@ -6550,6 +6550,12 @@ function applyTheme() {
   if (!THEMES.some(th => th.id === theme)) theme = 'nuit';
   const dark = state.settings.darkMode ? '-dark' : '';
   document.documentElement.setAttribute('data-theme', theme + dark);
+  // v1.45.0 : la barre du téléphone suit le fond du thème (elle était rose, venant de manifest.json)
+  try {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-solid').trim();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (bg && meta) meta.setAttribute('content', bg);
+  } catch(e) {}
   // Classe body pour le mode nuit (tinte l'orbe en violet)
   document.body.classList.toggle('night-mode', state.settings.nightMode === true);
 }
@@ -14044,7 +14050,8 @@ function visionTick() {
   // Repeat : visible en lecture et en pause, s'en va à « Terminer ». Challenge : pendant la lecture.
   const inSession = isChallenge ? !!state.challenge.playing : (mode === 'repeat' && (playerState.playing || !!playerState.sessionStart));
   const playingNow = isChallenge ? !!state.challenge.playing : !!playerState.playing;
-  const pool = (photosReady && currentTab === 'player' && mode !== 'sats' && inSession && cfg.on && !window.editingChallengeSelection)
+  const onTab = currentTab === 'player' || (currentTab === 'today' && !!playerState.rt);  // v1.45.0
+  const pool = (photosReady && onTab && mode !== 'sats' && inSession && cfg.on && !window.editingChallengeSelection)
     ? visionPool(mode) : [];
   if (!pool.length) { if (vision.shown) visionHide(); return; }
 
