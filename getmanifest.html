@@ -5067,6 +5067,71 @@ body.me-hidden .me-btn { display: none; }
 .ls-mode-title { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 /* Le bouton sous le grand cercle : plus bas, il ne touche plus l'icône */
 .rt-hero { margin-bottom: 26px; }
+/* ===== v1.46.0 ===== */
+/* Le texte du rond reste dans le rond */
+.rt-hero-sub { max-width: 64%; line-height: 1.3; }
+.rt-hero.all .rt-hero-sub { max-width: 54%; }
+/* « Modifier ma routine » : un crayon à côté du titre */
+.today-head .rt-edit-ico { flex: none; align-self: flex-end; width: 40px; height: 40px; margin-bottom: 4px; padding: 10px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: var(--card-bg); color: var(--accent); cursor: pointer; box-shadow: var(--card-shadow); }
+.rt-edit-ico svg { width: 18px; height: 18px; display: block; }
+/* La carte du challenge en cours */
+.rt-chc { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 14px; padding: 14px 16px; border-radius: 22px; text-align: left; font-family: inherit; cursor: pointer; color: var(--text-strong); border: 1px solid color-mix(in srgb, var(--accent-light) 40%, transparent); background: radial-gradient(120% 140% at 0% 50%, color-mix(in srgb, var(--accent-light) 24%, transparent) 0%, transparent 60%), var(--card-bg); box-shadow: var(--card-shadow); }
+.rt-chc:active { transform: scale(0.985); }
+.rt-chc-ring { position: relative; flex: none; width: 62px; height: 62px; }
+.rt-chc-ring svg { width: 100%; height: 100%; display: block; }
+.rt-chc-track { fill: none; stroke: var(--text-dim); stroke-opacity: 0.22; stroke-width: 6; }
+.rt-chc-fill { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--accent-glow)); }
+.rt-chc-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--accent); }
+.rt-chc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rt-chc-k { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.rt-chc-n { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rt-chc-n small { font-size: 14px; font-weight: 700; color: var(--text-dim); }
+.rt-chc-s { font-size: 12.5px; color: var(--text-dim); }
+.rt-chc-arrow { flex: none; font-size: 26px; line-height: 1; color: var(--accent); }
+/* Le grand lecteur de la routine */
+.tp-big .tp { min-height: calc(100dvh - 290px); display: flex; flex-direction: column; padding: 20px 20px 22px; }
+.tp-big .tp-head .tp-name { font-size: 18px; }
+.tp-big .tp-main { flex: 1; flex-direction: column; justify-content: center; gap: 24px; margin-top: 12px; }
+.tp-big .tp-orb { width: 210px; height: 210px; }
+.tp-big .tp-orb-in { inset: 20px; gap: 4px; }
+.tp-big .tp-orb-ico svg { width: 42px; height: 42px; }
+.tp-big .tp-orb-t { font-size: 20px; }
+.tp-big .tp-side { width: 100%; align-items: center; text-align: center; }
+.tp-big .tp-side .tp-text { font-size: 15px; }
+.tp-big .tp-side .tp-text.aff { font-size: 22px; -webkit-line-clamp: 5; }
+.tp-big .tp-side .tp-text.aff.m { font-size: 19px; }
+.tp-big .tp-side .tp-text.aff.s { font-size: 16px; }
+/* Écouter : la routine qui joue */
+.lx-rt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0 0 12px; padding: 12px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 12%, var(--card-bg)); color: var(--text-strong); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.lx-rt b { color: var(--accent); font-weight: 800; white-space: nowrap; }
+/* Repeat : les boucles qui tournent pendant l'écoute */
+.rp-loops { position: absolute; left: 50%; top: 50%; width: 112%; height: 112%; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
+.rp-loops circle { fill: none; stroke: var(--accent); stroke-linecap: round; transform-origin: 130px 130px; animation: lxSpin 26s linear infinite; animation-play-state: paused; }
+.rp-loops .l1 { stroke-width: 1.4; stroke-dasharray: 2 10; opacity: 0.5; }
+.rp-loops .l2 { stroke-width: 2; stroke-dasharray: 70 50 20 50; opacity: 0.3; animation-direction: reverse; animation-duration: 16s; }
+.rp-loops.on circle { animation-play-state: running; }
+.rp-today { margin-top: 10px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--text-dim); }
+/* SATS : la nuit (ciel étoilé, lune, minuterie) */
+.pl-sats { isolation: isolate; }
+.sats-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(90% 60% at 50% 38%, transparent 0%, rgba(6, 3, 18, 0.35) 70%, rgba(4, 2, 12, 0.6) 100%); }
+.sats-sky i { position: absolute; border-radius: 50%; background: var(--accent-light); box-shadow: 0 0 6px var(--accent); animation: lxTwinkle 3.4s ease-in-out infinite; }
+.sats-moon { position: absolute; right: 7%; top: 11%; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset -12px -3px 0 0 var(--accent-light); transform: rotate(-18deg); filter: drop-shadow(0 0 12px var(--accent-glow)); opacity: 0.85; }
+.sats-timer { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; color: var(--text-dim); }
+.sats-timer > span { margin-right: 4px; font-weight: 700; }
+.sats-tchip { padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); background: transparent; color: var(--text-soft); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.sats-tchip.active { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text-strong); border-color: var(--accent); }
+/* Challenge : les paliers */
+.ch-ms { width: 100%; max-width: 330px; margin: 16px auto 0; padding: 0 20px; box-sizing: border-box; }
+.ch-ms-track { position: relative; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--text-dim) 25%, transparent); margin: 6px 0 26px; }
+.ch-ms-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); box-shadow: 0 0 8px var(--accent-glow); }
+.ch-ms-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+.ch-ms-dot i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-solid); border: 2px solid color-mix(in srgb, var(--text-dim) 50%, transparent); }
+.ch-ms-dot.ok i { background: var(--accent); border-color: var(--accent-light); box-shadow: 0 0 8px var(--accent-glow); }
+.ch-ms-dot.next i { border-color: var(--accent); animation: lxBreathe 2.4s ease-in-out infinite; }
+.ch-ms-dot em { position: absolute; top: 17px; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
+.ch-ms-dot.ok em, .ch-ms-dot.next em { color: var(--accent); }
+.ch-ms-next { text-align: center; font-size: 13px; font-weight: 700; color: var(--text-strong); }
+.ch-ms-eta { text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -5133,7 +5198,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.45.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.46.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -6002,6 +6067,15 @@ Object.assign(TRANSLATIONS.fr, {
   rt_week: 'Ta semaine',
   rt_challenge: 'Ton challenge',
   rt_edit: 'Modifier ma routine',
+  rt_ch_left: 'encore {n}',
+  rt_ch_eta: 'fin vers le {d}',
+  rt_paused_kept: 'Ta routine est en pause. Son temps est gardé ✨',
+  rt_playing_band: '🌙 Ta routine joue',
+  rt_paused_band: '🌙 Ta routine est en pause',
+  rt_back: 'Y retourner',
+  rp_today_min: "{m} min d'écoute aujourd'hui",
+  ch_next_ms: 'Prochain palier : {n} · encore {r}',
+  ch_eta_pace: 'À ton rythme : fin vers le {d}',
   rt_setup_title: 'Ma routine',
   rt_setup_sub: "Touche tes thèmes dans l'ordre où tu veux les faire. À chaque séance, l'app les enchaîne toute seule.",
   rt_setup_minutes: 'Temps par thème',
@@ -6119,6 +6193,15 @@ Object.assign(TRANSLATIONS.en, {
   rt_week: 'Your week',
   rt_challenge: 'Your challenge',
   rt_edit: 'Edit my routine',
+  rt_ch_left: '{n} to go',
+  rt_ch_eta: 'done around {d}',
+  rt_paused_kept: 'Your routine is paused. Its time is kept ✨',
+  rt_playing_band: '🌙 Your routine is playing',
+  rt_paused_band: '🌙 Your routine is paused',
+  rt_back: 'Go back',
+  rp_today_min: '{m} min listened today',
+  ch_next_ms: 'Next step: {n} · {r} to go',
+  ch_eta_pace: 'At your pace: done around {d}',
   rt_setup_title: 'My routine',
   rt_setup_sub: 'Tap your themes in the order you want to do them. In each session, the app plays them one after another.',
   rt_setup_minutes: 'Time per theme',
@@ -6568,7 +6651,8 @@ let currentTab = 'today';  // v1.41.0 : l'app s'ouvre sur « Aujourd'hui »
 // v1.42.0 : Écouter commence par le choix Repeat / Challenge / SATS
 var listenHome = false;
 function listenSessionActive() {
-  return !!(playerState.playing || playerState.sessionStart || playerState.rt || (state.challenge && state.challenge.playing));
+  // v1.46.0 : la routine vit dans « Aujourd'hui » ; Écouter ouvre ses cartes même si elle joue
+  return !!(((playerState.playing || playerState.sessionStart) && !playerState.rt) || (state.challenge && state.challenge.playing));
 }
 function switchTab(tab, opts = {}) {
   listenHome = tab === 'player' && (opts.home === 'force' || (opts.home && !listenSessionActive()));
@@ -6690,6 +6774,7 @@ function renderListenHome() {
       <h1 class="h1">${t('lx_title_1')} <span class="dot">${t('lx_title_2')}</span></h1>
       <p class="lx-intro">${t('lx_intro')}</p>
     </div>
+    ${playerState.rt ? `<button class="lx-rt" type="button" id="lx-rt"><span>${t(playerState.playing ? 'rt_playing_band' : 'rt_paused_band')}</span><b>${t('rt_back')} ›</b></button>` : ''}
     <button class="lx lx-repeat" type="button" data-ls="repeat" style="--d:0">
       ${lastTag('repeat')}
       <span class="lx-txt">
@@ -6729,7 +6814,9 @@ function renderListenHome() {
       </span>
       <span class="lx-art" aria-hidden="true"><span class="lx-halo"></span><span class="lx-moon"></span></span>
     </button>`;
+  page.querySelector('#lx-rt')?.addEventListener('click', () => switchTab('today'));
   page.querySelectorAll('[data-ls]').forEach(b => b.addEventListener('click', () => {
+    rtStopForListen();  // v1.46.0 : choisir Repeat, Challenge ou SATS met la routine en pause (son temps est gardé)
     const m = b.dataset.ls;
     // Le même mode : on retrouve le lecteur tel quel (rien n'est coupé)
     if (m === (state.ui.playerMode || 'repeat')) switchTab('player');
@@ -7168,6 +7255,7 @@ function rtRecord() {
   return val >= full;
 }
 function rtLoad(k, nx) {
+  if (!playerState.rt && state.settings.rtFreeGroupId === undefined) state.settings.rtFreeGroupId = state.settings.selectedGroupId;  // v1.46.0
   state.settings.selectedGroupId = nx.gid;
   playerState.queue = [];
   playerState.currentIdx = 0;
@@ -7193,6 +7281,25 @@ function rtEndSoundPlay(force) {
     const pr = rtEndAudio.play();
     if (pr && pr.catch) pr.catch(e => logEvent('rt_sound_fail', { msg: String(e && e.message || e) }));
   } catch(e) {}
+}
+// v1.46.0 : la routine quittée, Repeat retrouve sa playlist à lui
+function rtRestoreFreeGroup() {
+  const g = state.settings.rtFreeGroupId;
+  delete state.settings.rtFreeGroupId;
+  if (g && (g === 'all' || state.groups.some(x => x.id === g))) {
+    state.settings.selectedGroupId = g;
+    playerState.queue = [];
+    playerState.currentIdx = 0;
+    playerState.shownAffId = null;
+  }
+  saveState();
+}
+// v1.46.0 : on va dans Écouter : la routine se met en pause (son temps est gardé), Repeat repart de zéro
+function rtStopForListen() {
+  if (!playerState.rt) return false;
+  endPlaybackSession();
+  toast(t('rt_paused_kept'));
+  return true;
 }
 // « Commencer » / « Continuer » : lance le bon thème de la bonne séance dans Repeat
 function rtStart() {
@@ -7457,6 +7564,36 @@ function tpLeftText(ms) {
   const sec = Math.max(0, Math.ceil(ms / 1000));
   return t('tp_left', { t: Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') });
 }
+// v1.46.0 : le grand lecteur de la routine, dans « Aujourd'hui » (avant : il ouvrait Repeat)
+let rtBig = false;
+// v1.46.0 : la date de fin du challenge, au rythme fait depuis le début
+function chEtaDate() {
+  const c = state.challenge || {};
+  const count = c.count || 0, target = c.target || 10000;
+  if (!c.startedAt || count <= 0 || count >= target) return '';
+  const perDay = count / Math.max(1, (Date.now() - c.startedAt) / 86400000);
+  const left = (target - count) / perDay;
+  if (!isFinite(left) || left > 3650) return '';
+  const d = new Date(Date.now() + left * 86400000);
+  const lang = state.settings.language === 'en' ? 'en-GB' : 'fr-FR';
+  const o = { day: 'numeric', month: 'long' };
+  if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+  return d.toLocaleDateString(lang, o);
+}
+// v1.46.0 : les paliers du challenge (10 %, 25 %, 50 %, 75 %, 100 %)
+function chMilestonesHTML(c) {
+  const tg = c.target || 10000, cn = c.count || 0;
+  const fr = [0.1, 0.25, 0.5, 0.75, 1];
+  const steps = fr.map(f => Math.round(tg * f));
+  const next = steps.find(n => n > cn);
+  const eta = chEtaDate();
+  const dots = steps.map((n, i) => `<span class="ch-ms-dot ${cn >= n ? 'ok' : ''} ${n === next ? 'next' : ''}" style="left:${fr[i] * 100}%"><i></i><em>${lsShortN(n)}</em></span>`).join('');
+  return `<div class="ch-ms">
+      <div class="ch-ms-track"><div class="ch-ms-fill" style="width:${(Math.min(1, cn / tg) * 100).toFixed(1)}%"></div>${dots}</div>
+      ${next ? `<div class="ch-ms-next">${t('ch_next_ms', { n: fmtN(next), r: fmtN(next - cn) })}</div>` : ''}
+      ${eta ? `<div class="ch-ms-eta">${t('ch_eta_pace', { d: eta })}</div>` : ''}
+    </div>`;
+}
 // Le lecteur de la routine, dans « Aujourd'hui »
 const TP_RING_C = 2 * Math.PI * 45;
 function tpClock(ms) { const sec = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
@@ -7523,6 +7660,7 @@ function renderToday() {
   const dateTxt = now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
   const cfg = rtCfg();
   let body = '';
+  if (!playerState.rt) rtBig = false;
   if (!cfg) {
     body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_empty'))}</p>
       <button class="btn-primary" type="button" data-rt-setup>${t('rt_choose')}</button></div>`;
@@ -7535,29 +7673,37 @@ function renderToday() {
       const list = cfg.themes.map(gid => '« ' + rtGroupName(gid) + ' »').join(state.settings.language === 'en' ? ' and ' : ' et ');
       body = `<div class="rt-card"><p class="rt-intro" style="margin:0 0 4px">${escapeHtml(t('rt_no_rec', { list }))}</p>
         <button class="btn-primary" type="button" id="rt-go-affs">${t('rt_go_affs')}</button></div>`;
+    } else if (rtBig && playerState.rt) {
+      body = `<div class="tp-big">${rtPlayerHTML(cfg, p, k, nx)}</div>`;
     } else {
       if (playerState.rt && playerState.playing && window.innerHeight < 720) body += `<div class="tp-mini-row">${rtHeroHTML(cfg, p, k, nx)}${rtSeancesHTML(cfg, p, k, nx)}</div>`;
       else { body += rtHeroHTML(cfg, p, k, nx); body += rtSeancesHTML(cfg, p, k, nx); }
       body += nx ? rtPlayerHTML(cfg, p, k, nx) : `<div class="tp tp-done"><div class="tp-done-e">✨</div><div class="tp-name">${t('tp_done')}</div><div class="tp-text">${t('tp_done_sub')}</div></div>`;
     }
   }
-  // Le challenge en cours et « Modifier ma routine », sur une ligne
+  // v1.46.0 : le challenge en cours, en grande carte (elle ouvre le Challenge)
   const ch = state.challenge || {};
   const chOn = (ch.affirmationIds || []).some(id => state.affirmations.find(a => a.id === id && a.recording));
-  let foot = '';
-  if (chOn) foot += `<button class="tp-chip" type="button" id="rt-go-challenge">🏆 ${fmtN(ch.count || 0)} / ${fmtN(ch.target || 10000)} <span>›</span></button>`;
-  if (cfg) foot += `<button class="rt-link tp-edit" type="button" data-rt-setup>${t('rt_edit')}</button>`;
-  if (foot) body += `<div class="tp-foot">${foot}</div>`;
+  if (chOn && !(rtBig && playerState.rt)) {
+    const tg = ch.target || 10000, cn = ch.count || 0, fr = Math.min(1, cn / tg);
+    const C2 = 2 * Math.PI * 24, eta = chEtaDate();
+    body += `<button class="rt-chc" type="button" id="rt-go-challenge">
+      <span class="rt-chc-ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="rt-chc-track" cx="30" cy="30" r="24"/><circle class="rt-chc-fill" cx="30" cy="30" r="24" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2 * (1 - Math.max(fr, 0.02))).toFixed(1)}" transform="rotate(-90 30 30)"/></svg><b>${Math.floor(fr * 100)}%</b></span>
+      <span class="rt-chc-txt"><span class="rt-chc-k">🏆 ${t('rt_challenge')}</span><span class="rt-chc-n">${fmtN(cn)} <small>/ ${fmtN(tg)}</small></span><span class="rt-chc-s">${t('rt_ch_left', { n: fmtN(Math.max(0, tg - cn)) })}${eta ? ' · ' + t('rt_ch_eta', { d: eta }) : ''}</span></span>
+      <span class="rt-chc-arrow">›</span>
+    </button>`;
+  }
   page.innerHTML = `
     <div class="today-head">
       <div>
         <div class="eyebrow">${escapeHtml(dateTxt)}</div>
         <h1 class="h1">${t('rt_title_1')} <span class="dot">${t('rt_title_2')}</span></h1>
       </div>
+      ${cfg ? `<button class="rt-edit-ico" type="button" data-rt-setup aria-label="${escapeHtml(t('rt_edit'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>` : ''}
     </div>
     ${body}`;
   page.querySelector('#tp-play')?.addEventListener('click', rtStart);
-  page.querySelector('#tp-full')?.addEventListener('click', () => switchTab('player'));
+  page.querySelector('#tp-full')?.addEventListener('click', () => { rtBig = !rtBig; renderToday(); window.scrollTo(0, 0); });
   page.querySelector('#tp-set')?.addEventListener('click', () => { if ((state.ui.playerMode || 'repeat') !== 'repeat') switchPlayerMode('repeat', { skipRender: true }); openPlayerSheet(); });
   page.querySelector('#tp-end')?.addEventListener('click', () => { endPlaybackSession(); renderToday(); });
   const sp = page.querySelector('#tp-speed');
@@ -7576,7 +7722,7 @@ function renderToday() {
   }
   tpSig = tpSignature();
   page.querySelector('#rt-go-affs')?.addEventListener('click', () => switchTab('list'));
-  page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { switchTab('player'); switchPlayerMode('challenge'); });
+  page.querySelector('#rt-go-challenge')?.addEventListener('click', () => { rtStopForListen(); switchTab('player'); switchPlayerMode('challenge'); });
 }
 // Minuit passé, ou retour sur l'app : « Aujourd'hui » se remet à jour
 setInterval(() => { if (currentTab === 'today' && !document.hidden && !document.querySelector('.modal-overlay')) { rtTodayQuiet = true; try { renderToday(); } catch(e) {} rtTodayQuiet = false; } }, 60000);
@@ -7756,8 +7902,15 @@ function renderPlayer() {
                     transform="rotate(-90 130 130)" />
           </svg>` : '';
 
+  // v1.46.0 : un décor par mode (Repeat : les boucles ; SATS : la nuit)
+  const satsSky = isRepeatMode ? '' : `<div class="sats-sky" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => {
+    const x = (i * 37 + 11) % 100, y = (i * 53 + 7) % 96, z = 1.5 + (i % 3) * 0.8;
+    return `<i style="left:${x}%;top:${y}%;width:${z}px;height:${z}px;animation-delay:${(i * 0.37 % 3).toFixed(2)}s"></i>`;
+  }).join('')}<span class="sats-moon"></span></div>`;
+  const rpTodayMin = Math.floor(((state.stats.routineDays || {})[todayKey()] || 0) / 60000);
   document.getElementById('page-player').innerHTML = `
-    <div class="player-fullscreen">
+    <div class="player-fullscreen ${isRepeatMode ? 'pl-repeat' : 'pl-sats'}">
+      ${satsSky}
       <div class="player-top">
         <div class="brand-logo">getmanifest</div>
       </div>
@@ -7789,6 +7942,7 @@ function renderPlayer() {
 
         <div class="orb-container">
           <div class="orb-ring"></div>
+          ${isRepeatMode ? `<svg class="rp-loops ${playerState.playing ? 'on' : ''}" viewBox="0 0 260 260" aria-hidden="true"><circle class="l1" cx="130" cy="130" r="127"/><circle class="l2" cx="130" cy="130" r="121"/></svg>` : ''}
           ${repeatRingSvg}
           <button class="orb ${playerState.playing?'':'paused'}" id="play-btn" ${availableAffs.length === 0 ? 'disabled style="opacity:0.4"' : ''}>
             ${orbInner}
@@ -7802,6 +7956,9 @@ function renderPlayer() {
           <div class="session-counter-label">${t('session_affs')}</div>
           ${lastSessionLabel}
         </div>
+        ${isRepeatMode
+          ? (rpTodayMin > 0 ? `<div class="rp-today">🔁 ${t('rp_today_min', { m: rpTodayMin })}</div>` : '')
+          : `<div class="sats-timer"><span>🌙 ${t('sats_timer')}</span>${[60, 120, 240, 480].map(min => `<button type="button" class="sats-tchip ${(state.settings.nightTimer || 60) === min ? 'active' : ''}" data-night-timer="${min}">${min / 60} h</button>`).join('')}</div>`}
 
         <!-- Timer SATS : rangé dans la roue « Ma séance SATS » (v1.23.0) -->
       </div>
@@ -8037,6 +8194,7 @@ function endPlaybackSession() {
   // v1.41.0 : on garde le temps du thème en cours ; on quitte la routine sauf si on passe au thème suivant
   try { rtRecord(); } catch(e) {}
   if (!rtSwitching) { try { gmSessEnd(); } catch(e) {} }
+  const leftRt = !rtSwitching && !!playerState.rt;  // v1.46.0
   if (!rtSwitching) playerState.rt = null;
   // Garde le compteur de la session comme "dernière session"
   playerState.lastSessionCount = playerState.totalPlayed || 0;
@@ -8058,6 +8216,7 @@ function endPlaybackSession() {
   stopMusic();
   satsSubReset();
   releaseWakeLock();
+  if (leftRt) { playerState.lastSessionCount = 0; rtRestoreFreeGroup(); }  // v1.46.0 : rien de la routine ne reste dans Repeat
   renderPlayer();
 }
 
@@ -11464,6 +11623,8 @@ function renderChallenge() {
             ${chDone ? `<button type="button" class="ch-restart-btn" id="ch-restart">${t('ch_restart')}</button>` : `<div class="orb-meta-line">
               <strong>${fmtN(remaining)}</strong> ${t('challenge_remaining')}${c.startedAt ? ` · <em>${t('challenge_started_on', { d: formatChallengeDate(c.startedAt) })}</em>` : ''}
             </div>`}
+
+            ${chDone ? '' : chMilestonesHTML(c)}
 
             <!-- Bloc Vitesse + ETA : seulement pendant la lecture (v1.23.0), place gardée pour que rien ne bouge -->
             <div class="live-speed speed-eta-block speed-compact ${c.playing ? '' : 'session-placeholder'}" ${chDone ? 'style="display:none"' : ''}>
