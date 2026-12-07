@@ -4620,6 +4620,90 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .vision-every-row [data-vision-every="aff"] { grid-column: 1 / -1; }
 .vision-every-row.off { opacity: 0.45; pointer-events: none; }
 
+/* v1.47.0 : « Mon bocal à étoiles » */
+.jar-ov { position: fixed; inset: 0; z-index: 250; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg-grad); background-color: var(--bg-solid); color: var(--text); }
+.jar-in { max-width: 480px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 12px) 18px calc(env(safe-area-inset-bottom, 0px) + 40px); }
+.jar-back { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; color: var(--text-dim); font: inherit; font-size: 15px; font-weight: 700; padding: 6px 4px; cursor: pointer; }
+.jar-back svg { width: 20px; height: 20px; }
+.jar-kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); text-align: center; margin-top: 2px; }
+.jar-h { font-family: 'Dancing Script', cursive; font-size: 40px; line-height: 1.1; text-align: center; margin: 2px 0 4px; background: var(--grad-text, linear-gradient(180deg, #d9b679, #b8914f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jar-sub { text-align: center; font-size: 14px; color: var(--text-dim); }
+.jar-box { position: relative; width: 200px; height: 228px; margin: 12px auto 0; transition: transform .9s cubic-bezier(.5,0,.3,1), opacity .9s; }
+.jar-box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jar-glow { position: absolute; left: 50%; top: 58%; width: 190px; height: 190px; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(244,230,200,.28), transparent 65%); filter: blur(6px); animation: jarBreathe 4s ease-in-out infinite; }
+@keyframes jarBreathe { 50% { opacity: .55; transform: translate(-50%,-50%) scale(1.07); } }
+.jar-st { animation: jarTw 3s ease-in-out infinite; }
+@keyframes jarTw { 50% { opacity: .55; } }
+.jar-ribbon { opacity: 0; transition: opacity .6s; }
+.jar-box.full .jar-ribbon { opacity: 1; }
+.jar-box.full .jar-glow { animation: none; opacity: 1; transform: translate(-50%,-50%) scale(1.35); background: radial-gradient(circle, rgba(244,230,200,.55), transparent 65%); }
+.jar-box.away { transform: translateY(240px) scale(.2); opacity: 0; }
+.jar-count { text-align: center; }
+.jar-count b { font-size: 38px; font-weight: 800; background: var(--grad-text, linear-gradient(180deg, #d9b679, #b8914f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jar-count span { display: block; font-size: 13px; color: var(--text-dim); margin-top: -4px; }
+.jar-write { margin-top: 16px; background: var(--card-bg); border: 1px solid rgba(226,203,156,.3); border-radius: 20px; padding: 14px; box-shadow: var(--card-shadow); }
+.jar-write label { display: block; font-weight: 700; color: var(--text-strong); font-size: 15px; }
+.jar-write textarea, .jar-sheet textarea { width: 100%; margin-top: 8px; min-height: 64px; resize: none; border-radius: 14px; border: 1px solid rgba(226,203,156,.3); background: var(--input-bg, rgba(255,255,255,.04)); color: var(--text-strong); font: inherit; font-size: 15px; padding: 10px 12px; outline: none; box-sizing: border-box; }
+.jar-write textarea:focus, .jar-sheet textarea:focus { border-color: #d9b679; }
+.jar-dates { margin-top: 10px; }
+.jar-dchip { border: 1px solid #d9b679; background: rgba(226,203,156,.14); color: var(--text-strong); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.jar-dinput { display: none; border: 1px solid #d9b679; background: rgba(226,203,156,.10); color: var(--text-strong); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 700; }
+.jar-dates.open .jar-dchip { display: none; }
+.jar-dates.open .jar-dinput { display: inline-block; }
+[data-theme^="nuit"] .jar-dinput, [data-theme^="nuit"] .jar-sheet input, [data-theme="marine"] .jar-dinput { color-scheme: dark; }
+.jar-addb { width: 100%; margin-top: 12px; border: 0; border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 800; font-size: 15px; color: #3a1a12; cursor: pointer;
+  background: var(--gold-metal, linear-gradient(160deg, #fffaf0 0%, #efdcb4 30%, #cdb07c 55%, #f4e6c8 80%, #b89a68 100%)); box-shadow: 0 4px 18px rgba(226,203,156,.35); }
+.jar-addb:disabled { opacity: .55; }
+.jar-fall { position: fixed; z-index: 260; font-size: 28px; pointer-events: none; filter: drop-shadow(0 0 8px rgba(244,230,200,.9)); transition: transform 1s cubic-bezier(.5,0,.4,1); }
+.jar-shelf { margin-top: 18px; }
+.jar-sec-h { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; color: var(--text-strong); font-size: 14px; margin: 18px 4px 6px; }
+.jar-sec-h em { font-style: normal; font-size: 13px; color: #c9a25e; }
+.jar-shelf-row { display: flex; gap: 12px; overflow-x: auto; padding: 10px 12px 8px; background: var(--card-bg); border-radius: 16px; border-bottom: 4px solid #8a6d45; }
+.jar-mini { flex: 0 0 auto; text-align: center; font-size: 11px; color: var(--text-dim); }
+.jar-mini svg { width: 42px; height: 50px; display: block; margin: 0 auto 2px; filter: drop-shadow(0 0 6px rgba(244,230,200,.35)); }
+.jar-mini b { display: block; color: var(--text-strong); font-size: 12px; }
+.jar-list { background: var(--card-bg); border-radius: 16px; padding: 2px 14px; box-shadow: var(--card-shadow); }
+.jar-it { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.jar-it:last-child { border-bottom: 0; }
+.jar-it small { flex: 0 0 46px; font-size: 12px; font-weight: 700; color: #c9a25e; }
+.jar-it p { flex: 1; min-width: 0; margin: 0; font-size: 14px; color: var(--text-strong); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jar-it.press { background: rgba(226,203,156,.12); border-radius: 10px; }
+.jar-empty { text-align: center; color: var(--text-dim); font-size: 14px; line-height: 1.5; margin: 18px 10px; }
+.jar-sheet-bg { position: fixed; inset: 0; z-index: 270; display: flex; align-items: flex-end; justify-content: center; background: rgba(20,2,14,.6); }
+.jar-sheet { width: 100%; max-width: 480px; background: linear-gradient(var(--card-bg), var(--card-bg)), var(--bg-solid); border-radius: 24px 24px 0 0; border-top: 1px solid #d9b679; padding: 18px 18px calc(env(safe-area-inset-bottom, 0px) + 24px); animation: jarUp .3s ease; box-sizing: border-box; }
+@keyframes jarUp { from { transform: translateY(100%); } }
+.jar-sheet h3 { margin: 0 0 4px; color: var(--text-strong); font-size: 16px; }
+.jar-sheet input { margin-top: 10px; border: 1px solid rgba(226,203,156,.4); background: transparent; color: var(--text-strong); border-radius: 999px; padding: 7px 12px; font: inherit; font-weight: 700; }
+.jar-sheet-btns { display: flex; gap: 10px; margin-top: 14px; }
+.jar-sheet-btns .jar-addb { flex: 1; margin: 0; }
+.jar-delb { border: 1px solid rgba(216,88,88,.55); background: transparent; color: #e07878; border-radius: 999px; padding: 11px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+.jar-sure { text-align: center; margin-top: 14px; color: var(--text); font-size: 14px; }
+.jar-sure .jar-sheet-btns { justify-content: center; }
+.jar-cele { position: fixed; inset: 0; z-index: 280; display: flex; align-items: center; justify-content: center; background: rgba(20,2,14,.72); padding: 24px; animation: jarPop .5s ease; }
+@keyframes jarPop { 0% { opacity: 0; transform: scale(.92); } 100% { opacity: 1; transform: none; } }
+.jar-cele-box { background: linear-gradient(var(--card-bg), var(--card-bg)), var(--bg-solid); border: 1px solid #d9b679; border-radius: 24px; padding: 24px 20px; text-align: center; max-width: 320px; box-shadow: 0 0 40px rgba(244,230,200,.25); }
+.jar-cele-box .e { font-size: 44px; }
+.jar-cele-box h2 { font-family: 'Dancing Script', cursive; font-size: 32px; margin: 6px 0; background: var(--grad-text, linear-gradient(180deg, #d9b679, #b8914f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jar-cele-box p { color: var(--text); font-size: 15px; line-height: 1.4; margin: 0 0 16px; }
+.jar-full-msg { text-align: center; font-size: 13px; color: #c9a25e; font-weight: 700; margin-top: 8px; }
+/* le bouton du bocal, en haut d'« Aujourd'hui », et la semaine */
+.today-acts { display: flex; gap: 8px; align-self: flex-end; margin-bottom: 4px; flex: none; }
+.today-head .today-acts .rt-edit-ico { margin-bottom: 0; align-self: auto; }
+.today-jar { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d9b679; background: var(--card-bg); padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(226,203,156,.25); }
+.today-jar svg { width: 22px; height: 22px; display: block; }
+.today-jar i { position: absolute; top: -5px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; font-style: normal; font-size: 10.5px; font-weight: 800; line-height: 18px; color: #3a1a12; background: var(--gold-metal, linear-gradient(160deg, #fffaf0, #cdb07c)); box-sizing: border-box; }
+.tw-wk { margin: 4px 0 6px; }
+.tw-wk .rt-wd { gap: 2px; font-size: 10px; }
+.tw-wk .rt-wd svg { width: 24px; height: 24px; }
+#page-today .tw-wk ~ .rt-hero { width: min(236px, 62vw, calc(29dvh - 44px)); margin-bottom: 8px; }
+@media (max-height: 700px) { #page-today .tw-wk ~ .rt-hero .rt-hero-kicker { display: none; } }
+.tw-wk .rt-wd text { font-size: 15px; }
+/* les étoiles dans les stats */
+.st-cb-star { font-style: normal; font-size: 11px; font-weight: 800; color: #c9a25e; line-height: 1; margin-bottom: 2px; white-space: nowrap; filter: drop-shadow(0 0 4px rgba(244,230,200,.7)); }
+.st-cbars.n30 .st-cb-star { font-size: 8px; }
+.heatmap-cell.star { box-shadow: inset 0 0 0 1.5px #d9b679, 0 0 5px rgba(226,203,156,.6); }
+.st-jar-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 999px; border: 1px solid #d9b679; background: rgba(226,203,156,.10); color: var(--text-strong); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+
 /* v1.41.0 : « Aujourd'hui », la routine par thèmes */
 .today-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .today-gear { background: none; border: none; color: var(--text-dim); padding: 6px; margin: -2px -6px 0 0; cursor: pointer; }
@@ -5198,7 +5282,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.46.1';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.47.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -6103,6 +6187,17 @@ Object.assign(TRANSLATIONS.fr, {
   tp_set: 'Réglages du lecteur', tp_speed: 'Vitesse', tp_dur: 'Durée', tp_count: 'affirmations cette séance', tp_count1: 'affirmation cette séance', tp_end: 'Terminer',
   tp_done: 'Routine du jour faite !', tp_done_sub: 'Bravo, tu as pris ce temps pour toi. À demain ✨',
   st_routine: 'Ta routine', st_week_rt: 'Cette semaine',
+  jar_title: 'Mon bocal à étoiles', jar_kicker: 'Chaque étoile est une preuve', jar_sub: "Ce qui s'est réalisé, petit ou grand.",
+  jar_count: 'étoiles sur {max} dans ton bocal n°{n}', jar_count_1: 'étoile sur {max} dans ton bocal n°{n}',
+  jar_q: "Qu'est-ce qui s'est réalisé ?", jar_ph: "Ex. : une amie m'a appelée juste quand je pensais à elle",
+  jar_today: "Aujourd'hui", jar_add: 'Ajouter mon étoile', jar_need: "Écris d'abord ce qui s'est réalisé",
+  jar_empty: "Ta première étoile t'attend. Note ici tout ce qui se réalise, même tout petit.",
+  jar_edit: 'Modifier mon étoile', jar_save: 'Enregistrer', jar_del: 'Supprimer', jar_del_q: 'Supprimer cette étoile ?', jar_del_yes: 'Oui, supprimer', jar_no: 'Non',
+  jar_full_t: 'Ton bocal est plein !', jar_full_p: "<b>{max} preuves</b> que ça marche.<br>On le ferme avec un ruban et on le pose sur ton étagère. Un nouveau bocal t'attend.",
+  jar_store: 'Le poser sur mon étagère', jar_shelf: 'Mon étagère', jar_full_wait: "Ton bocal est plein : pose-le sur ton étagère pour continuer",
+  jar_back: 'Retour', jar_saved: 'Étoile modifiée', jar_deleted: 'Étoile supprimée',
+  st_stars_0: 'Mon bocal à étoiles',
+  st_tip_star: '⭐ 1 réalisation', st_tip_stars: '⭐ {n} réalisations', tw_week: 'Ta semaine',
   st_follow: 'Ton suivi', st_r_w: '7 jours', st_r_m: '30 jours', st_r_y: '12 mois',
   st_sum_w: 'affirmations ces 7 jours', st_sum_m: 'affirmations ces 30 jours', st_sum_y: 'affirmations en 12 mois',
   st_avg: 'En moyenne {n} par jour', st_avg_m: 'En moyenne {n} par mois', st_tap: 'Touche une barre pour voir le chiffre',
@@ -6229,6 +6324,17 @@ Object.assign(TRANSLATIONS.en, {
   tp_set: 'Player settings', tp_speed: 'Speed', tp_dur: 'Length', tp_count: 'affirmations this session', tp_count1: 'affirmation this session', tp_end: 'Finish',
   tp_done: 'Routine done for today!', tp_done_sub: 'Well done, you took this time for yourself. See you tomorrow ✨',
   st_routine: 'Your routine', st_week_rt: 'This week',
+  jar_title: 'My star jar', jar_kicker: 'Every star is a proof', jar_sub: 'What came true, big or small.',
+  jar_count: 'stars out of {max} in jar no. {n}', jar_count_1: 'star out of {max} in jar no. {n}',
+  jar_q: 'What came true?', jar_ph: 'E.g. a friend called just as I was thinking of her',
+  jar_today: 'Today', jar_add: 'Add my star', jar_need: 'First write what came true',
+  jar_empty: 'Your first star is waiting. Write down everything that comes true, even the smallest thing.',
+  jar_edit: 'Edit my star', jar_save: 'Save', jar_del: 'Delete', jar_del_q: 'Delete this star?', jar_del_yes: 'Yes, delete', jar_no: 'No',
+  jar_full_t: 'Your jar is full!', jar_full_p: '<b>{max} proofs</b> that it works.<br>We tie it with a ribbon and put it on your shelf. A new jar is waiting for you.',
+  jar_store: 'Put it on my shelf', jar_shelf: 'My shelf', jar_full_wait: 'Your jar is full: put it on your shelf to go on',
+  jar_back: 'Back', jar_saved: 'Star updated', jar_deleted: 'Star deleted',
+  st_stars_0: 'My star jar',
+  st_tip_star: '⭐ 1 thing came true', st_tip_stars: '⭐ {n} things came true', tw_week: 'Your week',
   st_follow: 'Your progress', st_r_w: '7 days', st_r_m: '30 days', st_r_y: '12 months',
   st_sum_w: 'affirmations these 7 days', st_sum_m: 'affirmations these 30 days', st_sum_y: 'affirmations in 12 months',
   st_avg: 'On average {n} a day', st_avg_m: 'On average {n} a month', st_tap: 'Tap a bar to see the number',
@@ -6323,6 +6429,8 @@ function defaultState() {
     onboardingDone: false,
     ui: { collapsedPlaylists: {}, playerMode: 'repeat', journalView: 'stats' },
     notes: [],  // Journal : [{ id, title, realityA, realityB, createdAt, updatedAt }]
+    stars: [],     // v1.47.0 : le bocal à étoiles : [{ id, date: 'AAAA-MM-JJ', text, jar, at }]
+    starJars: [],  // v1.47.0 : les bocaux pleins posés sur l'étagère : [{ n, closedAt }]
     settings: {
       affVolume: 1.0,
       musicVolume: 0.3,
@@ -6454,6 +6562,8 @@ function loadState() {
       challenge: challenge,
       ui: Object.assign({ collapsedPlaylists: {}, playerMode: 'repeat', journalView: 'stats' }, p.ui || {}),
       notes: Array.isArray(p.notes) ? p.notes : [],
+      stars: Array.isArray(p.stars) ? p.stars : [],
+      starJars: Array.isArray(p.starJars) ? p.starJars : [],
       onboardingDone: p.onboardingDone || false,
     };
   } catch(e) { return defaultState(); }
@@ -7694,6 +7804,254 @@ setInterval(() => {
   if (cn) { const n = tpCountN(rt.k, rt.s); if (cn.textContent !== fmtN(n)) { cn.textContent = fmtN(n); const cl = document.getElementById('tp-count-l'); if (cl) cl.textContent = t(n === 1 ? 'tp_count1' : 'tp_count'); } }
 }, 1000);
 let tpHolding = false;  // vrai pendant qu'on fait glisser la vitesse
+// ============================================================
+// v1.47.0 : « Mon bocal à étoiles » : ce qui s'est réalisé
+// ============================================================
+const JAR_MAX = 50;
+const JAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#c9a25e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="3" rx="1"/><path d="M8 5.5v1.2C5.8 7.6 5 9 5 11v8a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 19v-8c0-2-.8-3.4-3-4.3V5.5"/><path d="M12 11.2l1.1 2.2 2.4.35-1.75 1.7.42 2.4L12 16.7l-2.17 1.15.42-2.4-1.75-1.7 2.4-.35z" fill="#e2cb9c" stroke="none"/></svg>';
+let jarWhen = null, jarBusy = false, jarStoring = false, jarPressT = null, jarPressDone = false;
+function jarStars() { if (!Array.isArray(state.stars)) state.stars = []; return state.stars; }
+function jarShelf() { if (!Array.isArray(state.starJars)) state.starJars = []; return state.starJars; }
+function jarCur() { return jarShelf().length + 1; }
+function jarCount(n) { return jarStars().filter(x => x.jar === n).length; }
+function starsByDay() { const m = {}; jarStars().forEach(x => { (m[x.date] = m[x.date] || []).push(x); }); return m; }
+function jarDay(k) { return new Date(k + 'T12:00:00').toLocaleDateString(gmLang(), { day: 'numeric', month: 'short' }).replace('.', ''); }
+function jarPos(i) {
+  const row = Math.floor(i / 7), col = i % 7;
+  return [47 + col * 17.5 + (row % 2 ? 8 : 0) + ((i * 37) % 7) - 3, 206 - row * 16 - ((i * 53) % 6)];
+}
+function jarStarSVG(i) {
+  const [x, y] = jarPos(i);
+  return `<text class="jar-st" x="${x.toFixed(1)}" y="${y}" font-size="${14 + (i % 3) * 2}" text-anchor="middle" style="animation-delay:${((i * 0.37) % 3).toFixed(2)}s">⭐</text>`;
+}
+function jarSVG(n) {
+  let st = '';
+  for (let i = 0; i < Math.min(n, JAR_MAX); i++) st += jarStarSVG(i);
+  return `<svg viewBox="0 0 200 228" aria-hidden="true">
+    <defs>
+      <linearGradient id="jarGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+      <linearGradient id="jarLid" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4e6c8"/><stop offset="1" stop-color="#b89a68"/></linearGradient>
+      <clipPath id="jarIn"><path d="M48 56 Q36 64 36 84 L36 194 Q36 214 58 214 L142 214 Q164 214 164 194 L164 84 Q164 64 152 56 Z"/></clipPath>
+    </defs>
+    <rect x="56" y="18" width="88" height="20" rx="7" fill="url(#jarLid)"/>
+    <rect x="52" y="37" width="96" height="9" rx="4" fill="#cdb07c" opacity=".85"/>
+    <g class="jar-ribbon"><path d="M100 26 l-13 -13 M100 26 l13 -13" stroke="#e478a0" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="27" r="6" fill="#e478a0"/></g>
+    <g id="jar-stars" clip-path="url(#jarIn)">${st}</g>
+    <path d="M52 46 L52 54 Q36 64 36 84 L36 194 Q36 214 58 214 L142 214 Q164 214 164 194 L164 84 Q164 64 148 54 L148 46 Z" fill="url(#jarGlass)" stroke="rgba(217,182,121,.7)" stroke-width="2"/>
+    <path d="M47 92 Q45 138 49 182" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>`;
+}
+function jarMiniHTML(j) {
+  const ss = jarStars().filter(x => x.jar === j.n).map(x => x.date).sort();
+  const m = k => new Date(k + 'T12:00:00').toLocaleDateString(gmLang(), { month: 'short' }).replace('.', '');
+  const range = ss.length ? (m(ss[0]) === m(ss[ss.length - 1]) ? m(ss[0]) : m(ss[0]) + ' → ' + m(ss[ss.length - 1])) : '';
+  return `<div class="jar-mini"><svg viewBox="0 0 42 50"><rect x="12" y="2" width="18" height="6" rx="2" fill="#e2cb9c"/><path d="M10 9 Q4 12 4 18 L4 42 Q4 48 10 48 L32 48 Q38 48 38 42 L38 18 Q38 12 32 9 Z" fill="rgba(244,230,200,.35)" stroke="#d9b679" stroke-width="1.5"/><text x="21" y="34" font-size="14" text-anchor="middle">⭐</text><circle cx="21" cy="6" r="3" fill="#e478a0"/></svg><b>n°${j.n}</b>${ss.length} ⭐${range ? '<br>' + escapeHtml(range) : ''}</div>`;
+}
+function jarListHTML() {
+  const all = [...jarStars()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || 0) - (a.at || 0));
+  if (!all.length) return `<p class="jar-empty">${t('jar_empty')}</p>`;
+  let html = '', curM = null, prevD = null, rows = '';
+  const flush = () => { if (curM) html += rows + '</div>'; };
+  const counts = {};
+  all.forEach(x => { const mk = (x.date || '').slice(0, 7); counts[mk] = (counts[mk] || 0) + 1; });
+  all.forEach(x => {
+    const mk = (x.date || '').slice(0, 7);
+    if (mk !== curM) {
+      flush(); rows = ''; curM = mk; prevD = null;
+      const name = new Date(mk + '-15T12:00:00').toLocaleDateString(gmLang(), { month: 'long', year: 'numeric' });
+      html += `<div class="jar-sec-h"><span>${escapeHtml(name.charAt(0).toUpperCase() + name.slice(1))}</span><em>⭐ ${counts[mk]}</em></div><div class="jar-list">`;
+    }
+    rows += `<button type="button" class="jar-it" data-star="${escapeHtml(x.id)}"><small>${x.date === prevD ? '' : escapeHtml(jarDay(x.date))}</small><p>${escapeHtml(x.text)}</p></button>`;
+    prevD = x.date;
+  });
+  flush();
+  return html;
+}
+function openJar() {
+  document.querySelectorAll('.jar-ov').forEach(x => x.remove());
+  const ov = document.createElement('div');
+  ov.className = 'jar-ov';
+  document.body.appendChild(ov);
+  jarWhen = null; jarBusy = false; jarStoring = false;
+  renderJar();
+  ov.addEventListener('click', jarClick);
+  ov.addEventListener('pointerdown', jarDown);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => ov.addEventListener(ev, jarUpEv));
+  ov.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.jar-it')) e.preventDefault(); });
+  ov.addEventListener('change', e => { if (e.target.id === 'jar-dinput') jarWhen = e.target.value || null; });
+  if (jarCount(jarCur()) >= JAR_MAX) setTimeout(jarFull, 400);
+}
+function closeJar() {
+  document.querySelectorAll('.jar-ov, .jar-sheet-bg, .jar-cele, .jar-fall').forEach(x => x.remove());
+  if (currentTab === 'today') renderToday();
+  else if (currentTab === 'stats') renderStats();
+}
+function renderJar() {
+  const ov = document.querySelector('.jar-ov');
+  if (!ov) return;
+  const cur = jarCur(), n = jarCount(cur), full = n >= JAR_MAX;
+  const top = ov.scrollTop;
+  const shelf = jarShelf();
+  ov.innerHTML = `<div class="jar-in">
+    <button type="button" class="jar-back" id="jar-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>${t('jar_back')}</button>
+    <div class="jar-kicker">${t('jar_kicker')}</div>
+    <h1 class="jar-h">${t('jar_title')}</h1>
+    <p class="jar-sub">${t('jar_sub')}</p>
+    <div class="jar-box ${full ? 'full' : ''}" id="jar-box"><div class="jar-glow"></div>${jarSVG(n)}</div>
+    <div class="jar-count"><b id="jar-n">${n}</b><span>${t(n === 1 ? 'jar_count_1' : 'jar_count', { max: JAR_MAX, n: cur })}</span></div>
+    <div class="jar-write">
+      <label for="jar-text">${t('jar_q')}</label>
+      <textarea id="jar-text" maxlength="300" placeholder="${escapeHtml(t('jar_ph'))}"></textarea>
+      <div class="jar-dates" id="jar-dates">
+        <button type="button" class="jar-dchip" id="jar-dchip">📅 ${t('jar_today')}</button>
+        <input type="date" class="jar-dinput" id="jar-dinput" max="${todayKey()}" aria-label="Date">
+      </div>
+      <button type="button" class="jar-addb" id="jar-add" ${full ? 'disabled' : ''}>✨ ${t('jar_add')}</button>
+      ${full ? `<div class="jar-full-msg">${t('jar_full_wait')}</div>` : ''}
+    </div>
+    ${shelf.length ? `<div class="jar-shelf"><div class="jar-sec-h"><span>${t('jar_shelf')}</span></div><div class="jar-shelf-row">${shelf.map(jarMiniHTML).join('')}</div></div>` : ''}
+    ${jarListHTML()}
+  </div>`;
+  ov.scrollTop = top;
+}
+function jarClick(e) {
+  const el = e.target.closest ? e.target : null;
+  if (!el) return;
+  if (el.closest('#jar-back')) { closeJar(); return; }
+  if (el.closest('#jar-dchip')) {
+    const box = document.getElementById('jar-dates'), inp = document.getElementById('jar-dinput');
+    if (!box || !inp) return;
+    inp.value = jarWhen || todayKey();
+    box.classList.add('open');
+    inp.focus();
+    try { inp.showPicker(); } catch (err) {}
+    return;
+  }
+  if (el.closest('#jar-add')) { jarAdd(); return; }
+  const it = el.closest('.jar-it');
+  if (it) { if (jarPressDone) { jarPressDone = false; return; } jarEdit(it.dataset.star); }
+}
+// Laisser le doigt sur une ligne : la même fiche que toucher
+function jarDown(e) {
+  const it = e.target.closest && e.target.closest('.jar-it');
+  if (!it) return;
+  it.classList.add('press');
+  clearTimeout(jarPressT);
+  jarPressT = setTimeout(() => {
+    it.classList.remove('press');
+    jarPressDone = true;
+    try { navigator.vibrate && navigator.vibrate(20); } catch (err) {}
+    jarEdit(it.dataset.star);
+  }, 450);
+}
+function jarUpEv() {
+  clearTimeout(jarPressT);
+  document.querySelectorAll('.jar-it.press').forEach(x => x.classList.remove('press'));
+}
+function jarAdd() {
+  const cur = jarCur();
+  if (jarBusy || jarCount(cur) >= JAR_MAX) return;
+  const ta = document.getElementById('jar-text');
+  const txt = ((ta && ta.value) || '').trim();
+  if (!txt) { toast(t('jar_need')); if (ta) ta.focus(); return; }
+  jarBusy = true;
+  const btn = document.getElementById('jar-add');
+  if (btn) btn.disabled = true;
+  const date = (jarWhen && jarWhen <= todayKey()) ? jarWhen : todayKey();
+  const idx = jarCount(cur);
+  jarStars().push({ id: uid(), date, text: txt.slice(0, 300), jar: cur, at: Date.now() });
+  saveState();
+  // L'étoile s'envole du bouton et tombe dans le bocal
+  const box = document.getElementById('jar-box');
+  if (btn && box) {
+    const b = btn.getBoundingClientRect(), j = box.getBoundingClientRect();
+    const fall = document.createElement('div');
+    fall.className = 'jar-fall'; fall.textContent = '⭐';
+    const x0 = b.left + b.width / 2 - 14, y0 = b.top - 10;
+    fall.style.left = x0 + 'px'; fall.style.top = y0 + 'px';
+    document.body.appendChild(fall);
+    const [sx, sy] = jarPos(idx);
+    const tx = j.left + sx / 200 * j.width - 14, ty = j.top + sy / 228 * j.height - 24;
+    requestAnimationFrame(() => requestAnimationFrame(() => { fall.style.transform = `translate(${tx - x0}px, ${ty - y0}px) rotate(320deg) scale(.6)`; }));
+    setTimeout(() => { fall.remove(); jarAfterAdd(); }, 1000);
+  } else jarAfterAdd();
+}
+function jarAfterAdd() {
+  jarWhen = null;
+  renderJar();
+  jarBusy = false;
+  if (jarCount(jarCur()) >= JAR_MAX) setTimeout(jarFull, 500);
+}
+function jarFull() {
+  if (!document.querySelector('.jar-ov') || document.querySelector('.jar-cele')) return;
+  const box = document.getElementById('jar-box');
+  if (box) box.classList.add('full');
+  setTimeout(() => {
+    if (!document.querySelector('.jar-ov') || document.querySelector('.jar-cele')) return;
+    const c = document.createElement('div');
+    c.className = 'jar-cele';
+    c.innerHTML = `<div class="jar-cele-box"><div class="e">🫙✨</div><h2>${t('jar_full_t')}</h2><p>${t('jar_full_p', { max: JAR_MAX })}</p><button type="button" class="jar-addb" id="jar-store">${t('jar_store')}</button></div>`;
+    document.body.appendChild(c);
+    c.querySelector('#jar-store').addEventListener('click', jarStore);
+  }, 900);
+}
+function jarStore() {
+  if (jarStoring) return;
+  jarStoring = true;
+  document.querySelectorAll('.jar-cele').forEach(x => x.remove());
+  const cur = jarCur();
+  if (jarCount(cur) < JAR_MAX) { jarStoring = false; renderJar(); return; }
+  jarShelf().push({ n: cur, closedAt: Date.now() });
+  saveState();
+  const box = document.getElementById('jar-box');
+  if (box) box.classList.add('away');
+  setTimeout(() => {
+    renderJar();
+    jarStoring = false;
+    const sh = document.querySelector('.jar-shelf');
+    if (sh) sh.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 950);
+}
+function jarEdit(id) {
+  const x = jarStars().find(z => z.id === id);
+  if (!x) return;
+  document.querySelectorAll('.jar-sheet-bg').forEach(z => z.remove());
+  const bg = document.createElement('div');
+  bg.className = 'jar-sheet-bg';
+  bg.innerHTML = `<div class="jar-sheet">
+    <h3>⭐ ${t('jar_edit')}</h3>
+    <textarea id="jar-et" maxlength="300"></textarea>
+    <input type="date" id="jar-ed" max="${todayKey()}" aria-label="Date">
+    <div class="jar-sheet-btns" id="jar-eb"><button type="button" class="jar-delb" id="jar-edel">🗑 ${t('jar_del')}</button><button type="button" class="jar-addb" id="jar-esave">${t('jar_save')}</button></div>
+    <div class="jar-sure" id="jar-sure" hidden>${t('jar_del_q')}<div class="jar-sheet-btns"><button type="button" class="jar-delb" id="jar-eyes">${t('jar_del_yes')}</button><button type="button" class="jar-addb" id="jar-eno">${t('jar_no')}</button></div></div>
+  </div>`;
+  document.body.appendChild(bg);
+  bg.querySelector('#jar-et').value = x.text || '';
+  bg.querySelector('#jar-ed').value = x.date || todayKey();
+  const close = () => bg.remove();
+  bg.addEventListener('click', e => {
+    if (e.target === bg) { close(); return; }
+    const el = e.target.closest ? e.target : null;
+    if (!el) return;
+    if (el.closest('#jar-esave')) {
+      const v = bg.querySelector('#jar-et').value.trim();
+      const d = bg.querySelector('#jar-ed').value;
+      if (v) x.text = v.slice(0, 300);
+      if (d && d <= todayKey()) x.date = d;
+      saveState(); close(); renderJar(); toast(t('jar_saved'));
+    } else if (el.closest('#jar-edel')) {
+      bg.querySelector('#jar-sure').hidden = false;
+      bg.querySelector('#jar-eb').hidden = true;
+    } else if (el.closest('#jar-eno')) {
+      bg.querySelector('#jar-sure').hidden = true;
+      bg.querySelector('#jar-eb').hidden = false;
+    } else if (el.closest('#jar-eyes')) {
+      state.stars = jarStars().filter(z => z.id !== id);
+      saveState(); close(); renderJar(); toast(t('jar_deleted'));
+    }
+  });
+}
+
 function renderToday() {
   const page = document.getElementById('page-today');
   if (!page) return;
@@ -7741,9 +8099,12 @@ function renderToday() {
         <div class="eyebrow">${escapeHtml(dateTxt)}</div>
         <h1 class="h1">${t('rt_title_1')} <span class="dot">${t('rt_title_2')}</span></h1>
       </div>
-      ${cfg ? `<button class="rt-edit-ico" type="button" data-rt-setup aria-label="${escapeHtml(t('rt_edit'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>` : ''}
+      <div class="today-acts"><button class="today-jar" type="button" id="today-jar" aria-label="${escapeHtml(t('jar_title'))}">${JAR_ICON}${jarCount(jarCur()) ? `<i>${jarCount(jarCur())}</i>` : ''}</button>
+      ${cfg ? `<button class="rt-edit-ico" type="button" data-rt-setup aria-label="${escapeHtml(t('rt_edit'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>` : ''}</div>
     </div>
+    ${cfg ? `<div class="rt-wk tw-wk" aria-label="${escapeHtml(t('tw_week'))}">${rtWeekHTML(cfg, todayKey(), rtStreakInfo().jokers).html}</div>` : ''}
     ${body}`;
+  page.querySelector('#today-jar')?.addEventListener('click', openJar);
   page.querySelector('#tp-play')?.addEventListener('click', rtStart);
   page.querySelector('#tp-full')?.addEventListener('click', () => { rtBig = !rtBig; renderToday(); window.scrollTo(0, 0); });
   page.querySelector('#tp-set')?.addEventListener('click', () => { if ((state.ui.playerMode || 'repeat') !== 'repeat') switchPlayerMode('repeat', { skipRender: true }); openPlayerSheet(); });
@@ -9982,17 +10343,21 @@ function stSeries(range) {
   if (range === 'y') {
     const sums = {};
     Object.keys(byDay).forEach(k => { const m = k.slice(0, 7); sums[m] = (sums[m] || 0) + ((byDay[k] || {}).plays || 0); });
+    const stM = {};
+    jarStars().forEach(x => { const m = (x.date || '').slice(0, 7); stM[m] = (stM[m] || 0) + 1; });
     for (let i = 11; i >= 0; i--) {
       const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
       const m = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-      out.push({ lbl: d.toLocaleDateString(lang, { month: 'narrow' }).toUpperCase(), tip: d.toLocaleDateString(lang, { month: 'long', year: 'numeric' }), p: sums[m] || 0, now: i === 0 });
+      out.push({ lbl: d.toLocaleDateString(lang, { month: 'narrow' }).toUpperCase(), tip: d.toLocaleDateString(lang, { month: 'long', year: 'numeric' }), p: sums[m] || 0, now: i === 0, s: stM[m] || 0, st: [] });
     }
   } else {
     const n = range === 'm' ? 30 : 7;
+    const sbd = starsByDay();
     for (let i = n - 1; i >= 0; i--) {
       const d = routineAddDays(today, -i), k = routineDateKey(d);
       const lbl = n === 7 ? d.toLocaleDateString(lang, { weekday: 'narrow' }).toUpperCase() : (i % 7 === 0 ? String(d.getDate()) : '');
-      out.push({ lbl, tip: d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }), p: (byDay[k] || {}).plays || 0, now: i === 0 });
+      const sd = sbd[k] || [];
+      out.push({ lbl, tip: d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }), p: (byDay[k] || {}).plays || 0, now: i === 0, s: sd.length, st: sd.map(x => x.text) });
     }
   }
   return out;
@@ -10007,8 +10372,10 @@ function stChartHTML(range) {
   const bars = ser.map((x, i) => {
     const h = x.p ? Math.max(3, Math.round(x.p / maxP * 100)) : 0;
     const lab = i === bestI && x.p ? `<em>${stShort(x.p)}</em>` : '';
-    return `<button type="button" class="st-cb ${x.now ? 'now' : ''} ${x.p ? '' : 'zero'}" data-st-tip="${escapeHtml(x.tip)} : ${fmtN(x.p)}" aria-label="${escapeHtml(x.tip)} : ${fmtN(x.p)}">
-      <span class="st-cb-col">${lab}<i style="height:${h}%"></i></span><span class="st-cb-l">${x.lbl}</span></button>`;
+    const sTip = x.s ? ' · ' + t(x.s === 1 ? 'st_tip_star' : 'st_tip_stars', { n: x.s }) + (x.st && x.st.length ? ' : ' + x.st.join(' / ') : '') : '';
+    const star = x.s ? `<b class="st-cb-star">⭐${x.s > 1 && range !== 'm' ? x.s : ''}</b>` : '';
+    return `<button type="button" class="st-cb ${x.now ? 'now' : ''} ${x.p ? '' : 'zero'}" data-st-tip="${escapeHtml(x.tip + ' : ' + fmtN(x.p) + sTip)}" aria-label="${escapeHtml(x.tip + ' : ' + fmtN(x.p) + sTip)}">
+      <span class="st-cb-col">${star}${lab}<i style="height:${h}%"></i></span><span class="st-cb-l">${x.lbl}</span></button>`;
   }).join('');
   return `<div class="st-seg" role="tablist">${seg}</div>
     <div class="st-chart-sum"><b>${fmtN(sum)}</b> ${t('st_sum_' + range)}<span>${t(range === 'y' ? 'st_avg_m' : 'st_avg', { n: fmtN(avg) })}</span></div>
@@ -10082,7 +10449,6 @@ function stRoutineHTML() {
       <div class="rt-chip"><b>${wk.nDone}/7</b><span>${t('rt_week_n')}</span></div>
       <button type="button" class="rt-chip rt-joker ${jUsed ? 'used' : ''}" id="rt-joker"><b>🛡️ ${jUsed ? 0 : 1}</b><span>${t('rt_joker')}</span></button>
     </div>
-    <div class="st-card st-rtweek"><div class="st-rtweek-h">${t('st_week_rt')}</div><div class="rt-wk">${wk.html}</div></div>
   </div>`;
 }
 function stRecordsHTML() {
@@ -10154,6 +10520,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (el.closest('#st-recap')) { gmRecapOpen(gmRecapMonday()); return; }
+  if (el.closest('#st-jar')) { openJar(); return; }
   if (el.closest('#rt-joker')) {
     const used = el.closest('#rt-joker').classList.contains('used');
     toast(t(used ? 'rt_joker_used' : 'rt_joker_info'));
@@ -13017,6 +13384,7 @@ function renderStats() {
   }).join('');
   // L'année : la même grille qu'avant, en doré
   const cells = buildHeatmap(s.byDay, 52);
+  const sbdH = starsByDay();
   const maxP = Math.max(1, ...cells.map(c => c.plays || 0));
   const lvl = p => p === null ? 'future' : !p ? 'level-0' : p / maxP < 0.25 ? 'level-1' : p / maxP < 0.5 ? 'level-2' : p / maxP < 0.75 ? 'level-3' : 'level-4';
   const weeks = Math.ceil(cells.length / 7);
@@ -13058,6 +13426,7 @@ function renderStats() {
       <div class="st-sec-h"><span>${t('st_follow')}</span></div>
       <div class="st-chart" id="st-chart">${stChartHTML(['w', 'm', 'y'].includes((state.ui || {}).stRange) ? state.ui.stRange : 'w')}</div>
       ${stMonthChips()}
+      <button type="button" class="st-jar-btn" id="st-jar">⭐ ${t('st_stars_0')}${jarStars().length ? ' · ' + fmtN(jarStars().length) : ''} ›</button>
     </div>
 
     ${stRecordsHTML()}
@@ -13074,7 +13443,7 @@ function renderStats() {
       <div class="st-sec-h"><span>${t(cells.length > 7 * 50 ? 'st_year' : 'st_start')}</span></div>
       <div class="heatmap-wrap st-heat">
         <div class="heatmap ${small ? 'heatmap-small' : ''}" ${small ? '' : `style="aspect-ratio: ${weeks} / 7"`}>
-          ${cells.map(c => `<div class="heatmap-cell ${lvl(c.plays)}"></div>`).join('')}
+          ${cells.map(c => `<div class="heatmap-cell ${lvl(c.plays)}${sbdH[c.date] ? ' star' : ''}"></div>`).join('')}
         </div>
       </div>
     </div>
@@ -13608,6 +13977,8 @@ async function exportData(withAudio) {
     stats: state.stats,
     challenge: state.challenge,  // Challenge en cours (count, target, startedAt, affs sélectionnées...)
     notes: state.notes || [],    // Notes du journal
+    stars: state.stars || [],          // v1.47.0 : le bocal à étoiles
+    starJars: state.starJars || [],
     ui: state.ui || {},          // État UI (mode player, playlists ouvertes...)
     onboardingDone: state.onboardingDone,
     photos,                      // v1.43.0 : les photos des playlists
@@ -13662,6 +14033,8 @@ function importData(e) {
       // Patch partiel du challenge (ex: restaurer le compteur sans toucher aux stats)
       if (data.challenge) state.challenge = Object.assign(state.challenge, data.challenge);
       if (Array.isArray(data.notes)) state.notes = data.notes;
+      if (Array.isArray(data.stars)) state.stars = data.stars;
+      if (Array.isArray(data.starJars)) state.starJars = data.starJars;
       if (data.ui) state.ui = Object.assign(state.ui || {}, data.ui);
       if (typeof data.onboardingDone === 'boolean') state.onboardingDone = data.onboardingDone;
       try { await photosImport(data.photos); } catch(e) {}
