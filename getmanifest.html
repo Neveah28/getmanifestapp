@@ -5198,7 +5198,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.46.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.46.1';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -7272,9 +7272,51 @@ function rtEndSoundPrep(force) {
   if (rtEndAudio || (!force && !rtSoundOn())) return;
   try { rtEndAudio = new Audio('audio/fin-routine.mp3'); rtEndAudio.preload = 'auto'; rtEndAudio.volume = 0.9; rtEndAudio.load(); } catch(e) { rtEndAudio = null; }
 }
+// v1.46.1 : en arrière-plan, Android refuse un nouveau lecteur (« pause requested by the browser »).
+// On joue donc le son par le chemin qui jouait déjà : Web Audio en mode Mix, sinon l'élément aff-audio.
+let rtEndOnAff = false;
+let rtEndBuf = null, rtEndBufCtx = null;
+async function rtEndSoundViaCtx(ctx) {
+  if (!rtEndBuf || rtEndBufCtx !== ctx) {
+    const r = await fetch('audio/fin-routine.mp3');
+    const ab = await r.arrayBuffer();
+    rtEndBuf = await new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej));
+    rtEndBufCtx = ctx;
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = rtEndBuf;
+  const g = ctx.createGain();
+  g.gain.value = 0.9;
+  src.connect(g); g.connect(ctx.destination);
+  src.onended = () => { try { src.disconnect(); g.disconnect(); } catch(e) {} };
+  src.start();
+}
+function rtEndSoundBackground() {
+  if (state.settings.allowMixing && queueBufferCtx && queueBufferCtx.state === 'running') {
+    rtEndSoundViaCtx(queueBufferCtx).then(() => logEvent('rt_sound_bg', { via: 'ctx' }))
+      .catch(e => logEvent('rt_sound_fail', { via: 'ctx', msg: String(e && e.message || e) }));
+    return true;
+  }
+  const a = document.getElementById('aff-audio');
+  if (!a) return false;
+  try {
+    rtEndOnAff = true;
+    a.loop = false;
+    a.src = 'audio/fin-routine.mp3';
+    a.volume = 0.9;
+    a.playbackRate = 1;
+    const off = () => { rtEndOnAff = false; a.removeEventListener('ended', off); };
+    a.addEventListener('ended', off);
+    const pr = a.play();
+    if (pr && pr.then) pr.then(() => logEvent('rt_sound_bg', { via: 'aff' }))
+      .catch(e => { rtEndOnAff = false; logEvent('rt_sound_fail', { via: 'aff', msg: String(e && e.message || e) }); });
+  } catch(e) { rtEndOnAff = false; return false; }
+  return true;
+}
 function rtEndSoundPlay(force) {
   if (!force && !rtSoundOn()) return;
   try {
+    if (document.hidden && rtEndSoundBackground()) return;
     rtEndSoundPrep(force);
     if (!rtEndAudio) return;
     rtEndAudio.currentTime = 0;
@@ -10882,7 +10924,7 @@ function openPlayerSheet() {
             <span class="ps-switch-slider"></span>
           </label>
         </div>
-        <div class="ps-sub">Ta musique continue en parallèle. Perd les contrôles depuis l'écran verrouillé.</div>
+        <div class="ps-sub">Ta musique continue en parallèle. Perd les contrôles depuis l'écran verrouillé. Sur Android, le son peut se couper quand l'écran est éteint.</div>
       </div>
 
       <button class="btn-secondary" id="ps-close" style="margin-top:16px">${t('cancel') === 'Annuler' ? 'Fermer' : 'Close'}</button>
@@ -11154,7 +11196,7 @@ function openChallengeSheet() {
             <span class="ps-switch-slider"></span>
           </label>
         </div>
-        <div class="ps-sub">Ta musique continue en parallèle. Perd les contrôles depuis l'écran verrouillé.</div>
+        <div class="ps-sub">Ta musique continue en parallèle. Perd les contrôles depuis l'écran verrouillé. Sur Android, le son peut se couper quand l'écran est éteint.</div>
       </div>
 
       <div class="ps-section">${t('sheet_section_counter')}</div>
@@ -14296,6 +14338,30 @@ initVoices();
   document.addEventListener('visibilitychange', () => {
     logEvent('visibility', { state: document.visibilityState, playing: playerState.playing, chPlaying: state.challenge.playing, audioPaused: a.paused });
   });
+  // v1.46.1 : en arrière-plan l'app est endormie et ne peut rien noter ; au retour, on compare
+  // le temps passé dehors et le temps que le son a vraiment joué (horloge du mode Mix)
+  let bgHiddenAt = 0, bgCtxAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    const ctx = queueBufferCtx;
+    if (document.hidden) { bgHiddenAt = Date.now(); bgCtxAt = ctx ? ctx.currentTime : 0; return; }
+    if (!bgHiddenAt) return;
+    const hiddenSec = (Date.now() - bgHiddenAt) / 1000;
+    bgHiddenAt = 0;
+    if (!(playerState.playing || state.challenge.playing) || hiddenSec < 5) return;
+    const mix = !!mixSourceNode;
+    const data = { hiddenSec: Math.round(hiddenSec), mix };
+    let cut = false;
+    if (mix && ctx) {
+      const ctxSec = ctx.currentTime - bgCtxAt;
+      data.ctxSec = Math.round(ctxSec);
+      data.ctxState = ctx.state;
+      cut = ctxSec < hiddenSec - 5;
+    } else {
+      data.audioPaused = a.paused;
+      cut = a.paused;
+    }
+    logEvent(cut ? 'bg_sound_CUT' : 'bg_sound_ok', data);
+  });
 })();
 
 // ============================================================
@@ -14351,7 +14417,7 @@ function handleSystemInterruption(reason, which) {
   if (!a) return;
   a.addEventListener('playing', () => {
     setTimeout(() => {
-      if (!playerState.playing && !state.challenge.playing && !a.paused) {
+      if (!playerState.playing && !state.challenge.playing && !a.paused && !rtEndOnAff) {
         try { a.pause(); } catch(e) {}
         logEvent('stray_sound_paused');
       }
