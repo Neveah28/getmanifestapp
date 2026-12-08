@@ -5282,7 +5282,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.47.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.47.1';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -6534,6 +6534,8 @@ function loadState() {
     // v1.22.0 : plus de musique d'ambiance fournie (droits non vérifiés) → coupée partout
     settings.musicMode = 'none';
     settings.chMusicMode = 'none';
+    // v1.47.1 : plus de mode Mix (sur Android il coupait le son des affirmations écran éteint)
+    settings.allowMixing = false;
     // v1.41.0 : une installation d'avant la routine par thèmes : on met tout de suite dans la routine
     // la playlist « pouvoir de manifester » puis celle du self-concept, si on les reconnaît à leur nom
     if (!('rt' in prevSettings)) {
@@ -11282,18 +11284,6 @@ function openPlayerSheet() {
 
       ${state.ui.playerMode === 'sats' ? '' : visionSettingRowHTML('repeat')}
 
-      <div class="ps-row ps-row-last">
-        <div class="ps-head">
-          <span class="ps-icon">🎧</span>
-          <span class="ps-label">Mix avec Spotify / YT Music</span>
-          <label class="ps-switch">
-            <input type="checkbox" id="ps-allow-mixing" ${s.allowMixing ? 'checked' : ''}>
-            <span class="ps-switch-slider"></span>
-          </label>
-        </div>
-        <div class="ps-sub">Ta musique continue en parallèle. Perd les contrôles depuis l'écran verrouillé. Sur Android, le son peut se couper quand l'écran est éteint.</div>
-      </div>
-
       <button class="btn-secondary" id="ps-close" style="margin-top:16px">${t('cancel') === 'Annuler' ? 'Fermer' : 'Close'}</button>
     </div>
   `;
@@ -11552,18 +11542,6 @@ function openChallengeSheet() {
           </label>
         </div>
         <div class="ps-sub">${t('silent_mode_sub')}</div>
-      </div>
-
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">🎧</span>
-          <span class="ps-label">Mix avec Spotify / YT Music</span>
-          <label class="ps-switch">
-            <input type="checkbox" id="cs-allow-mixing" ${s.allowMixing ? 'checked' : ''}>
-            <span class="ps-switch-slider"></span>
-          </label>
-        </div>
-        <div class="ps-sub">Ta musique continue en parallèle. Perd les contrôles depuis l'écran verrouillé. Sur Android, le son peut se couper quand l'écran est éteint.</div>
       </div>
 
       <div class="ps-section">${t('sheet_section_counter')}</div>
@@ -14005,7 +13983,7 @@ function importData(e) {
       if (!await confirmAsync(t('confirm_import'), 'Importer')) return;
       if (data.groups) state.groups = data.groups;
       if (data.affirmations) state.affirmations = data.affirmations;
-      if (data.settings) state.settings = Object.assign(defaultState().settings, data.settings);
+      if (data.settings) { state.settings = Object.assign(defaultState().settings, data.settings); state.settings.allowMixing = false; }
       if (data.stats) state.stats = data.stats;
       // Patch additif des stats (ex: recaler totalPlays sans écraser le reste)
       // Format : { statsPatch: { totalPlays: +N, dayToday: +N, byDay: { "YYYY-MM-DD": +N } } }
