@@ -5282,7 +5282,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.47.1';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.48.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5791,6 +5791,10 @@ Object.assign(TRANSLATIONS.fr, {
   sats_bg_ciel: 'Ciel étoilé',
   sats_bg_sousleau: "Sous l'eau",
   sats_bg_contemplation: 'Contemplation',
+  sats_bg_velours: 'Nuit de velours',
+  sats_bg_cristal: 'Cristal',
+  sats_bg_oceanint: 'Océan intérieur',
+  sats_bg_magie: 'Magie',
   sats_layers: 'Voix multiples',
   sats_layers_sub: 'Ta voix en 3 couches : au milieu, à gauche et à droite, comme des murmures. Encore mieux avec un casque.',
   sats_sub: 'Mode subliminal',
@@ -6016,6 +6020,10 @@ Object.assign(TRANSLATIONS.en, {
   sats_bg_ciel: 'Starry sky',
   sats_bg_sousleau: 'Underwater',
   sats_bg_contemplation: 'Contemplation',
+  sats_bg_velours: 'Velvet night',
+  sats_bg_cristal: 'Crystal',
+  sats_bg_oceanint: 'Inner ocean',
+  sats_bg_magie: 'Magic',
   sats_layers: 'Layered voices',
   sats_layers_sub: 'Your voice in 3 layers: center, left and right, like whispers. Even better with headphones.',
   sats_sub: 'Subliminal mode',
@@ -6437,7 +6445,7 @@ function defaultState() {
       pauseBetween: 3,
       playbackRate: 1.0,
       musicMode: 'none',
-      ambianceId: 'healing',
+      ambianceId: 'lumiere',
       musicPlaylistUrl: '',
       pauseMode: 'silence', // deprecated, kept for backward compat
       selectedGroupId: 'all',
@@ -6462,7 +6470,7 @@ function defaultState() {
       chPlaybackRate: 1.0,
       chPauseBetween: 0,
       chMusicMode: 'none',
-      chAmbianceId: 'healing',
+      chAmbianceId: 'lumiere',
       chSilentMode: false,
       chNightMode: false,
       chNightTimer: 60,
@@ -6503,7 +6511,10 @@ function loadState() {
     // Migration : l'ancien mode 'playlist' n'existe plus → bascule sur 'none'
     if (settings.musicMode === 'playlist') settings.musicMode = 'none';
     // Migration : anciennes ambiances supprimées → healing par défaut
-    if (!['healing', 'clouds'].includes(settings.ambianceId)) settings.ambianceId = 'healing';
+    // (liste écrite en dur : AMBIANCES est défini plus bas dans le fichier, pas encore prêt ici)
+    const ambIds = ['lumiere', 'lumiere2', 'matin', 'confiance', 'magie'];
+    if (!ambIds.includes(settings.ambianceId)) settings.ambianceId = 'lumiere';
+    if (!ambIds.includes(settings.chAmbianceId)) settings.chAmbianceId = 'lumiere';
     // Migration v1.6.1 : si pas de params ch* sauvegardés, copie les params Player → Challenge
     // pour que la première ouverture après maj garde le même feel
     const prevSettings = p.settings || {};
@@ -6531,9 +6542,13 @@ function loadState() {
       if (settings.satsBgId === 'rain') settings.satsBgId = 'ocean';
       settings.satsOceanV1 = true;
     }
-    // v1.22.0 : plus de musique d'ambiance fournie (droits non vérifiés) → coupée partout
-    settings.musicMode = 'none';
-    settings.chMusicMode = 'none';
+    // v1.22.0 : plus de musique d'ambiance fournie (droits non vérifiés) → coupée partout.
+    // v1.48.0 : les musiques reviennent (celles de Perrine) ; on part de « Aucune » une seule fois, puis le choix est gardé.
+    if (!prevSettings.musique148) {
+      settings.musicMode = 'none';
+      settings.chMusicMode = 'none';
+      settings.musique148 = true;
+    }
     // v1.47.1 : plus de mode Mix (sur Android il coupait le son des affirmations écran éteint)
     settings.allowMixing = false;
     // v1.41.0 : une installation d'avant la routine par thèmes : on met tout de suite dans la routine
@@ -9485,10 +9500,15 @@ let musicNodes = [];
 let musicMasterGain = null;
 let musicLFOs = [];
 
+// v1.48.0 : les musiques de Perrine, faites avec ElevenLabs (boucles d'environ 1 min 45)
 const AMBIANCES = {
-  healing: { name: '🌸 Healing Touch', color: '#f0a0a8', file: 'audio/healing-touch.mp3' },
-  clouds: { name: '☁️ From the Clouds', color: '#d4e5f0', file: 'audio/from-the-clouds.mp3' },
+  lumiere: { name: '☀️ Lumière douce', color: '#f4e6c8', file: 'audio/amb-lumiere-douce.mp3' },
+  lumiere2: { name: "✨ Lumière d'or", color: '#e2cb9c', file: 'audio/amb-lumiere-douce-2.mp3' },
+  matin: { name: '🌸 Matin rose', color: '#f0a8b0', file: 'audio/amb-matin-rose.mp3' },
+  confiance: { name: '🌟 Confiance', color: '#e3a593', file: 'audio/amb-confiance.mp3' },
+  magie: { name: '🪄 Magie', color: '#d9b8f0', file: 'audio/amb-magie.mp3' },
 };
+const AMBIANCE_DEFAUT = 'lumiere';
 
 // Audio element pour les ambiances fichier (healing, clouds...)
 let musicFileAudio = null;
@@ -9537,14 +9557,14 @@ function startMusic(ctx = 'player') {
   if (ctx === 'player' && state.ui.playerMode === 'sats') { satsSessionStart(); return; }
   const c = cfgFor(ctx);
   if (c.musicMode === 'none') return;
-  startAmbiance(c.ambianceId || 'healing', c.musicVolume);
+  startAmbiance(c.ambianceId || AMBIANCE_DEFAUT, c.musicVolume);
 }
 
 function stopMusic() { stopAmbiance(); satsSessionStop(); }
 
 function startAmbiance(id, musicVol) {
   stopAmbiance();
-  const amb = AMBIANCES[id] || AMBIANCES.healing;
+  const amb = AMBIANCES[id] || AMBIANCES[AMBIANCE_DEFAUT];
   if (!amb || !amb.file) return;
   try {
     musicFileAudio = new Audio(amb.file);
@@ -9576,6 +9596,11 @@ const SATS_SOUNDS = [
   { id: 'ciel', icon: '✨', key: 'sats_bg_ciel', file: 'audio/ciel-etoile.wav', gain: 1, color: '#f1d9a0' },
   { id: 'sousleau', icon: '🫧', key: 'sats_bg_sousleau', file: 'audio/sous-l-eau.wav', gain: 1, color: '#8fd3e8' },
   { id: 'contemplation', icon: '🕯️', key: 'sats_bg_contemplation', file: 'audio/contemplation.mp3', gain: 2.6, color: '#f0a8b0' },
+  // v1.48.0 : les musiques de nuit de Perrine (ElevenLabs)
+  { id: 'velours', icon: '🌌', key: 'sats_bg_velours', file: 'audio/amb-nuit-de-velours.mp3', gain: 2, color: '#b9a6e0' },
+  { id: 'cristal', icon: '💎', key: 'sats_bg_cristal', file: 'audio/amb-cristal.mp3', gain: 2, color: '#cfe3f5' },
+  { id: 'oceanint', icon: '🐚', key: 'sats_bg_oceanint', file: 'audio/amb-ocean-interieur.mp3', gain: 2, color: '#8fc9d8' },
+  { id: 'magie', icon: '🪄', key: 'sats_bg_magie', file: 'audio/amb-magie.mp3', gain: 1.4, color: '#d9b8f0' },
 ];
 
 // --- Sons fabriqués (aucun fichier, aucun droit) ---
@@ -11220,7 +11245,7 @@ function openPlayerSheet() {
         <input type="range" id="ps-aff-vol" min="0" max="1" step="0.05" value="${pget('affVolume')}" />
       </div>
 
-      <div class="ps-row" style="display:none">
+      <div class="ps-row" ${state.ui.playerMode === 'sats' ? 'hidden' : ''}>
         <div class="ps-head">
           <span class="ps-icon">🎵</span>
           <span class="ps-label">${t('music_volume')}</span>
@@ -11249,7 +11274,7 @@ function openPlayerSheet() {
 
       <!-- v1.35.0 : la durée de séance est sous « Écoute libre », dans Repeat -->
 
-      <div class="ps-row" style="display:none">
+      <div class="ps-row" ${state.ui.playerMode === 'sats' ? 'hidden' : ''}>
         <div class="ps-head">
           <span class="ps-icon">🎧</span>
           <span class="ps-label">${t('ambiance')}</span>
@@ -11484,7 +11509,7 @@ function openChallengeSheet() {
         <input type="range" id="cs-aff-vol" min="0" max="1" step="0.05" value="${s.chAffVolume}" />
       </div>
 
-      <div class="ps-row" style="display:none">
+      <div class="ps-row">
         <div class="ps-head">
           <span class="ps-icon">🎵</span>
           <span class="ps-label">${t('music_volume')}</span>
@@ -11511,7 +11536,7 @@ function openChallengeSheet() {
         <input type="range" id="cs-pause" min="0" max="15" step="1" value="${s.chPauseBetween}" />
       </div>
 
-      <div class="ps-row" style="display:none">
+      <div class="ps-row">
         <div class="ps-head">
           <span class="ps-icon">🎧</span>
           <span class="ps-label">${t('ambiance')}</span>

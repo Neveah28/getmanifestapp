@@ -17,3 +17,20 @@ Pluie, Océan, Bruit doux et Ondes lentes ne sont pas des fichiers : l'app les f
 `healing-touch.mp3` et `from-the-clouds.mp3` : droits non vérifiés, coupés dans l'app depuis la v1.22.0. Ils ne sont pas proposés dans le SATS.
 
 `fin-routine.mp3` : son de fin de séance de la routine (v1.45.0), fait par Perrine avec ElevenLabs (Sound Effects) le 02/12/2026.
+
+# Musiques de Perrine (ElevenLabs Music), v1.48.0
+
+Faites par Perrine avec son abonnement ElevenLabs (Music), le 16/12/2026. Assemblées sur le PC (morceaux de 30 s enchaînés en fondu, boucle, mono 64 kb/s, même volume) avec `audio/nouvelles/assembler.py`.
+
+| Fichier | Nom dans l'app | Où |
+|---|---|---|
+| `amb-lumiere-douce.mp3` | Lumière douce | Repeat, routine, Challenge |
+| `amb-lumiere-douce-2.mp3` | Lumière d'or | Repeat, routine, Challenge |
+| `amb-matin-rose.mp3` | Matin rose | Repeat, routine, Challenge |
+| `amb-confiance.mp3` | Confiance | Repeat, routine, Challenge |
+| `amb-magie.mp3` | Magie | Repeat, routine, Challenge et SATS |
+| `amb-nuit-de-velours.mp3` | Nuit de velours | SATS |
+| `amb-cristal.mp3` | Cristal | SATS |
+| `amb-ocean-interieur.mp3` | Océan intérieur | SATS |
+
+À vérifier par Perrine : les conditions de son offre ElevenLabs pour l'usage commercial (vente de l'app).
