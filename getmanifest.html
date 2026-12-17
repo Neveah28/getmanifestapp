@@ -5307,11 +5307,14 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.53.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.54.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.54.0', d: '2026-12-17', fr: [
+      ['n', "Ambiance, dans les réglages : « Aucune » et toutes les musiques sont sur un seul écran. Un toucher suffit pour choisir."]],
+    en: [['n', "Ambiance, in the settings: « None » and all the music are on one screen. One tap is enough to choose."]] },
   { v: '1.53.0', d: '2026-12-17', fr: [
       ['c', "Repeat ne rame plus avec une affirmation très courte : l'animation autour du rond reste fluide."]],
     en: [['c', "Repeat no longer lags with a very short affirmation: the animation around the circle stays smooth."]] },
@@ -9688,6 +9691,27 @@ function cfgFor(ctx) {
   };
 }
 
+// v1.54.0 : une seule grille pour l'ambiance : « Aucune » puis toutes les musiques
+function ambianceGridHTML(mode, ambId) {
+  const on = id => (id === 'none' ? mode !== 'drone' : (mode === 'drone' && ambId === id)) ? 'active' : '';
+  return `<div class="ambiance-grid" style="margin-top: 8px">
+    <button class="ambiance-btn ${on('none')}" data-amb-pick="none" style="--amb-color: #8f7680">🔇 ${t('none')}</button>
+    ${Object.entries(AMBIANCES).map(([id, amb]) => `<button class="ambiance-btn ${on(id)}" data-amb-pick="${id}" style="--amb-color: ${amb.color}">${amb.name}</button>`).join('')}
+  </div>`;
+}
+function bindAmbianceGrid(root, keys, restart) {
+  root.querySelectorAll('[data-amb-pick]').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.ambPick;
+      if (id === 'none') state.settings[keys.mode] = 'none';
+      else { state.settings[keys.mode] = 'drone'; state.settings[keys.amb] = id; }
+      saveState();
+      root.querySelectorAll('[data-amb-pick]').forEach(x => x.classList.toggle('active', x === b));
+      restart();
+    });
+  });
+}
+
 function startMusic(ctx = 'player') {
   activeAudioCtx = ctx;
   if (ctx === 'player' && state.ui.playerMode === 'sats') { satsSessionStart(); return; }
@@ -11456,20 +11480,7 @@ function openPlayerSheet() {
           <span class="ps-icon">🎧</span>
           <span class="ps-label">${t('ambiance')}</span>
         </div>
-        <div class="music-mode-row two">
-          <button class="music-mode-btn ${s.musicMode==='none'?'active':''}" data-ps-music-mode="none">${t('none')}</button>
-          <button class="music-mode-btn ${s.musicMode==='drone'?'active':''}" data-ps-music-mode="drone">${t('ambiance')}</button>
-        </div>
-
-        ${s.musicMode === 'drone' ? `
-          <div class="ambiance-grid" style="margin-top: 10px">
-            ${Object.entries(AMBIANCES).map(([id, amb]) => `
-              <button class="ambiance-btn ${s.ambianceId===id?'active':''}" data-ambiance="${id}" style="--amb-color: ${amb.color}">
-                ${amb.name}
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
+        ${ambianceGridHTML(s.musicMode, s.ambianceId)}
       </div>
 
       <div class="ps-row">
@@ -11570,6 +11581,7 @@ function openPlayerSheet() {
   }
   bindMusicModeButtons();
   bindAmbianceButtons();
+  bindAmbianceGrid(overlay, { mode: 'musicMode', amb: 'ambianceId' }, restartMusicIfActive);  // v1.54.0
 
   // Silent mode toggle (PLAYER uniquement — le Challenge a son propre toggle)
   document.getElementById('ps-silent-mode')?.addEventListener('change', (e) => {
@@ -11718,20 +11730,7 @@ function openChallengeSheet() {
           <span class="ps-icon">🎧</span>
           <span class="ps-label">${t('ambiance')}</span>
         </div>
-        <div class="music-mode-row two">
-          <button class="music-mode-btn ${s.chMusicMode==='none'?'active':''}" data-cs-music-mode="none">${t('none')}</button>
-          <button class="music-mode-btn ${s.chMusicMode==='drone'?'active':''}" data-cs-music-mode="drone">${t('ambiance')}</button>
-        </div>
-
-        ${s.chMusicMode === 'drone' ? `
-          <div class="ambiance-grid" style="margin-top: 10px">
-            ${Object.entries(AMBIANCES).map(([id, amb]) => `
-              <button class="ambiance-btn ${s.chAmbianceId===id?'active':''}" data-cs-ambiance="${id}" style="--amb-color: ${amb.color}">
-                ${amb.name}
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
+        ${ambianceGridHTML(s.chMusicMode, s.chAmbianceId)}
       </div>
 
       <div class="ps-row">
@@ -11861,6 +11860,7 @@ function openChallengeSheet() {
     });
   });
 
+  bindAmbianceGrid(overlay, { mode: 'chMusicMode', amb: 'chAmbianceId' }, restartChallengeMusicIfActive);  // v1.54.0
   overlay.querySelectorAll('[data-cs-ambiance]').forEach(b => {
     b.addEventListener('click', () => {
       state.settings.chAmbianceId = b.dataset.csAmbiance;
