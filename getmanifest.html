@@ -2181,6 +2181,23 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 }
 .update-dismiss:active { opacity: 0.6; }
 
+.app-version-notes { color: var(--accent); font-weight: 700; }
+/* v1.50.0 : Nouveautés */
+.notes-modal { max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
+.notes-sub { text-align: center; margin: -8px 0 12px; }
+.notes-list { overflow-y: auto; flex: 1; margin: 0 -4px; padding: 0 4px; }
+.notes-ver { padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--line); }
+.notes-ver.current { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.notes-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.notes-head b { color: var(--text-strong); font-size: 15px; }
+.notes-head span { color: var(--text-dim); font-size: 12px; }
+.notes-head em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 800; color: var(--accent); }
+.notes-ver ul { margin: 0; padding: 0; list-style: none; }
+.notes-ver li { font-size: 13.5px; line-height: 1.45; color: var(--text); margin: 6px 0 0; }
+.notes-tag { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; letter-spacing: .3px; vertical-align: 1px; }
+.notes-tag.new { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+.notes-tag.fix { background: color-mix(in srgb, #4cb884 22%, transparent); color: #4cb884; }
+.notes-modal .btn-primary { margin-top: 12px; flex-shrink: 0; }
 .app-version-footer {
   text-align: center;
   margin-top: 8px;
@@ -5282,7 +5299,61 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.49.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.50.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+
+// v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
+// n = nouveauté, c = correction. À compléter à chaque nouvelle version.
+const NOTES_VERSIONS = [
+  { v: '1.50.0', d: '2026-12-17', fr: [
+      ['n', "Touche le numéro de version, en bas du profil : tu vois les nouveautés et les corrections de chaque mise à jour."]],
+    en: [['n', "Tap the version number at the bottom of your profile to see what's new and what's fixed in each update."]] },
+  { v: '1.49.0', d: '2026-12-17', fr: [
+      ['n', "Dupliquer une playlist : dans Affs, ouvre la playlist, touche ⚙ puis « Dupliquer la playlist ». Tes affirmations, ta voix et tes photos sont copiées."]],
+    en: [['n', "Duplicate a playlist: in Affs, open it, tap ⚙ then « Duplicate playlist ». Your affirmations, your voice and your photos are copied."]] },
+  { v: '1.48.0', d: '2026-12-16', fr: [
+      ['n', "De nouvelles musiques pour tes séances : Lumière douce, Lumière d'or, Matin rose, Confiance et Magie. Choisis-les dans les réglages de Repeat ou du Challenge, ligne « Ambiance »."],
+      ['n', "Pour t'endormir, dans SATS : Nuit de velours, Cristal, Océan intérieur et Magie."]],
+    en: [['n', "New music for your sessions: Lumière douce, Lumière d'or, Matin rose, Confiance and Magie. Pick one in the Repeat or Challenge settings, « Ambiance » row."],
+      ['n', "To fall asleep, in SATS: Velvet night, Crystal, Inner ocean and Magic."]] },
+  { v: '1.47.1', d: '2026-12-08', fr: [
+      ['n', "Mon bocal à étoiles : note tout ce qui se réalise, même tout petit. Il est en haut d'Aujourd'hui."],
+      ['n', "Ta semaine de routine s'affiche en haut d'Aujourd'hui."],
+      ['c', "Sur Android, le son ne se coupe plus quand l'écran s'éteint (le mode « Mix » a été retiré)."],
+      ['c', "Le son de fin de séance joue aussi quand l'app est en arrière-plan."]],
+    en: [['n', "My star jar: write down everything that comes true, even tiny things. It's at the top of Today."],
+      ['n', "Your routine week shows at the top of Today."],
+      ['c', "On Android, the sound no longer stops when the screen turns off (the « Mix » mode was removed)."],
+      ['c', "The end-of-session sound also plays when the app is in the background."]] },
+  { v: '1.46.0', d: '2026-12-03', fr: [
+      ['n', "Ton challenge en grand dans Aujourd'hui, avec ce qu'il reste et la date de fin prévue."],
+      ['n', "Le crayon à côté de « Ma routine » pour la modifier en un geste."],
+      ['n', "La routine est séparée de Repeat : choisir un autre mode la met en pause et son temps est gardé."]],
+    en: [['n', "Your challenge in big in Today, with what's left and the expected end date."],
+      ['n', "The pencil next to « My routine » to change it in one tap."],
+      ['n', "The routine is separate from Repeat: picking another mode pauses it and keeps its time."]] },
+  { v: '1.45.0', d: '2026-12-02', fr: [
+      ['n', "Un son magique à la fin de chaque séance de ta routine (tu peux l'enlever dans « Ma routine »)."],
+      ['n', "Les photos de tes playlists apparaissent dans Aujourd'hui."]],
+    en: [['n', "A magical sound at the end of each routine session (you can turn it off in « My routine »)."],
+      ['n', "Your playlist photos show up in Today."]] },
+  { v: '1.44.0', d: '2026-12-01', fr: [
+      ['n', "Le lecteur de ta routine est directement dans Aujourd'hui."],
+      ['c', "« Mettre à jour » remplace bien l'ancienne version de l'app."],
+      ['c', "L'anneau de la routine se remplit correctement."]],
+    en: [['n', "Your routine player is right in Today."],
+      ['c', "« Update » now properly replaces the old version of the app."],
+      ['c', "The routine ring fills up correctly."]] },
+  { v: '1.43.0', d: '2026-12-01', fr: [
+      ['n', "Ton parcours, dans Stats : ta courbe, tes records, le défi du mois, ton joker et le bilan de ta semaine."],
+      ['n', "La sauvegarde (Export complet) emporte aussi les photos de tes playlists."]],
+    en: [['n', "Your journey, in Stats: your curve, your records, the challenge of the month, your joker and your weekly review."],
+      ['n', "The full export now also saves your playlist photos."]] },
+  { v: '1.41.0', d: '2026-11-30', fr: [
+      ['n', "Le nouvel onglet Aujourd'hui : ta routine Matin, Midi et Soir, avec tes thèmes qui s'enchaînent tout seuls."],
+      ['n', "« Player » devient « Écouter » et ton profil passe dans le rond en haut à droite."]],
+    en: [['n', "The new Today tab: your Morning, Noon and Evening routine, with your themes playing one after another."],
+      ['n', "« Player » becomes « Listen » and your profile moves to the round button at the top right."]] },
+];
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5371,6 +5442,13 @@ const TRANSLATIONS = {
     // Modals - group
     new_group: 'Nouvelle',
     edit_group: 'Modifier',
+    notes_title: 'Nouveautés',
+    notes_sub: 'Ce qui a changé à chaque mise à jour.',
+    notes_new: 'Nouveau',
+    notes_fix: 'Corrigé',
+    notes_current: 'ta version',
+    notes_link: 'Nouveautés ›',
+    notes_ok: 'Fermer',
     group_duplicate: '⧉ Dupliquer la playlist',
     group_copy_suffix: ' (copie)',
     toast_group_duplicated: 'Playlist dupliquée ✨',
@@ -5550,6 +5628,13 @@ const TRANSLATIONS = {
     cancel: 'Cancel',
     new_group: 'New',
     edit_group: 'Edit',
+    notes_title: "What's new",
+    notes_sub: 'What changed in each update.',
+    notes_new: 'New',
+    notes_fix: 'Fixed',
+    notes_current: 'your version',
+    notes_link: "What's new ›",
+    notes_ok: 'Close',
     group_duplicate: '⧉ Duplicate playlist',
     group_copy_suffix: ' (copy)',
     toast_group_duplicated: 'Playlist duplicated ✨',
@@ -13735,6 +13820,35 @@ function openEditGroupModal(id) {
   if (g) openGroupModal(g);
 }
 
+// v1.50.0 : la fenêtre « Nouveautés »
+function openReleaseNotes() {
+  document.getElementById('notes-sheet')?.remove();
+  const en = state.settings.language === 'en';
+  const lang = en ? 'en-GB' : 'fr-FR';
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay active';
+  overlay.id = 'notes-sheet';
+  overlay.innerHTML = `
+    <div class="modal notes-modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title">${t('notes_title')}</div>
+      <p class="sublabel notes-sub">${t('notes_sub')}</p>
+      <div class="notes-list">
+        ${NOTES_VERSIONS.map(n => {
+          const date = new Date(n.d + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+          return `<div class="notes-ver ${n.v === APP_VERSION ? 'current' : ''}">
+            <div class="notes-head"><b>v${n.v}</b><span>${date}</span>${n.v === APP_VERSION ? `<em>${t('notes_current')}</em>` : ''}</div>
+            <ul>${(en ? n.en : n.fr).map(([k, txt]) => `<li><span class="notes-tag ${k === 'c' ? 'fix' : 'new'}">${t(k === 'c' ? 'notes_fix' : 'notes_new')}</span>${escapeHtml(txt)}</li>`).join('')}</ul>
+          </div>`;
+        }).join('')}
+      </div>
+      <button class="btn-primary" id="notes-ok" type="button">${t('notes_ok')}</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector('#notes-ok').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+}
+
 // v1.49.0 : copie d'une playlist : ses affirmations (avec la voix et les répétitions) et ses photos.
 // Les photos sont copiées pour de vrai : supprimer l'une des deux playlists ne touche pas l'autre.
 async function duplicateGroup(groupId) {
@@ -13920,7 +14034,7 @@ function renderSettings() {
     </div>
 
     <div class="app-version-footer" id="app-version-footer">
-      GetManifest ✦ v${APP_VERSION}
+      GetManifest ✦ v${APP_VERSION} · <span class="app-version-notes">${t('notes_link')}</span>
     </div>
   `;
 
@@ -13941,7 +14055,8 @@ function renderSettings() {
     versionTapCount++;
     if (versionTapTimer) clearTimeout(versionTapTimer);
     if (versionTapCount >= 5) { versionTapCount = 0; openDebugLog(); return; }
-    versionTapTimer = setTimeout(() => { versionTapCount = 0; }, 1500);
+    // v1.50.0 : un seul toucher ouvre les nouveautés (on attend un peu, au cas où d'autres touchers suivent)
+    versionTapTimer = setTimeout(() => { const n = versionTapCount; versionTapCount = 0; if (n === 1) openReleaseNotes(); }, 450);
   });
 
   // v1.30.0 : Ma routine (v1.35.0 : fonction commune avec la fenêtre de Repeat)
