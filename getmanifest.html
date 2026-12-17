@@ -5282,7 +5282,7 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.48.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.49.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
@@ -5371,6 +5371,9 @@ const TRANSLATIONS = {
     // Modals - group
     new_group: 'Nouvelle',
     edit_group: 'Modifier',
+    group_duplicate: '⧉ Dupliquer la playlist',
+    group_copy_suffix: ' (copie)',
+    toast_group_duplicated: 'Playlist dupliquée ✨',
     word_group: 'playlist',
     group_name: 'Nom de la playlist',
     group_placeholder: 'Argent, SP, Confiance...',
@@ -5547,6 +5550,9 @@ const TRANSLATIONS = {
     cancel: 'Cancel',
     new_group: 'New',
     edit_group: 'Edit',
+    group_duplicate: '⧉ Duplicate playlist',
+    group_copy_suffix: ' (copy)',
+    toast_group_duplicated: 'Playlist duplicated ✨',
     word_group: 'playlist',
     group_name: 'Playlist name',
     group_placeholder: 'Money, SP, Confidence...',
@@ -10029,7 +10035,7 @@ function gmCtx() {
   const byDay = s.byDay || {};
   const days = Object.keys(byDay).filter(k => (byDay[k] || {}).plays > 0).sort();
   const c = { total: s.totalPlays || 0, best: Math.max(stBestStreak(byDay), s.streak || 0), ch: (s.completedChallenges || []).length,
-    recs: state.affirmations.filter(a => a.recording).length, f: s.gmFlags || {}, sat: false, sun: false, maxDaySec: 0, since: 0, rtFull: 0, perfWeek: false, perfMonth: false };
+    recs: state.affirmations.filter(a => a.recording && !a.copieDe).length, f: s.gmFlags || {}, sat: false, sun: false, maxDaySec: 0, since: 0, rtFull: 0, perfWeek: false, perfMonth: false };
   days.forEach(k => {
     const wd = new Date(k + 'T12:00:00').getDay();
     if (wd === 6) c.sat = true; if (wd === 0) c.sun = true;
@@ -13675,6 +13681,7 @@ function openAffModal(existing, defaultGroupId) {
     if (!title) { toast(t('toast_give_title')); return; }
     aff.title = title;
     aff.groupId = groupId;
+    if (aff.copieDe && currentRecording !== aff.recording) delete aff.copieDe;  // v1.49.0 : réenregistrée, elle compte comme la sienne
     aff.recording = currentRecording;
     aff.duration = currentDuration;
     aff.repeatCount = selectedRepeatCount;
@@ -13728,6 +13735,32 @@ function openEditGroupModal(id) {
   if (g) openGroupModal(g);
 }
 
+// v1.49.0 : copie d'une playlist : ses affirmations (avec la voix et les répétitions) et ses photos.
+// Les photos sont copiées pour de vrai : supprimer l'une des deux playlists ne touche pas l'autre.
+async function duplicateGroup(groupId) {
+  const src = state.groups.find(x => x.id === groupId);
+  if (!src) return null;
+  const copy = { id: uid(), name: (src.name || '') + t('group_copy_suffix') };
+  const photos = [];
+  for (const pid of groupPhotoIds(src)) {
+    try {
+      const blob = await (await fetch(photoUrls.get(pid))).blob();
+      const nid = 'ph_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      await photoTx('readwrite', st => { st.put(blob, nid); });
+      photoUrls.set(nid, URL.createObjectURL(blob));
+      photos.push(nid);
+    } catch(e) { logEvent('photo_dup_fail', { msg: String(e && e.message || e) }); }
+  }
+  if (photos.length) copy.photos = photos;
+  const pos = state.groups.findIndex(x => x.id === groupId);
+  state.groups.splice(pos + 1, 0, copy);
+  const affs = state.affirmations.filter(a => a.groupId === groupId)
+    .map(a => Object.assign({}, a, { id: uid(), groupId: copy.id, copieDe: a.copieDe || a.id }));
+  state.affirmations.push(...affs);
+  saveState();
+  return copy.id;
+}
+
 function openGroupModal(existing) {
   const isEdit = !!existing;
   const g = existing || { id: uid(), name: '' };
@@ -13746,6 +13779,7 @@ function openGroupModal(existing) {
       ${isEdit && affCount > 0 ? `<p class="sublabel" style="margin-top:8px">${t('contains')} ${affCount} ${wordAff}</p>` : ''}
 
       <button class="btn-primary" id="g-save">${isEdit ? t('save') : t('create')}</button>
+      ${isEdit ? `<button class="btn-secondary" id="g-dup">${t('group_duplicate')}</button>` : ''}
       ${isEdit ? `<button class="btn-secondary danger" id="g-delete">${t('delete')}</button>` : ''}
       <button class="btn-secondary" id="g-cancel">${t('cancel')}</button>
     </div>
@@ -13763,6 +13797,19 @@ function openGroupModal(existing) {
   });
 
   if (isEdit) {
+    // v1.49.0 : dupliquer la playlist, puis ouvrir la copie
+    document.getElementById('g-dup').addEventListener('click', async () => {
+      const btn = document.getElementById('g-dup');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      const id = await duplicateGroup(g.id);
+      overlay.remove();
+      if (id) {
+        if (currentTab === 'list') listOpenGroupId = id;
+        toast(t('toast_group_duplicated'));
+      }
+      render();
+    });
     document.getElementById('g-delete').addEventListener('click', async () => {
       if (affCount > 0) {
         if (!await confirmAsync(t('confirm_delete_group_with', { n: affCount, w: wordAff }), t('delete') || 'Supprimer')) return;
