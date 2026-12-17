@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="nuit-dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -5341,11 +5341,14 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.57.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.58.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.58.0', d: '2026-12-17', fr: [
+      ['c', "L'app s'ouvre directement en « Nuit rose & or », sans flash rose clair au démarrage. Le thème que tu as choisi reste le tien."]],
+    en: [['c', "The app opens straight in « Nuit rose & or », with no light pink flash at startup. The theme you picked stays yours."]] },
   { v: '1.57.0', d: '2026-12-17', fr: [
       ['n', "Réglages des séances plus courts (Repeat, SATS, Challenge) : le volume de ta voix en premier, puis les musiques avec leur volume juste dessous. Les explications sont derrière un petit « ? »."],
       ['c', "Photos à l'écoute : « Chaque aff. », 8 s, 15 s et 30 s sont sur la même ligne, sous « Nouvelle photo »."]],
