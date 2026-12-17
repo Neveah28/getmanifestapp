@@ -2183,6 +2183,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 
 .app-version-notes { color: var(--accent); font-weight: 700; }
 /* v1.50.0 : Nouveautés */
+.pl-aff { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: background .2s, transform .2s; }
+.pl-aff.pl-pressing { background: color-mix(in srgb, var(--danger, #e06070) 14%, transparent); transform: scale(0.985); }
 .notes-modal { max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
 .notes-sub { text-align: center; margin: -8px 0 12px; }
 .notes-list { overflow-y: auto; flex: 1; margin: 0 -4px; padding: 0 4px; }
@@ -5299,11 +5301,14 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.50.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.51.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.51.0', d: '2026-12-17', fr: [
+      ['n', "Dans une playlist, laisse ton doigt appuyé sur une affirmation pour la supprimer (l'app te demande de confirmer)."]],
+    en: [['n', "In a playlist, press and hold an affirmation to delete it (the app asks you to confirm)."]] },
   { v: '1.50.0', d: '2026-12-17', fr: [
       ['n', "Touche le numéro de version, en bas du profil : tu vois les nouveautés et les corrections de chaque mise à jour."]],
     en: [['n', "Tap the version number at the bottom of your profile to see what's new and what's fixed in each update."]] },
@@ -5450,6 +5455,7 @@ const TRANSLATIONS = {
     notes_link: 'Nouveautés ›',
     notes_ok: 'Fermer',
     group_duplicate: '⧉ Dupliquer la playlist',
+    confirm_delete_aff_named: 'Supprimer l’affirmation «&nbsp;{t}&nbsp;» ? Sa voix enregistrée sera effacée.',
     group_copy_suffix: ' (copie)',
     toast_group_duplicated: 'Playlist dupliquée ✨',
     word_group: 'playlist',
@@ -5636,6 +5642,7 @@ const TRANSLATIONS = {
     notes_link: "What's new ›",
     notes_ok: 'Close',
     group_duplicate: '⧉ Duplicate playlist',
+    confirm_delete_aff_named: 'Delete the affirmation “{t}”? Its recorded voice will be erased.',
     group_copy_suffix: ' (copy)',
     toast_group_duplicated: 'Playlist duplicated ✨',
     word_group: 'playlist',
@@ -10980,7 +10987,35 @@ function renderList() {
     const aff = state.affirmations.find(a => a.id === b.dataset.affPlay);
     if (aff && aff.recording) previewAff(aff);
   }));
-  document.querySelectorAll('[data-aff-edit]').forEach(b => b.addEventListener('click', () => openEditAffModal(b.dataset.affEdit)));
+  document.querySelectorAll('[data-aff-edit]').forEach(b => {
+    // v1.51.0 : appui long (0,6 s) = supprimer l'affirmation, après confirmation ; un toucher simple l'ouvre toujours
+    let timer = null, long = false, x0 = 0, y0 = 0;
+    const stop = () => { if (timer) { clearTimeout(timer); timer = null; } b.classList.remove('pl-pressing'); };
+    b.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('[data-aff-play]')) return;
+      long = false; x0 = e.clientX; y0 = e.clientY;
+      b.classList.add('pl-pressing');
+      timer = setTimeout(async () => {
+        timer = null; long = true; b.classList.remove('pl-pressing');
+        try { if (navigator.vibrate) navigator.vibrate(30); } catch(err) {}
+        const a = state.affirmations.find(x => x.id === b.dataset.affEdit);
+        if (!a) return;
+        if (await confirmAsync(t('confirm_delete_aff_named', { t: escapeHtml(a.title || '') }), t('delete') || 'Supprimer')) {
+          state.affirmations = state.affirmations.filter(x => x.id !== a.id);
+          saveState();
+          toast(t('toast_deleted'));
+          render();
+        }
+      }, 600);
+    });
+    b.addEventListener('pointermove', (e) => { if (timer && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) stop(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('click', (e) => {
+      if (long) { long = false; e.preventDefault(); return; }
+      openEditAffModal(b.dataset.affEdit);
+    });
+  });
 }
 
 // ============================================================
