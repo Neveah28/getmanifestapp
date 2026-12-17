@@ -4640,7 +4640,9 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
 .btn-primary.busy { opacity: 0.6; pointer-events: none; }
 
 /* Réglage « Photos à l'écoute » : le rythme */
-.music-mode-row.vision-every-row { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+.music-mode-row.vision-every-row { grid-template-columns: repeat(4, 1fr); margin-bottom: 10px; }  /* v1.57.0 : les 4 choix sur une ligne */
+.vision-every-label { font-size: 12px; font-weight: 700; color: var(--text-dim); margin: 10px 2px 6px; }
+.vision-every-label.off { opacity: 0.45; }
 .music-mode-row.vision-style-row { margin-bottom: 4px; }
 
 /* v1.28.0 : « Par-dessus » : la photo en grand au-dessus de tout, l'affirmation en haut */
@@ -4673,7 +4675,6 @@ body.vision-on #orb-current-aff { text-shadow: 0 1px 12px color-mix(in srgb, var
   opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
 }
 #vision-show.front.hint .vision-hint { opacity: 1; }
-.vision-every-row [data-vision-every="aff"] { grid-column: 1 / -1; }
 .vision-every-row.off { opacity: 0.45; pointer-events: none; }
 
 /* v1.47.0 : « Mon bocal à étoiles » */
@@ -5346,8 +5347,10 @@ const APP_VERSION = '1.57.0';  // Semver : bump à chaque push (feat → minor, 
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
   { v: '1.57.0', d: '2026-12-17', fr: [
-      ['n', "Réglages des séances plus courts (Repeat, SATS, Challenge) : le volume de ta voix en premier, puis les musiques avec leur volume juste dessous. Les explications sont derrière un petit « ? »."]],
-    en: [['n', "Shorter session settings (Repeat, SATS, Challenge): your voice volume first, then the music with its volume right below. Explanations are behind a small “?”."]] },
+      ['n', "Réglages des séances plus courts (Repeat, SATS, Challenge) : le volume de ta voix en premier, puis les musiques avec leur volume juste dessous. Les explications sont derrière un petit « ? »."],
+      ['c', "Photos à l'écoute : « Chaque aff. », 8 s, 15 s et 30 s sont sur la même ligne, sous « Nouvelle photo »."]],
+    en: [['n', "Shorter session settings (Repeat, SATS, Challenge): your voice volume first, then the music with its volume right below. Explanations are behind a small “?”."],
+      ['c', "Photos while listening: “Each aff.”, 8 s, 15 s and 30 s are on one line, under “New photo”."]] },
   { v: '1.56.0', d: '2026-12-17', fr: [
       ['n', "Dans ton profil, en bas : un lien vers le site GetManifest."]],
     en: [['n', "In your profile, at the bottom: a link to the GetManifest website."]] },
@@ -5609,6 +5612,7 @@ const TRANSLATIONS = {
     vision_unavailable: 'Les photos ne sont pas disponibles sur ce téléphone.',
     vision_setting: 'Photos à l\'écoute',
     vision_every_aff: 'À chaque affirmation',
+    vision_every_label: 'Nouvelle photo :', vision_every_aff_short: 'Chaque aff.',
     vision_setting_sub: 'En fond : derrière le rond. Par-dessus : la photo en grand, ton affirmation en haut. Touche l\'écran pour retrouver les commandes.',
     vision_style_bg: 'En fond',
     vision_style_front: 'Par-dessus',
@@ -5794,6 +5798,7 @@ const TRANSLATIONS = {
     vision_unavailable: 'Photos aren\'t available on this phone.',
     vision_setting: 'Photos while listening',
     vision_every_aff: 'With each affirmation',
+    vision_every_label: 'New photo:', vision_every_aff_short: 'Each aff.',
     vision_setting_sub: 'Behind: under the play circle. On top: the photo fills the screen with your affirmation at the top. Tap the screen to bring the controls back.',
     vision_style_bg: 'Behind',
     vision_style_front: 'On top',
@@ -14730,8 +14735,9 @@ function visionSettingRowHTML(mode) {
         <div class="music-mode-row vision-style-row">
           ${styles.map(([v, label]) => `<button type="button" class="music-mode-btn ${c.style === v ? 'active' : ''}" data-vision-style="${v}">${label}</button>`).join('')}
         </div>
+        <div class="vision-every-label ${c.on ? '' : 'off'}">${t('vision_every_label')}</div>
         <div class="music-mode-row vision-every-row ${c.on ? '' : 'off'}">
-          ${['aff', 8, 15, 30].map(v => `<button type="button" class="music-mode-btn ${c.every === v ? 'active' : ''}" data-vision-every="${v}">${v === 'aff' ? t('vision_every_aff') : v + ' s'}</button>`).join('')}
+          ${['aff', 8, 15, 30].map(v => `<button type="button" class="music-mode-btn ${c.every === v ? 'active' : ''}" data-vision-every="${v}">${v === 'aff' ? t('vision_every_aff_short') : v + ' s'}</button>`).join('')}
         </div>
         <div class="ps-sub">${t('vision_setting_sub')}</div>
       </div>`;
@@ -14748,6 +14754,7 @@ function bindVisionSettingRow(overlay, mode) {
     saveState();
     row.querySelectorAll('[data-vision-style]').forEach(x => x.classList.toggle('active', x === b));
     row.querySelector('.vision-every-row').classList.toggle('off', v === 'off');
+    row.querySelector('.vision-every-label')?.classList.toggle('off', v === 'off');
     visionTick();
   }));
   row.querySelectorAll('[data-vision-every]').forEach(b => b.addEventListener('click', () => {
