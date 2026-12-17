@@ -34,3 +34,13 @@ Faites par Perrine avec son abonnement ElevenLabs (Music), le 16/12/2026. Assemb
 | `amb-ocean-interieur.mp3` | Océan intérieur | SATS |
 
 À vérifier par Perrine : les conditions de son offre ElevenLabs pour l'usage commercial (vente de l'app).
+
+# Mise à jour v1.55.0 (17/12/2026)
+
+Les styles Matin rose, Confiance, Magie, Nuit de velours, Cristal et Océan intérieur ne sont plus utilisés par l'app (fichiers gardés dans le dépôt).
+
+| Fichier | Nom dans l'app | Où | Fabrication |
+|---|---|---|---|
+| `amb-lumiere-douce.mp3` | Lumière douce | Repeat, routine, Challenge | même mélodie ElevenLabs, plus un fond doux 528 Hz fabriqué sur le PC (`audio/nouvelles/melange528.py`), stéréo 128 kb/s, boucle de 104 s |
+| `amb-lumiere-douce-2.mp3` | Lumière d'or | Repeat, routine, Challenge | pareil |
+| `amb-piano-nuit.mp3` | Piano de nuit | SATS | 4 morceaux ElevenLabs Music faits par Perrine le 17/12/2026 (piano lent), enchaînés en fondu, stéréo 128 kb/s, boucle de 104 s |

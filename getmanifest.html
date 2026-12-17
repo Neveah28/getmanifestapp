@@ -2189,6 +2189,11 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 @keyframes amieIn { from { opacity: 0; } to { opacity: 1; } }
 .amie-hint.out { opacity: 0; }
 .rec-amie { margin: 4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--accent); font-weight: 700; text-align: center; }
+/* v1.55.0 : reglages a cote de la playlist */
+.sel-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.sel-row .playlist-selector-wrap { margin: 0; }
+.sel-gear { flex: none; width: 34px; height: 34px; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-dim); background: color-mix(in srgb, var(--card-bg) 70%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); transition: transform .1s, color .15s; }
+.sel-gear:active { transform: scale(0.92); color: var(--accent); }
 .notes-modal { max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
 .notes-sub { text-align: center; margin: -8px 0 12px; }
 .notes-list { overflow-y: auto; flex: 1; margin: 0 -4px; padding: 0 4px; }
@@ -5307,11 +5312,16 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.54.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.55.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.55.0', d: '2026-12-17', fr: [
+      ['n', "Musiques revues : Lumière douce et Lumière d'or, avec un fond doux à 528 Hz, et Piano de nuit pour t'endormir (dans SATS)."],
+      ['n', "Dans Écouter, ton profil revient en haut à droite. Les réglages sont maintenant le petit bouton ⚙ à côté du nom de ta playlist."]],
+    en: [['n', "Music reworked: Lumière douce and Lumière d'or, with a soft 528 Hz background, and Night piano to fall asleep (in SATS)."],
+      ['n', "In Listen, your profile is back at the top right. Settings are now the small ⚙ button next to your playlist name."]] },
   { v: '1.54.0', d: '2026-12-17', fr: [
       ['n', "Ambiance, dans les réglages : « Aucune » et toutes les musiques sont sur un seul écran. Un toucher suffit pour choisir."]],
     en: [['n', "Ambiance, in the settings: « None » and all the music are on one screen. One tap is enough to choose."]] },
@@ -5906,6 +5916,7 @@ Object.assign(TRANSLATIONS.fr, {
   sats_bg_ciel: 'Ciel étoilé',
   sats_bg_sousleau: "Sous l'eau",
   sats_bg_contemplation: 'Contemplation',
+  sats_bg_pianonuit: 'Piano de nuit',
   sats_bg_velours: 'Nuit de velours',
   sats_bg_cristal: 'Cristal',
   sats_bg_oceanint: 'Océan intérieur',
@@ -6135,6 +6146,7 @@ Object.assign(TRANSLATIONS.en, {
   sats_bg_ciel: 'Starry sky',
   sats_bg_sousleau: 'Underwater',
   sats_bg_contemplation: 'Contemplation',
+  sats_bg_pianonuit: 'Night piano',
   sats_bg_velours: 'Velvet night',
   sats_bg_cristal: 'Crystal',
   sats_bg_oceanint: 'Inner ocean',
@@ -6631,7 +6643,7 @@ function loadState() {
     if (settings.musicMode === 'playlist') settings.musicMode = 'none';
     // Migration : anciennes ambiances supprimées → healing par défaut
     // (liste écrite en dur : AMBIANCES est défini plus bas dans le fichier, pas encore prêt ici)
-    const ambIds = ['lumiere', 'lumiere2', 'matin', 'confiance', 'magie'];
+    const ambIds = ['lumiere', 'lumiere2'];
     if (!ambIds.includes(settings.ambianceId)) settings.ambianceId = 'lumiere';
     if (!ambIds.includes(settings.chAmbianceId)) settings.chAmbianceId = 'lumiere';
     // Migration v1.6.1 : si pas de params ch* sauvegardés, copie les params Player → Challenge
@@ -6668,6 +6680,8 @@ function loadState() {
       settings.chMusicMode = 'none';
       settings.musique148 = true;
     }
+    // v1.55.0 : les anciennes musiques de nuit sont remplacées par Piano de nuit
+    if (['velours', 'cristal', 'oceanint', 'magie'].includes(settings.satsBgId)) settings.satsBgId = 'pianonuit';
     // v1.47.1 : plus de mode Mix (sur Android il coupait le son des affirmations écran éteint)
     settings.allowMixing = false;
     // v1.41.0 : une installation d'avant la routine par thèmes : on met tout de suite dans la routine
@@ -8456,6 +8470,7 @@ function renderPlayer() {
 
       ${playerModeChipsHTML()}
 
+      <div class="sel-row">
       <div class="playlist-selector-wrap">
         <div class="playlist-selector-btn">
           <span class="playlist-selector-icon">♪</span>
@@ -8469,6 +8484,9 @@ function renderPlayer() {
             return `<option value="${g.id}" ${s.selectedGroupId===g.id?'selected':''}>${escapeHtml(g.name)} (${n})</option>`;
           }).join('')}
         </select>
+      </div>
+      <button class="sel-gear" id="player-settings-btn" type="button" aria-label="${t('player_sheet_btn')}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
       </div>
       ${isRepeatMode ? repeatModeBarHTML() : ''}
 
@@ -8518,11 +8536,7 @@ function renderPlayer() {
 
     </div>
 
-    <!-- Bouton paramètres discret en haut à droite (non animé) -->
-    <button class="player-gear-btn" id="player-settings-btn" aria-label="${t('player_sheet_btn')}">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-    </button>
+    
   `;
 
   // Click sur orb : si en lecture = pause, sinon start/resume
@@ -9643,9 +9657,6 @@ let musicLFOs = [];
 const AMBIANCES = {
   lumiere: { name: '☀️ Lumière douce', color: '#f4e6c8', file: 'audio/amb-lumiere-douce.mp3' },
   lumiere2: { name: "✨ Lumière d'or", color: '#e2cb9c', file: 'audio/amb-lumiere-douce-2.mp3' },
-  matin: { name: '🌸 Matin rose', color: '#f0a8b0', file: 'audio/amb-matin-rose.mp3' },
-  confiance: { name: '🌟 Confiance', color: '#e3a593', file: 'audio/amb-confiance.mp3' },
-  magie: { name: '🪄 Magie', color: '#d9b8f0', file: 'audio/amb-magie.mp3' },
 };
 const AMBIANCE_DEFAUT = 'lumiere';
 
@@ -9757,10 +9768,7 @@ const SATS_SOUNDS = [
   { id: 'sousleau', icon: '🫧', key: 'sats_bg_sousleau', file: 'audio/sous-l-eau.wav', gain: 1, color: '#8fd3e8' },
   { id: 'contemplation', icon: '🕯️', key: 'sats_bg_contemplation', file: 'audio/contemplation.mp3', gain: 2.6, color: '#f0a8b0' },
   // v1.48.0 : les musiques de nuit de Perrine (ElevenLabs)
-  { id: 'velours', icon: '🌌', key: 'sats_bg_velours', file: 'audio/amb-nuit-de-velours.mp3', gain: 2, color: '#b9a6e0' },
-  { id: 'cristal', icon: '💎', key: 'sats_bg_cristal', file: 'audio/amb-cristal.mp3', gain: 2, color: '#cfe3f5' },
-  { id: 'oceanint', icon: '🐚', key: 'sats_bg_oceanint', file: 'audio/amb-ocean-interieur.mp3', gain: 2, color: '#8fc9d8' },
-  { id: 'magie', icon: '🪄', key: 'sats_bg_magie', file: 'audio/amb-magie.mp3', gain: 1.4, color: '#d9b8f0' },
+  { id: 'pianonuit', icon: '🎹', key: 'sats_bg_pianonuit', file: 'audio/amb-piano-nuit.mp3', gain: 1.6, color: '#c9b8f0' },  // v1.55.0
 ];
 
 // --- Sons fabriqués (aucun fichier, aucun droit) ---
@@ -10759,7 +10767,7 @@ function meRefresh() {
   }
   b.setAttribute('aria-label', t('me_open'));
   b.innerHTML = meAvatarInner();
-  document.body.classList.toggle('me-hidden', currentTab === 'settings' || (currentTab === 'player' && !listenHome));
+  document.body.classList.toggle('me-hidden', currentTab === 'settings');  // v1.55.0 : le profil reste en haut à droite dans Écouter
 }
 function meHeadHTML() {
   const s = state.settings;
@@ -12170,11 +12178,12 @@ function renderChallenge() {
         <div class="challenge-orb-wrap">
           <!-- HAUT : aff en cours (glow fade à chaque changement) -->
           <div class="ch-top ${chDone ? '' : 'ch-top-sel'}">
-            ${chDone ? '' : `<button type="button" class="playlist-selector-btn ch-aff-selector" id="ch-aff-selector">
+            <div class="sel-row">${chDone ? '' : `<button type="button" class="playlist-selector-btn ch-aff-selector" id="ch-aff-selector">
               <span class="playlist-selector-icon">◎</span>
               <span class="playlist-selector-name">${selectedAffs.length === 1 ? t('ch_sel_one') : t('ch_sel_n', { n: selectedAffs.length })}</span>
               <span class="playlist-selector-arrow">⌄</span>
-            </button>`}
+            </button>`}<button class="sel-gear" id="ch-settings-btn" type="button" aria-label="${t('challenge_sheet_title')}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button></div>
             <div class="orb-current-aff ${c.playing || chDone ? 'glowing' : ''}" id="orb-current-aff">
               ${chDone ? t('ch_goal_reached') : escapeHtml(currentAff ? currentAff.title : '')}
             </div>
@@ -12228,12 +12237,6 @@ function renderChallenge() {
             </div>
 
           </div>
-
-          <!-- Bouton paramètres en haut à droite, comme Repeat et SATS (v1.22.0) -->
-          <button class="player-gear-btn" id="ch-settings-btn" aria-label="${t('challenge_sheet_title')}">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-          </button>
         </div>
       `;
     })() : ''}
