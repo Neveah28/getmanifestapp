@@ -2255,6 +2255,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
   border-radius: 100px;
   transition: all 0.15s;
 }
+.contact-card-link + .contact-card-link { margin-top: 8px; }
 .contact-card-link:active {
   transform: scale(0.95);
   background: color-mix(in srgb, var(--accent) 20%, transparent);
@@ -5312,11 +5313,14 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.55.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.56.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.56.0', d: '2026-12-17', fr: [
+      ['n', "Dans ton profil, en bas : un lien vers le site GetManifest."]],
+    en: [['n', "In your profile, at the bottom: a link to the GetManifest website."]] },
   { v: '1.55.0', d: '2026-12-17', fr: [
       ['n', "Musiques revues : Lumière douce et Lumière d'or, avec un fond doux à 528 Hz, et Piano de nuit pour t'endormir (dans SATS)."],
       ['n', "Dans Écouter, ton profil revient en haut à droite. Les réglages sont maintenant le petit bouton ⚙ à côté du nom de ta playlist."]],
@@ -5387,6 +5391,7 @@ const NOTES_VERSIONS = [
       ['n', "« Player » becomes « Listen » and your profile moves to the round button at the top right."]] },
 ];
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
+const SITE_URL = 'https://getmanifest.becker-perrine28.workers.dev';  // v1.56.0 : le site, lien dans les réglages
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
   { id: 'doux', name: 'Rose Gold' },
@@ -6022,6 +6027,7 @@ Object.assign(TRANSLATIONS.fr, {
 
   // Contact
   contact_title: 'Un souci ? Une idée ?',
+  site_link: 'Le site GetManifest',
   contact_sub: 'Si un truc coince ou si t\'as une suggestion, écris-moi, je lis tout 💌',
   contact_bisous: 'Bisous,',
   // Challenge header (uniformité avec Stats/Settings)
@@ -6250,6 +6256,7 @@ Object.assign(TRANSLATIONS.en, {
 
   // Contact
   contact_title: 'Found a bug? Got an idea?',
+  site_link: 'The GetManifest website',
   contact_sub: 'If something\'s off or you have a suggestion, drop me a line, I read everything 💌',
   contact_bisous: 'xoxo,',
   // Challenge header (uniform with Stats/Settings)
@@ -14121,6 +14128,10 @@ function renderSettings() {
       <a class="contact-card-link" href="mailto:${CONTACT_EMAIL}?subject=GetManifest%20%E2%9C%A6">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         ${CONTACT_EMAIL}
+      </a>
+      <a class="contact-card-link" href="${SITE_URL}" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        ${t('site_link')}
       </a>
     </div>
 
