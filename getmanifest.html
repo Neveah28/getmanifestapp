@@ -2185,6 +2185,10 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 /* v1.50.0 : Nouveautés */
 .pl-aff { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: background .2s, transform .2s; }
 .pl-aff.pl-pressing { background: color-mix(in srgb, var(--danger, #e06070) 14%, transparent); transform: scale(0.985); }
+.amie-hint { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--tabs-height, 70px) + 18px + env(safe-area-inset-bottom)); z-index: 150; width: fit-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 99px; background: color-mix(in srgb, var(--bg-solid) 88%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--text-strong); font-size: 13.5px; font-weight: 700; text-align: center; box-shadow: 0 6px 22px rgba(0,0,0,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: amieIn .5s ease-out; transition: opacity .6s; }
+@keyframes amieIn { from { opacity: 0; } to { opacity: 1; } }
+.amie-hint.out { opacity: 0; }
+.rec-amie { margin: 4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--accent); font-weight: 700; text-align: center; }
 .notes-modal { max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
 .notes-sub { text-align: center; margin: -8px 0 12px; }
 .notes-list { overflow-y: auto; flex: 1; margin: 0 -4px; padding: 0 4px; }
@@ -5301,11 +5305,16 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.51.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.52.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.52.0', d: '2026-12-17', fr: [
+      ['n', "Un petit rappel au début de chaque séance et quand tu enregistres : dis tes phrases comme si tu racontais la bonne nouvelle à une amie."],
+      ['n', "Aujourd'hui : le bouton pour agrandir le lecteur de la routine est retiré, il ne servait pas."]],
+    en: [['n', "A small reminder at the start of each session and when you record: say your sentences as if you were telling a friend the good news."],
+      ['n', "Today: the button to enlarge the routine player is gone, it wasn't useful."]] },
   { v: '1.51.0', d: '2026-12-17', fr: [
       ['n', "Dans une playlist, laisse ton doigt appuyé sur une affirmation pour la supprimer (l'app te demande de confirmer)."]],
     en: [['n', "In a playlist, press and hold an affirmation to delete it (the app asks you to confirm)."]] },
@@ -6289,7 +6298,9 @@ Object.assign(TRANSLATIONS.fr, {
   st_badges: 'Tes badges', st_lvl_next: 'Encore {n} avant {name}',
   badge_secret: 'Secret', badge_secret_desc: 'Badge secret : continue, tu vas le découvrir…',
   tp_theme: 'thème {i}/{n}', tp_full: 'Ouvrir le grand lecteur', tp_play: 'Lancer', tp_pause: 'Pause', tp_left: 'encore {t}',
-  tp_ready: 'Touche ▶ pour commencer ta séance du {s}.', tp_ready_cont: 'Touche ▶ pour continuer ta séance du {s}.', tp_paused: 'En pause',
+  tp_ready: 'Touche ▶ pour ta séance du {s}. Dis tes phrases avec ta voix, comme si tu racontais la bonne nouvelle à une amie.', tp_ready_cont: 'Touche ▶ pour continuer ta séance du {s}. Dis tes phrases comme si tu racontais la bonne nouvelle à une amie.',
+  amie_hint: '💬 Dis-la avec toi, comme si tu la racontais à quelqu’un.',
+  amie_rec: '🎙️ Dis-la comme une bonne nouvelle que tu annonces à une amie : « Tu sais quoi ? … »', tp_paused: 'En pause',
   tp_set: 'Réglages du lecteur', tp_speed: 'Vitesse', tp_dur: 'Durée', tp_count: 'affirmations cette séance', tp_count1: 'affirmation cette séance', tp_end: 'Terminer',
   tp_done: 'Routine du jour faite !', tp_done_sub: 'Bravo, tu as pris ce temps pour toi. À demain ✨',
   st_routine: 'Ta routine', st_week_rt: 'Cette semaine',
@@ -6426,7 +6437,9 @@ Object.assign(TRANSLATIONS.en, {
   st_badges: 'Your badges', st_lvl_next: '{n} more to reach {name}',
   badge_secret: 'Secret', badge_secret_desc: 'Secret badge: keep going, you will find it…',
   tp_theme: 'theme {i}/{n}', tp_full: 'Open the big player', tp_play: 'Play', tp_pause: 'Pause', tp_left: '{t} left',
-  tp_ready: 'Tap ▶ to start your {s} session.', tp_ready_cont: 'Tap ▶ to continue your {s} session.', tp_paused: 'Paused',
+  tp_ready: 'Tap ▶ for your {s} session. Say your sentences out loud with your voice, as if you were telling a friend the good news.', tp_ready_cont: 'Tap ▶ to continue your {s} session. Say your sentences as if you were telling a friend the good news.',
+  amie_hint: '💬 Say it along, as if you were telling someone.',
+  amie_rec: '🎙️ Say it like good news you share with a friend: “Guess what? …”', tp_paused: 'Paused',
   tp_set: 'Player settings', tp_speed: 'Speed', tp_dur: 'Length', tp_count: 'affirmations this session', tp_count1: 'affirmation this session', tp_end: 'Finish',
   tp_done: 'Routine done for today!', tp_done_sub: 'Well done, you took this time for yourself. See you tomorrow ✨',
   st_routine: 'Your routine', st_week_rt: 'This week',
@@ -7881,7 +7894,7 @@ function rtPlayerHTML(cfg, p, k, nx) {
   const off = (TP_RING_C * (1 - Math.min(1, done / full))).toFixed(1);
   return `<div class="tp ${playing ? 'on' : ''} ${rt ? 'live' : ''}" id="tp">
     <div class="tp-head"><div class="tp-name">${escapeHtml(rtGroupName(gid))}${p.length > 1 ? ` <small>${Math.max(1, p.indexOf(gid) + 1)}/${p.length}</small>` : ''}</div>
-      <span class="tp-icos"><button class="tp-ico" type="button" id="tp-set" aria-label="${t('tp_set')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button class="tp-ico" type="button" id="tp-full" aria-label="${t('tp_full')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></span></div>
+      <span class="tp-icos"><button class="tp-ico" type="button" id="tp-set" aria-label="${t('tp_set')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button></span></div>
     <div class="tp-main">
       <button class="tp-orb" type="button" id="tp-play" aria-label="${t(playing ? 'tp_pause' : 'tp_play')}">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tp-orb-track" cx="50" cy="50" r="45"/><circle class="tp-orb-prog" id="tp-ring" cx="50" cy="50" r="45" stroke-dasharray="${TP_RING_C.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 50 50)"/></svg>
@@ -8583,7 +8596,27 @@ function togglePlay() {
   }
 }
 
+// v1.52.0 : petit rappel au début d'une séance : on ne fait pas qu'écouter, on raconte
+let amieHintLast = 0;
+function showAmieHint() {
+  try {
+    if (state.ui.playerMode === 'sats' && !state.challenge.playing) return;
+    const now = Date.now();
+    if (now - amieHintLast < 10 * 60000) return;
+    amieHintLast = now;
+    document.getElementById('amie-hint')?.remove();
+    const el = document.createElement('div');
+    el.id = 'amie-hint';
+    el.className = 'amie-hint';
+    el.textContent = t('amie_hint');
+    el.addEventListener('click', () => el.remove());
+    document.body.appendChild(el);
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 600); }, 15000);
+  } catch(e) {}
+}
+
 async function startPlayback() {
+  showAmieHint();
   logEvent('startPlayback', { mix: !!state.settings.allowMixing, nAffs: getAvailableAffs().length });
   try { gmFlagsOnPlay(); } catch(e) {}
   const affs = getAvailableAffs();
@@ -12652,6 +12685,7 @@ function restartChallenge() {
 
 async function startChallenge() {
   if (isChallengeDone()) { toast(t('ch_done_hint')); render(); return; }
+  showAmieHint();
   const ids = state.challenge.affirmationIds || [];
   const validAffs = ids
     .map(id => state.affirmations.find(a => a.id === id && a.recording))
@@ -13626,6 +13660,7 @@ function openAffModal(existing, defaultGroupId) {
       <div class="h3">${t('voice_recording')}</div>
       <div class="rec-wrapper">
         <div class="rec-timer" id="rec-timer">${formatDur(aff.duration)}</div>
+        <p class="rec-amie">${t('amie_rec')}</p>
         <button class="rec-btn" id="rec-btn">●</button>
         <p class="sublabel" style="margin-top:12px" id="rec-hint">${aff.recording ? t('rec_exists') : t('rec_tap')}</p>
         <div id="rec-playback-wrap" style="margin-top:8px; display:${aff.recording ? 'flex' : 'none'}; gap:10px; justify-content:center">
