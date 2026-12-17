@@ -2194,6 +2194,33 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 .sel-row .playlist-selector-wrap { margin: 0; }
 .sel-gear { flex: none; width: 34px; height: 34px; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-dim); background: color-mix(in srgb, var(--card-bg) 70%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); transition: transform .1s, color .15s; }
 .sel-gear:active { transform: scale(0.92); color: var(--accent); }
+/* v1.57.0 : reglages des seances plus courts */
+.ps-compact .modal-title { margin-bottom: 10px; }
+.ps-compact .ps-row { padding: 10px 12px; margin-bottom: 6px; }
+.ps-compact .ps-head { margin-bottom: 8px; gap: 10px; }
+.ps-compact .ps-row-sw .ps-head { margin-bottom: 0; }
+.ps-compact .ps-sub { display: none; }
+.ps-compact .ps-label { font-size: 13.5px; }
+.ps-help { flex: none; width: 20px; height: 20px; margin-left: -4px; margin-right: auto; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--line) 90%, transparent); background: transparent; color: var(--text-dim); font: inherit; font-size: 11px; font-weight: 800; line-height: 1; cursor: pointer; }
+.ps-help:active { color: var(--accent); border-color: var(--accent); }
+.ps-compact .ps-head .ps-help + .ps-val, .ps-compact .ps-head .ps-help + .ps-switch { margin-left: 0; }
+.ps-compact .ps-head:has(.ps-help) .ps-label { flex: 0 1 auto; }
+.ps-slide { display: flex; align-items: center; gap: 10px; }
+.ps-slide .ps-label { flex: 0 1 auto; max-width: 42%; line-height: 1.25; }
+.ps-slide input[type="range"] { flex: 1; min-width: 0; width: auto; margin: 0; }
+.ps-slide .ps-val { flex: none; min-width: 48px; text-align: center; }
+.ps-slide-in { margin-top: 10px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+.ps-compact .ambiance-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ps-compact .ambiance-btn, .ps-compact .sats-bg-grid .ambiance-btn { padding: 8px 6px 8px 22px; font-size: 11.5px; line-height: 1.25; border-radius: 10px; }
+.ps-compact .ambiance-btn::before { left: 8px; width: 8px; height: 8px; }
+.ps-compact .ambiance-btn.active::before { width: 9px; height: 9px; }
+.ps-compact .sats-bg-grid { margin-top: 0; }
+.ps-compact .music-mode-btn { padding: 8px 6px; }
+.ps-compact .music-mode-row { margin-top: 0; }
+.ps-compact .music-mode-row.four { margin-bottom: 0; }
+.ps-compact .ps-section { margin: 12px 4px 6px; }
+.ps-compact .ch-end-box { margin: 10px 0 0; }
+.ps-compact #ps-close, .ps-compact #cs-close { margin-top: 10px !important; }
 .notes-modal { max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
 .notes-sub { text-align: center; margin: -8px 0 12px; }
 .notes-list { overflow-y: auto; flex: 1; margin: 0 -4px; padding: 0 4px; }
@@ -5313,11 +5340,14 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.56.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.57.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.57.0', d: '2026-12-17', fr: [
+      ['n', "Réglages des séances plus courts (Repeat, SATS, Challenge) : le volume de ta voix en premier, puis les musiques avec leur volume juste dessous. Les explications sont derrière un petit « ? »."]],
+    en: [['n', "Shorter session settings (Repeat, SATS, Challenge): your voice volume first, then the music with its volume right below. Explanations are behind a small “?”."]] },
   { v: '1.56.0', d: '2026-12-17', fr: [
       ['n', "Dans ton profil, en bas : un lien vers le site GetManifest."]],
     en: [['n', "In your profile, at the bottom: a link to the GetManifest website."]] },
@@ -6027,6 +6057,7 @@ Object.assign(TRANSLATIONS.fr, {
 
   // Contact
   contact_title: 'Un souci ? Une idée ?',
+  music_volume_short: 'Volume',
   site_link: 'Le site GetManifest',
   contact_sub: 'Si un truc coince ou si t\'as une suggestion, écris-moi, je lis tout 💌',
   contact_bisous: 'Bisous,',
@@ -6256,6 +6287,7 @@ Object.assign(TRANSLATIONS.en, {
 
   // Contact
   contact_title: 'Found a bug? Got an idea?',
+  music_volume_short: 'Volume',
   site_link: 'The GetManifest website',
   contact_sub: 'If something\'s off or you have a suggestion, drop me a line, I read everything 💌',
   contact_bisous: 'xoxo,',
@@ -11375,7 +11407,7 @@ function openPlayerSheet() {
   overlay.className = 'modal-overlay active';
   overlay.id = 'player-sheet';
   overlay.innerHTML = `
-    <div class="modal modal-full">
+    <div class="modal modal-full ps-compact">
       <div class="sheet-x-bar"><button type="button" class="sheet-x" aria-label="${t('sheet_close')}">✕</button></div>
       <div class="modal-title">${state.ui.playerMode === 'sats' ? t('player_sheet_title_sats') : t('player_sheet_title')}</div>
 
@@ -11390,9 +11422,16 @@ function openPlayerSheet() {
         </div>
         <div class="ps-sub">${t('sats_timer_sub')}</div>
       </div>
+      ` : ''}
 
-      <div class="ps-section">🌙 ${t('sats_sleep_section')}</div>
+      <div class="ps-row ps-slide">
+        <span class="ps-icon">🎙️</span>
+        <span class="ps-label">${t('aff_volume')}</span>
+        <input type="range" id="ps-aff-vol" min="0" max="1" step="0.05" value="${pget('affVolume')}" />
+        <span class="ps-val" id="ps-val-aff-vol">${Math.round(pget('affVolume')*100)}%</span>
+      </div>
 
+      ${state.ui.playerMode === 'sats' ? `
       <div class="ps-row">
         <div class="ps-head">
           <span class="ps-icon">🎶</span>
@@ -11401,19 +11440,16 @@ function openPlayerSheet() {
         <div class="ambiance-grid sats-bg-grid">
           ${SATS_SOUNDS.map(snd => `<button type="button" class="ambiance-btn ${(s.satsBgId || 'none') === snd.id ? 'active' : ''}" data-sats-bg="${snd.id}" style="--amb-color: ${snd.color}">${snd.icon ? snd.icon + ' ' : ''}${t(snd.key)}</button>`).join('')}
         </div>
+        <div class="ps-slide ps-slide-in">
+          <span class="ps-icon">🔉</span>
+          <span class="ps-label">${t('sats_bg_vol')}</span>
+          <input type="range" id="ps-sats-bg-vol" min="0" max="1" step="0.05" value="${s.satsBgVolume ?? 0.35}" />
+          <span class="ps-val" id="ps-val-sats-bg-vol">${Math.round((s.satsBgVolume ?? 0.35) * 100)}%</span>
+        </div>
         <div class="ps-sub">${t('sats_bg_sub')}</div>
       </div>
 
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">🔉</span>
-          <span class="ps-label">${t('sats_bg_vol')}</span>
-          <span class="ps-val" id="ps-val-sats-bg-vol">${Math.round((s.satsBgVolume ?? 0.35) * 100)}%</span>
-        </div>
-        <input type="range" id="ps-sats-bg-vol" min="0" max="1" step="0.05" value="${s.satsBgVolume ?? 0.35}" />
-      </div>
-
-      <div class="ps-row">
+      <div class="ps-row ps-row-sw">
         <div class="ps-head">
           <span class="ps-icon">👥</span>
           <span class="ps-label">${t('sats_layers')}</span>
@@ -11424,8 +11460,7 @@ function openPlayerSheet() {
         </div>
         <div class="ps-sub">${t('sats_layers_sub')}</div>
       </div>
-
-      <div class="ps-row">
+      <div class="ps-row ps-row-sw">
         <div class="ps-head">
           <span class="ps-icon">🌫️</span>
           <span class="ps-label">${t('sats_sub')}</span>
@@ -11436,8 +11471,7 @@ function openPlayerSheet() {
         </div>
         <div class="ps-sub">${t('sats_sub_sub')}</div>
       </div>
-
-      <div class="ps-row">
+      <div class="ps-row ps-row-sw">
         <div class="ps-head">
           <span class="ps-icon">🌑</span>
           <span class="ps-label">${t('sats_night')}</span>
@@ -11448,57 +11482,37 @@ function openPlayerSheet() {
         </div>
         <div class="ps-sub">${t('sats_night_sub')}</div>
       </div>
-
-      <div class="ps-section">🎙️ ${t('sheet_section_play')}</div>
-      ` : ''}
-
+      ` : `
       <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">🎙️</span>
-          <span class="ps-label">${t('aff_volume')}</span>
-          <span class="ps-val" id="ps-val-aff-vol">${Math.round(pget('affVolume')*100)}%</span>
-        </div>
-        <input type="range" id="ps-aff-vol" min="0" max="1" step="0.05" value="${pget('affVolume')}" />
-      </div>
-
-      <div class="ps-row" ${state.ui.playerMode === 'sats' ? 'hidden' : ''}>
-        <div class="ps-head">
-          <span class="ps-icon">🎵</span>
-          <span class="ps-label">${t('music_volume')}</span>
-          <span class="ps-val" id="ps-val-music-vol">${Math.round(s.musicVolume*100)}%</span>
-        </div>
-        <input type="range" id="ps-music-vol" min="0" max="1" step="0.05" value="${s.musicVolume}" />
-      </div>
-
-      ${state.ui.playerMode === 'sats' ? '' : `<div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">⚡</span>
-          <span class="ps-label">${t('play_speed')}</span>
-          <span class="ps-val" id="ps-val-rate">${pget('playbackRate').toFixed(2)}x</span>
-        </div>
-        <input type="range" id="ps-rate" min="0.5" max="3" step="0.05" value="${pget('playbackRate')}" />
-      </div>`}
-
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">⏸️</span>
-          <span class="ps-label">${t('pause_between')}</span>
-          <span class="ps-val" id="ps-val-pause">${pget('pauseBetween')}s</span>
-        </div>
-        <input type="range" id="ps-pause" min="0" max="15" step="1" value="${pget('pauseBetween')}" />
-      </div>
-
-      <!-- v1.35.0 : la durée de séance est sous « Écoute libre », dans Repeat -->
-
-      <div class="ps-row" ${state.ui.playerMode === 'sats' ? 'hidden' : ''}>
         <div class="ps-head">
           <span class="ps-icon">🎧</span>
           <span class="ps-label">${t('ambiance')}</span>
         </div>
         ${ambianceGridHTML(s.musicMode, s.ambianceId)}
+        <div class="ps-slide ps-slide-in">
+          <span class="ps-icon">🎵</span>
+          <span class="ps-label">${t('music_volume_short')}</span>
+          <input type="range" id="ps-music-vol" min="0" max="1" step="0.05" value="${s.musicVolume}" />
+          <span class="ps-val" id="ps-val-music-vol">${Math.round(s.musicVolume*100)}%</span>
+        </div>
       </div>
 
-      <div class="ps-row">
+      <div class="ps-row ps-slide">
+        <span class="ps-icon">⚡</span>
+        <span class="ps-label">${t('play_speed')}</span>
+        <input type="range" id="ps-rate" min="0.5" max="3" step="0.05" value="${pget('playbackRate')}" />
+        <span class="ps-val" id="ps-val-rate">${pget('playbackRate').toFixed(2)}x</span>
+      </div>
+      `}
+
+      <div class="ps-row ps-slide">
+        <span class="ps-icon">⏸️</span>
+        <span class="ps-label">${t('pause_between')}</span>
+        <input type="range" id="ps-pause" min="0" max="15" step="1" value="${pget('pauseBetween')}" />
+        <span class="ps-val" id="ps-val-pause">${pget('pauseBetween')}s</span>
+      </div>
+
+      <div class="ps-row ps-row-sw">
         <div class="ps-head">
           <span class="ps-icon">🔕</span>
           <span class="ps-label">${t('silent_mode')}</span>
@@ -11516,6 +11530,7 @@ function openPlayerSheet() {
     </div>
   `;
   document.body.appendChild(overlay);
+  compactSheetHelp(overlay);  // v1.57.0
 
   const bindRange = (id, key, format) => {
     const el = document.getElementById(id);
@@ -11688,56 +11703,15 @@ function openChallengeSheet() {
   overlay.className = 'modal-overlay active';
   overlay.id = 'challenge-sheet';
   overlay.innerHTML = `
-    <div class="modal modal-full">
+    <div class="modal modal-full ps-compact">
       <div class="sheet-x-bar"><button type="button" class="sheet-x" aria-label="${t('sheet_close')}">✕</button></div>
       <div class="modal-title">${t('challenge_sheet_title')}</div>
 
-      <div class="ps-row ch-end-box">
-        <div class="ps-head">
-          <span class="ps-icon">🎯</span>
-          <span class="ps-label">${t('ch_section_title')}</span>
-        </div>
-        <div class="ch-end-row">
-          <button class="btn-secondary" id="cs-ch-reset">${t('ch_restart')}</button>
-          <button class="btn-secondary danger" id="cs-ch-abandon">${t('ch_abandon')}</button>
-        </div>
-      </div>
-      <div class="ps-section ps-section-first">${t('sheet_section_play')}</div>
-
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">🎙️</span>
-          <span class="ps-label">${t('aff_volume')}</span>
-          <span class="ps-val" id="cs-val-aff-vol">${Math.round(s.chAffVolume*100)}%</span>
-        </div>
+      <div class="ps-row ps-slide">
+        <span class="ps-icon">🎙️</span>
+        <span class="ps-label">${t('aff_volume')}</span>
         <input type="range" id="cs-aff-vol" min="0" max="1" step="0.05" value="${s.chAffVolume}" />
-      </div>
-
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">🎵</span>
-          <span class="ps-label">${t('music_volume')}</span>
-          <span class="ps-val" id="cs-val-music-vol">${Math.round(s.chMusicVolume*100)}%</span>
-        </div>
-        <input type="range" id="cs-music-vol" min="0" max="1" step="0.05" value="${s.chMusicVolume}" />
-      </div>
-
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">⚡</span>
-          <span class="ps-label">${t('play_speed')}</span>
-          <span class="ps-val" id="cs-val-rate">${s.chPlaybackRate.toFixed(2)}x</span>
-        </div>
-        <input type="range" id="cs-rate" min="0.5" max="3" step="0.05" value="${s.chPlaybackRate}" />
-      </div>
-
-      <div class="ps-row">
-        <div class="ps-head">
-          <span class="ps-icon">⏸️</span>
-          <span class="ps-label">${t('pause_between')}</span>
-          <span class="ps-val" id="cs-val-pause">${s.chPauseBetween}s</span>
-        </div>
-        <input type="range" id="cs-pause" min="0" max="15" step="1" value="${s.chPauseBetween}" />
+        <span class="ps-val" id="cs-val-aff-vol">${Math.round(s.chAffVolume*100)}%</span>
       </div>
 
       <div class="ps-row">
@@ -11746,9 +11720,28 @@ function openChallengeSheet() {
           <span class="ps-label">${t('ambiance')}</span>
         </div>
         ${ambianceGridHTML(s.chMusicMode, s.chAmbianceId)}
+        <div class="ps-slide ps-slide-in">
+          <span class="ps-icon">🎵</span>
+          <span class="ps-label">${t('music_volume_short')}</span>
+          <input type="range" id="cs-music-vol" min="0" max="1" step="0.05" value="${s.chMusicVolume}" />
+          <span class="ps-val" id="cs-val-music-vol">${Math.round(s.chMusicVolume*100)}%</span>
+        </div>
       </div>
 
-      <div class="ps-row">
+      <div class="ps-row ps-slide">
+        <span class="ps-icon">⚡</span>
+        <span class="ps-label">${t('play_speed')}</span>
+        <input type="range" id="cs-rate" min="0.5" max="3" step="0.05" value="${s.chPlaybackRate}" />
+        <span class="ps-val" id="cs-val-rate">${s.chPlaybackRate.toFixed(2)}x</span>
+      </div>
+      <div class="ps-row ps-slide">
+        <span class="ps-icon">⏸️</span>
+        <span class="ps-label">${t('pause_between')}</span>
+        <input type="range" id="cs-pause" min="0" max="15" step="1" value="${s.chPauseBetween}" />
+        <span class="ps-val" id="cs-val-pause">${s.chPauseBetween}s</span>
+      </div>
+
+      <div class="ps-row ps-row-sw">
         <div class="ps-head">
           <span class="ps-icon">🔕</span>
           <span class="ps-label">${t('silent_mode')}</span>
@@ -11807,12 +11800,22 @@ function openChallengeSheet() {
         </div>
       </div>
 
-
+      <div class="ps-row ch-end-box">
+        <div class="ps-head">
+          <span class="ps-icon">🎯</span>
+          <span class="ps-label">${t('ch_section_title')}</span>
+        </div>
+        <div class="ch-end-row">
+          <button class="btn-secondary" id="cs-ch-reset">${t('ch_restart')}</button>
+          <button class="btn-secondary danger" id="cs-ch-abandon">${t('ch_abandon')}</button>
+        </div>
+      </div>
 
       <button class="btn-secondary" id="cs-close" style="margin-top:16px">${t('cancel') === 'Annuler' ? 'Fermer' : 'Close'}</button>
     </div>
   `;
   document.body.appendChild(overlay);
+  compactSheetHelp(overlay);  // v1.57.0
 
   // Handler pour l'ajout manuel dans la sheet (relaie à addToCountFromSheet qu'on expose)
   const addFromSheet = (n) => {
@@ -14316,7 +14319,23 @@ function importData(e) {
 }
 
 let toastTimeout;
-function toast(msg) {
+// v1.57.0 : dans les réglages des séances, les explications sont derrière un petit « ? »
+function compactSheetHelp(root) {
+  root.querySelectorAll('.ps-compact .ps-row').forEach(row => {
+    const sub = row.querySelector(':scope > .ps-sub');
+    const head = row.querySelector(':scope > .ps-head');
+    if (!sub || !head || !sub.textContent.trim()) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ps-help';
+    b.textContent = '?';
+    b.setAttribute('aria-label', sub.textContent.trim());
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toast(sub.textContent.trim(), 5000); });
+    head.querySelector('.ps-label')?.after(b);
+  });
+}
+
+function toast(msg, ms = 2500) {
   const existing = document.querySelector('.toast');
   if (existing) existing.remove();
   if (toastTimeout) clearTimeout(toastTimeout);
@@ -14324,7 +14343,7 @@ function toast(msg) {
   el.className = 'toast';
   el.textContent = msg;
   document.body.appendChild(el);
-  toastTimeout = setTimeout(() => el.remove(), 2500);
+  toastTimeout = setTimeout(() => el.remove(), ms);
 }
 
 // Modal de confirmation custom (remplace confirm() natif moche)
