@@ -5341,11 +5341,14 @@ body.me-hidden .me-btn { display: none; }
 
 <script>
 const STORAGE_KEY = 'repeat_v1';
-const APP_VERSION = '1.58.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
+const APP_VERSION = '1.59.0';  // Semver : bump à chaque push (feat → minor, fix → patch)
 
 // v1.50.0 : ce qui a changé, version par version (affiché en touchant le numéro de version, dans le profil).
 // n = nouveauté, c = correction. À compléter à chaque nouvelle version.
 const NOTES_VERSIONS = [
+  { v: '1.59.0', d: '2026-12-18', fr: [
+      ['c', "Le lien vers le site, en bas de ton profil, mène maintenant à getmanifest.fr."]],
+    en: [['c', "The website link, at the bottom of your profile, now goes to getmanifest.fr."]] },
   { v: '1.58.0', d: '2026-12-17', fr: [
       ['c', "L'app s'ouvre directement en « Nuit rose & or », sans flash rose clair au démarrage. Le thème que tu as choisi reste le tien."]],
     en: [['c', "The app opens straight in « Nuit rose & or », with no light pink flash at startup. The theme you picked stays yours."]] },
@@ -5427,7 +5430,7 @@ const NOTES_VERSIONS = [
       ['n', "« Player » becomes « Listen » and your profile moves to the round button at the top right."]] },
 ];
 const CONTACT_EMAIL = 'getmanifest.app@gmail.com';  // Pour les retours / suggestions / bugs
-const SITE_URL = 'https://getmanifest.becker-perrine28.workers.dev';  // v1.56.0 : le site, lien dans les réglages
+const SITE_URL = 'https://getmanifest.fr';  // v1.56.0 : le site, lien dans les réglages ; v1.59.0 : nouvelle adresse
 const THEMES = [
   { id: 'nuit', name: 'Nuit rose & or' },
   { id: 'doux', name: 'Rose Gold' },
