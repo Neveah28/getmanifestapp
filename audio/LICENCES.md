@@ -44,3 +44,18 @@ Les styles Matin rose, Confiance, Magie, Nuit de velours, Cristal et Océan int�
 | `amb-lumiere-douce.mp3` | Lumière douce | Repeat, routine, Challenge | même mélodie ElevenLabs, plus un fond doux 528 Hz fabriqué sur le PC (`audio/nouvelles/melange528.py`), stéréo 128 kb/s, boucle de 104 s |
 | `amb-lumiere-douce-2.mp3` | Lumière d'or | Repeat, routine, Challenge | pareil |
 | `amb-piano-nuit.mp3` | Piano de nuit | SATS | 4 morceaux ElevenLabs Music faits par Perrine le 17/12/2026 (piano lent), enchaînés en fondu, stéréo 128 kb/s, boucle de 104 s |
+
+# Mise à jour v1.71.0 (29/12/2026) : les 6 sons d'aujourd'hui
+
+Choisis par Perrine le 29/12/2026, les mêmes dans Repeat, la routine, Challenge et Dormir. Les sons plus anciens de cette page ne sont plus utilisés par l'app (fichiers gardés dans le dépôt), sauf `fin-routine.mp3`.
+
+| Fichier | Nom dans l'app | Fabrication |
+|---|---|---|
+| `son-piano-doux.mp3` | Piano doux | ElevenLabs Music |
+| `son-harpe-lumineuse.mp3` | Harpe lumineuse | ElevenLabs Music |
+| `son-bols-de-cristal.mp3` | Bols de cristal | ElevenLabs Music |
+| `son-nappe-chaude.mp3` | Nappe chaude | ElevenLabs Music |
+| `son-pluie.mp3` | Pluie | ElevenLabs Sound Effects |
+| `son-vagues.mp3` | Vagues | ElevenLabs Sound Effects |
+
+Faits avec l'offre Creator de Perrine. Conditions lues le 29/12/2026 : l'usage dans une app vendue est permis. Ne jamais proposer ces sons à télécharger seuls.
